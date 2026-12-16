@@ -1,0 +1,40 @@
+// O documento próprio limita os eventos globais à superfície do lago.
+export function mount(container, interactive, ready, fail) {
+  const frame = document.createElement('iframe')
+  frame.title = 'Lago interativo visto de cima'
+  frame.src = 'cena.html'
+  let engine
+  const timer = setTimeout(fail, 12000)
+  frame.onload = () => {
+    clearTimeout(timer)
+    if (!frame.isConnected) return
+    try {
+      const win = frame.contentWindow
+      engine = win.motor.start({ mode: 'overlay', fish: 5, maxDpr: 1, interactive })
+      const canvas = frame.contentDocument.querySelector('canvas')
+      canvas.addEventListener('webglcontextlost', fail, { once:true })
+      new win.MutationObserver(() => {
+        if (frame.isConnected && !canvas.isConnected) fail()
+      }).observe(frame.contentDocument.documentElement, { childList:true })
+      ready()
+    } catch (error) {
+      console.error(error)
+      fail()
+    }
+  }
+  container.append(frame)
+  return {
+    pause: () => engine.pause(),
+    resume: () => engine.resume(),
+    feed: () => engine.feed(frame.clientWidth / 2, frame.clientHeight / 2),
+    splash: () => engine.splash(frame.clientWidth / 2, frame.clientHeight / 2),
+    stop() {
+      clearTimeout(timer)
+      frame.onload = null
+      // A transição do motor pode adiar a destruição do contexto.
+      const doc = frame.contentDocument
+      if (doc) doc.startViewTransition = undefined
+      try { engine?.stop() } finally { frame.remove() }
+    }
+  }
+}
