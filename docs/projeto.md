@@ -238,6 +238,8 @@ Para mudar uma decisão, registrar data, motivo, alternativas, impacto e evidên
 
 ## 9. Roteiro de estudo e construção
 
+O [plano da Etapa 2](carpas-e-cardumes.md) detalha população, aparência, nado e comportamento coletivo. Os perfis e as quantidades são propostas para comparação.
+
 A [prova de integração](prova-integracao.md) detalha os dois primeiros estudos, incluindo a preservação do original, os testes e os critérios de passagem. As estratégias técnicas permanecem propostas até a validação.
 
 | Ordem | Estudo | Pergunta que deve ser respondida | Material a guardar |

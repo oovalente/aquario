@@ -4,7 +4,7 @@
 
 ## Estado atual
 
-**Etapa 1.1 — estabilização da prova.** Ver [relatório e pendências](evidencias/etapa-01.md). PR #1 em rascunho. Sem merge ou início da Etapa 2.
+**Etapa 2 em planejamento.** O [PR #1](https://github.com/oovalente/aquario/pull/1) integrou a prova e a estabilização à main em `fe9b32a`. Ver [relatório](evidencias/etapa-01.md). A aplicação ainda executa a população da Etapa 1.
 
 O usuário autorizou apenas a prova de integração.
 
@@ -41,7 +41,7 @@ O vídeo foi examinado visualmente por amostragem. Não foi analisado o áudio. 
 
 ## Próximo passo
 
-Revisar o PR #1. Permanecem em aberto toque e rolagem em celular, outro motor de navegador, sessões prolongadas e medição de memória gráfica. Aguardar orientação antes do merge ou de iniciar a Etapa 2.
+Revisar as [cinco fichas da Etapa 2.1](fichas-carpas.md) junto ao [plano de população](carpas-e-cardumes.md). Após autorização para implementar, começar pela identidade reproduzível. Permanecem em aberto toque e rolagem em celular, outro motor de navegador, sessões prolongadas e medição de memória gráfica.
 
 A execução e os testes estão no [README](../README.md).
 
@@ -53,6 +53,10 @@ A execução e os testes estão no [README](../README.md).
 - Links técnicos e autoria: `REFERENCES.md`.
 
 ## Validação desta base
+
+As cinco pranchas conceituais foram conferidas visualmente e vinculadas às fichas individuais em `docs/fichas-carpas.md`. A aplicação continua na Etapa 1.1.
+
+Em 16/12/2026, foram documentados os cinco indivíduos, os parâmetros propostos e os testes de reconhecimento, ritmo e reação. A revisão documental conferiu os caminhos locais e as referências de anatomia e pigmentação. As quantidades e os perfis ainda não foram testados na aplicação.
 
 Em 16/12/2026, a Etapa 1.1 revisou a pausa em redimensionamentos, o encerramento com erro e a preservação das evidências. Foram exercitados a troca real de abas no Chrome, o gerador em diretório temporário e 50 ciclos de estabilidade.
 
