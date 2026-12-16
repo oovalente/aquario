@@ -7,3 +7,12 @@ Distribuição de [lib/underwater/underwater.js](https://github.com/shuding/shud
 - SHA-256 `138d1c60dca40ccda65ac70e41c196ba8508de8ea99393a4d6c0de4de17e7766`
 
 `original/underwater.js` preserva todos os bytes e comentários recebidos. Não foi encontrado aviso explícito de licença no arquivo. Ver [autorização e autoria](../../REFERENCES.md).
+
+## Extensões locais da Etapa 1
+
+O [gerador](../../tools/adaptar.py) confere a revisão por SHA-256 e escreve apenas `adaptado/underwater.js`. Em uma atualização, revisar todos os pontos de inserção e repetir as medições antes de substituir a base.
+
+- Em `uQ`, o relógio local desconta pausas também dos prazos das gotas. A pausa cancela o próximo quadro, interrompe o gesto ativo e ignora novas entradas. A retomada redefine o instante anterior sem recriar a simulação. A prova usa apenas overlay.
+- O método local `feed(x,y)` chama a mesma rotina interna `L` do gesto prolongado com cinco grãos e reinicia o contador de alimentação recente.
+
+Ver [comparação e limites](../../docs/evidencias/etapa-01.md). A interface, o isolamento e os testes são trabalho do Aquário.
