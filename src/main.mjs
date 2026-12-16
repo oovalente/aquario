@@ -1,4 +1,5 @@
 import { mount } from './engine-adapter.mjs'
+import { createPopulation } from './fish/population.mjs'
 
 const byId = id => document.getElementById(id)
 const start = byId('iniciar'), pause = byId('pausar'), stop = byId('parar')
@@ -36,7 +37,7 @@ function end(message) {
 
 start.onclick = () => {
   if (scene) return
-  scene = mount(byId('lago'), gestures.checked, () => {
+  scene = mount(byId('lago'), gestures.checked, createPopulation(), () => {
     ready = true
     render()
   }, () => end('Cena indisponível. Tente iniciar novamente.'))

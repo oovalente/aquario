@@ -20,6 +20,33 @@ if sha256(source).hexdigest() != '138d1c60dca40ccda65ac70e41c196ba8508de8ea99393
     raise ValueError('Revisão inesperada. Revisar os pontos de extensão.')
 
 prefix, body = source.decode().split('function uQ(J={}){')
+# O caminho numérico continua disponível para medir a distribuição original.
+prefix = replace_once(prefix, 'populate(J){if(this.fish=[],J<=0)return;', '''
+populate(J){
+  if (Array.isArray(J)) {
+    this.fish = [];
+    this.schoolTx = this.w * 0.56;
+    this.schoolTy = this.h * 0.42;
+    for (const spec of J) {
+      const fish = this.spawn(spec.species);
+      fish.id = spec.id;
+      fish.motionSeed = fish.seed;
+      fish.seed = spec.seed;
+      fish.fancy = spec.fancy;
+      fish.cruise *= spec.length / fish.L;
+      fish.L = spec.length;
+      fish.v = fish.cruise;
+      fish.x = spec.x * this.w;
+      fish.y = spec.y * this.h;
+      fish.a = spec.angle;
+      this.pickWaypoint(fish);
+    }
+    return;
+  }
+  if(this.fish=[],J<=0)return;''')
+prefix = replace_once(prefix, 'E=Z.seed*100', 'E=(Z.motionSeed??Z.seed)*100')
+body = replace_once(body, 'z=J.fish??', 'z=J.population?.length??J.fish??')
+body = replace_once(body, 'Z=new dJ(q,Q,z)', 'Z=new dJ(q,Q,J.population??z)')
 # Manter o par de texturas anterior até copiar altura e velocidade na GPU.
 prefix = replace_once(prefix, 'for(let U of this.sim)this.freeTarget(U);',
                       'const previous = this.sim;')

@@ -2,6 +2,8 @@
 
 Em 16/12/2026, foi escolhido um lago ornamental visto de cima, minimalista e naturalista, com carpas e pequenos cardumes. A cena deve convidar tanto à observação quanto à interação.
 
+Na Etapa 2.1, o fundo do lago claro passou a branco puro (#fff), sem textura marfim. A prancha Marfim continua como referência de composição.
+
 ## Referências conceituais definitivas
 
 As duas imagens foram geradas durante o planejamento para orientar a futura implementação. Elas mostram o mesmo enquadramento e a mesma disposição dos animais para facilitar a comparação de luz e cor. Ainda não há capturas da aplicação.

@@ -1,5 +1,5 @@
 // O documento próprio limita os eventos globais à superfície do lago.
-export function mount(container, interactive, ready, fail) {
+export function mount(container, interactive, population, ready, fail) {
   const frame = document.createElement('iframe')
   frame.title = 'Lago interativo visto de cima'
   frame.src = 'cena.html'
@@ -10,7 +10,12 @@ export function mount(container, interactive, ready, fail) {
     if (!frame.isConnected) return
     try {
       const win = frame.contentWindow
-      engine = win.motor.start({ mode: 'overlay', fish: 5, maxDpr: 1, interactive })
+      const ids = new Set()
+      for (const fish of population) {
+        if (!fish.id || ids.has(fish.id)) throw new Error('Identificador de peixe inválido ou duplicado')
+        ids.add(fish.id)
+      }
+      engine = win.motor.start({ mode: 'overlay', fish: population.length, population, maxDpr: 1, interactive })
       const canvas = frame.contentDocument.querySelector('canvas')
       canvas.addEventListener('webglcontextlost', fail, { once:true })
       new win.MutationObserver(() => {

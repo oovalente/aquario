@@ -3,7 +3,7 @@
 > Documento trazido do planejamento no portfólio em 16/12/2026. Este repositório independente passa a ser sua fonte principal. Menções ao gerador, aos templates e às rotas do portfólio descrevem a integração de origem, não arquivos já existentes aqui. Leia [Integração com o portfólio](integracao-portfolio.md) e [Continuidade](continuidade.md).
 
 
-Etapa 1 executada em 16/12/2026. As etapas posteriores permanecem propostas.
+Etapa 2.1 implementada em 16/12/2026. As etapas posteriores permanecem propostas.
 
 Leia primeiro [Requisitos](requisitos.md) para entender os objetivos e critérios de aceitação. Este documento explica como construir a experiência e como registrar o trabalho para, ao final, escrever sua página no portfólio.
 
@@ -231,6 +231,8 @@ Parar e recriar o motor não equivale automaticamente a pausar: pode perder posi
 | D-13 | Incluir carpas, pequenos cardumes e os dois modos visuais na V1. | Escopo escolhido em 16/12/2026. | O contraste entre nado individual e coletivo faz parte da experiência desde a estreia. Manter uma simulação compartilhada permite trocar a luz e os materiais sem recriar os animais. Ver [RF-13 e RF-14](requisitos.md#6-requisitos-funcionais). |
 | D-14 | Isolar o overlay em iframe de mesma origem e gerar a adaptação a partir do original. | Adotada na Etapa 1 em 16/12/2026. | Preserva os gestos sem expor os controles aos eventos globais. Ver [testes](evidencias/etapa-01.md). |
 | D-15 | Adiar o redimensionamento da grade em pausa e transferir as ondas ao retomar. | Etapa 1.1 em 16/12/2026. | Recriar as texturas vazias descartava as ondas. A cópia na GPU preserva o campo por posição relativa com reamostragem. A imagem congelada pode mudar de proporção durante a pausa. |
+| D-16 | Elenco explícito com IDs e sementes visuais estáveis. | Etapa 2.1 em 16/12/2026. | A distribuição proporcional incluía Blue Tang. Uma lista permite escolher cinco carpas e oito pequenos sem fixar trajetórias. O total dimensiona o buffer gráfico. |
+| D-17 | Fundo branco liso no lago claro. | Etapa 2.1 em 16/12/2026. | O marfim aparecia como manchas nas áreas transparentes da água. O branco uniforme preserva a leitura dos peixes e das sombras. |
 
 Alternativas consideradas: Canvas 2D facilita um protótipo simples, mas exigiria outra abordagem para os efeitos visados; Three.js pode ajudar numa futura cena 3D, mas não é necessário para usar o motor atual; sprites desenhados quadro a quadro facilitam direção de arte, mas mudam o método de deformação e iluminação. Reavaliar somente com uma necessidade concreta.
 

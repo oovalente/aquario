@@ -2,7 +2,7 @@
 
 Experiência web de um ambiente aquático visto de cima, inspirada no trabalho de [Shu Ding](https://shud.in/): peixes com nado orgânico, água interativa, iluminação e sombras.
 
-**Etapa 1 — prova local de integração.** Consulte o [relatório técnico](docs/evidencias/etapa-01.md) e a [procedência do motor](vendor/underwater/ORIGIN.md).
+**Etapa 2.1 — População.** Cinco carpas e oito peixes pequenos. Consulte o [registro da população](docs/carpas-e-cardumes.md), a [prova de integração](docs/evidencias/etapa-01.md) e a [procedência do motor](vendor/underwater/ORIGIN.md).
 
 ## Comece por aqui
 
@@ -27,13 +27,13 @@ Pessoa -> controles HTML -> controlador -> adaptador -> motor WebGL2
                                                 imagem no canvas
 ```
 
-A página usa módulos JavaScript, controles HTML e uma cena WebGL2 em iframe de mesma origem. A prova preserva os cinco peixes da distribuição padrão para essa quantidade.
+A página usa módulos JavaScript, controles HTML e uma cena WebGL2 em iframe de mesma origem. A [lista de indivíduos](src/fish/population.mjs) é recriada ao iniciar. A posição inicial e os padrões são definidos. As trajetórias variam.
 
 ## Como continuar em outra conversa
 
 Abra este repositório como projeto no Codex e envie:
 
-> Leia AGENTS.md e os documentos indicados aqui. Retome pelo relatório da Etapa 1 e por docs/continuidade.md. Não avance à Etapa 2 sem pedido explícito.
+> Leia AGENTS.md e os documentos indicados aqui. Retome por docs/continuidade.md. Não avance à Etapa 2.2 sem pedido explícito.
 
 A conversa anterior não precisa estar disponível: as decisões relevantes devem permanecer nos arquivos. Ao terminar cada etapa futura, atualizar o documento de continuidade com o que foi feito, como foi verificado e o próximo passo.
 
@@ -47,9 +47,10 @@ python -m http.server 8765 --bind 127.0.0.1
 
 Abra [o laboratório](http://127.0.0.1:8765/) e selecione **Iniciar**. Use Ctrl+C no terminal para encerrar o servidor. A cena requer WebGL2. O navegador usa os arquivos locais sem build.
 
-Para repetir os testes em outro terminal, use Chrome e Playwright para Python (versão testada 1.66.0). Cada medição grava um novo diretório em `resultados-locais/`, ignorado pelo Git. As evidências históricas e a imagem de repouso em `assets/fallback.png` são independentes.
+Para repetir os testes em outro terminal, use Chrome e Playwright para Python (versão testada 1.66.0). Cada medição grava um novo diretório em `resultados-locais/`, ignorado pelo Git. A imagem de repouso é uma [captura da população](assets/populacao.png). O script medir.py conserva a referência de cinco peixes da Etapa 1.
 
 ```powershell
+python tools/populacao.py
 python tools/verificar.py
 python tools/regressao.py
 python tools/gestos.py

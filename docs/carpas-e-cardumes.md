@@ -1,8 +1,14 @@
 # Etapa 2 — Carpas e cardumes
 
-Plano para discussão, sem implementação. Avaliar [RF-03, RF-04 e RF-13](requisitos.md#6-requisitos-funcionais) com a luz atual do laboratório. A [direção artística](direcao-artistica.md) orienta as silhuetas e proporções.
+A população da Etapa 2.1 está implementada. As etapas seguintes permanecem propostas. Avaliar [RF-03, RF-04 e RF-13](requisitos.md#6-requisitos-funcionais) com a luz atual do laboratório. A [direção artística](direcao-artistica.md) orienta as silhuetas e proporções.
 
 ## 2.1 — População
+
+![Captura da aplicação com cinco carpas e oito peixes pequenos](../assets/populacao.png)
+
+Em 16/12/2026, o laboratório passou a usar [13 indivíduos](../src/fish/population.mjs). A base da Kohaku é 120 px CSS. As demais usam as proporções de comprimento das fichas. Os peixes pequenos medem de 26 a 33 px. As sementes selecionam variantes existentes. A cobertura de vermelho da Kohaku e a leitura das nadadeiras claras ainda precisam de avaliação artística.
+
+No Chrome local, o [teste de população](../tools/populacao.py) conferiu 13 IDs, 208 valores reservados, os atributos escritos por ordem de profundidade, três inicializações, pausa e redimensionamento. Sem lista, cinco peixes ainda produzem uma carpa, três pequenos e um Blue Tang. O teste de gestos registrou dez grãos consumidos. Em 50 ciclos, as cinco coletas mantiveram um documento e 33 ouvintes. O heap passou de 2.424.356 para 2.512.176 bytes. Não foram medidas a fluidez da nova população ou a memória gráfica.
 
 As [cinco fichas técnicas e artísticas](fichas-carpas.md) detalham proporções, pigmentação, personalidade, ritmo e respostas a estímulos. São alvos para os experimentos das subetapas 2.2 a 2.5.
 

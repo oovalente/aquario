@@ -4,9 +4,9 @@
 
 ## Estado atual
 
-**Etapa 2 em planejamento.** O [PR #1](https://github.com/oovalente/aquario/pull/1) integrou a prova e a estabilização à main em `fe9b32a`. Ver [relatório](evidencias/etapa-01.md). A aplicação ainda executa a população da Etapa 1.
+**Etapa 2.1 implementada localmente na branch codex/carpas-e-cardumes.** A aplicação inicia cinco carpas e oito peixes pequenos. Ver [captura e testes](carpas-e-cardumes.md). O motor original permanece intacto.
 
-O usuário autorizou apenas a prova de integração.
+O fundo do lago passou a branco liso. Conferimos a cena com ondas e em pausa no Chrome e renovamos a imagem de repouso. A Etapa 2.2 aguarda autorização.
 
 ## Contexto que deve sobreviver à conversa
 
@@ -41,7 +41,7 @@ O vídeo foi examinado visualmente por amostragem. Não foi analisado o áudio. 
 
 ## Próximo passo
 
-Revisar as [cinco fichas da Etapa 2.1](fichas-carpas.md) junto ao [plano de população](carpas-e-cardumes.md). Após autorização para implementar, começar pela identidade reproduzível. Permanecem em aberto toque e rolagem em celular, outro motor de navegador, sessões prolongadas e medição de memória gráfica.
+Revisar a população no laboratório. Aguardar autorização para a Etapa 2.2 antes de alterar anatomia ou pigmentação. Permanecem em aberto toque e rolagem em celular, outro motor de navegador, sessões prolongadas e medição de memória gráfica.
 
 A execução e os testes estão no [README](../README.md).
 
@@ -54,9 +54,7 @@ A execução e os testes estão no [README](../README.md).
 
 ## Validação desta base
 
-As cinco pranchas conceituais foram conferidas visualmente e vinculadas às fichas individuais em `docs/fichas-carpas.md`. A aplicação continua na Etapa 1.1.
-
-Em 16/12/2026, foram documentados os cinco indivíduos, os parâmetros propostos e os testes de reconhecimento, ritmo e reação. A revisão documental conferiu os caminhos locais e as referências de anatomia e pigmentação. As quantidades e os perfis ainda não foram testados na aplicação.
+Em 16/12/2026, a verificação da Etapa 2.1 cobriu reprodução do motor adaptado, identidades, ordenação, distribuição original, gestos e 50 ciclos. As [fichas](fichas-carpas.md) continuam como metas de aparência e comportamento.
 
 Em 16/12/2026, a Etapa 1.1 revisou a pausa em redimensionamentos, o encerramento com erro e a preservação das evidências. Foram exercitados a troca real de abas no Chrome, o gerador em diretório temporário e 50 ciclos de estabilidade.
 

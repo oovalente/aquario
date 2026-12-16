@@ -17,3 +17,7 @@ O [gerador](../../tools/adaptar.py) confere a revisão por SHA-256 e escreve ape
 - Na Etapa 1.1, a pausa adia a atualização da grade até a retomada. No redimensionamento, a extensão de `resize` copia as duas texturas da simulação para as novas dimensões por vizinho mais próximo e libera as anteriores. A rotina de observação ajusta coordenadas de grãos e perturbações pendentes.
 
 Ver [comparação e limites](../../docs/evidencias/etapa-01.md). A interface, o isolamento e os testes são trabalho do Aquário.
+
+## Etapa 2.1 — População
+
+O gerador acrescenta uma opção de população explícita à inicialização e a `populate`. Cada registro usa `spawn` do motor e recebe identificador, comprimento, posição inicial, direção, semente visual e variante de nadadeiras. A semente aleatória do movimento fica separada. A capacidade gráfica acompanha o tamanho da lista. A distribuição numérica anterior permanece disponível. Ver [validação](../../docs/carpas-e-cardumes.md).
