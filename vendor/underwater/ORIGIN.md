@@ -1,0 +1,19 @@
+# Underwater — Shu Ding
+
+Distribuição de [lib/underwater/underwater.js](https://github.com/shuding/shud.in/blob/d664544942c534e7f50852b19e2047fa9b9ce323/lib/underwater/underwater.js) incorporada em 16/12/2026 via API de conteúdo do GitHub.
+
+- Revisão `d664544942c534e7f50852b19e2047fa9b9ce323`
+- Blob Git `942246c2bca04489c66b5901a7be14747f1510c0`
+- SHA-256 `138d1c60dca40ccda65ac70e41c196ba8508de8ea99393a4d6c0de4de17e7766`
+
+`original/underwater.js` preserva todos os bytes e comentários recebidos. Não foi encontrado aviso explícito de licença no arquivo. Ver [autorização e autoria](../../REFERENCES.md).
+
+## Extensões locais da Etapa 1
+
+O [gerador](../../tools/adaptar.py) confere a revisão por SHA-256 e escreve apenas `adaptado/underwater.js`. Em uma atualização, revisar todos os pontos de inserção e repetir as medições antes de substituir a base.
+
+- Em `uQ`, o relógio local desconta pausas também dos prazos das gotas. A pausa cancela o próximo quadro, interrompe o gesto ativo e ignora novas entradas. A retomada redefine o instante anterior sem recriar a simulação. A prova usa apenas overlay.
+- O método local `feed(x,y)` chama a mesma rotina interna `L` do gesto prolongado com cinco grãos e reinicia o contador de alimentação recente.
+- Na Etapa 1.1, a pausa adia a atualização da grade até a retomada. No redimensionamento, a extensão de `resize` copia as duas texturas da simulação para as novas dimensões por vizinho mais próximo e libera as anteriores. A rotina de observação ajusta coordenadas de grãos e perturbações pendentes.
+
+Ver [comparação e limites](../../docs/evidencias/etapa-01.md). A interface, o isolamento e os testes são trabalho do Aquário.

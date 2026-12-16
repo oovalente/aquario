@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aquário · Prova de integração</title>
+<link rel="stylesheet" href="styles/aquarium.css">
+<main>
+  <header><span>ESTUDO 01 &nbsp; / &nbsp; INTEGRAÇÃO</span><a href="#notas">Sobre a prova ↓</a></header>
+  <h1>Aquário</h1>
+  <p>Toque para criar ondas ou mantenha pressionado para alimentar a carpa.</p>
+  <div id="lago">
+    <img src="assets/fallback.png" alt="Vista superior da cena de referência com uma carpa, um peixe azul e três peixes pequenos.">
+  </div>
+  <div class="bar">
+    <output id="estado">Cena estática</output>
+    <label><input id="interacao" type="checkbox" checked> Gestos na água</label>
+  </div>
+  <div class="actions">
+    <button id="iniciar" disabled>Iniciar</button>
+    <button id="pausar" disabled>Pausar</button>
+    <button id="comida" disabled>Alimentar</button>
+    <button id="onda" disabled>Agitar água</button>
+    <button id="parar" disabled>Encerrar</button>
+  </div>
+  <footer id="notas">
+    <strong>Sobre a prova</strong>
+    <p>A cena usa a população de referência do motor de <a href="https://github.com/shuding/shud.in">Shu Ding</a>. Encerre para alterar os gestos. A imagem em repouso é uma captura do motor original.</p>
+    <noscript>Ative o JavaScript para iniciar a experiência.</noscript>
+  </footer>
+</main>
+<script type="module" src="src/main.mjs"></script>
+</html>

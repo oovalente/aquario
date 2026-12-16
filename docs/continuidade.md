@@ -4,9 +4,9 @@
 
 ## Estado atual
 
-**Planejamento e documentação. Não há implementação, motor incorporado, demonstração publicada ou medições locais.**
+**Etapa 1.1 — estabilização da prova.** Ver [relatório e pendências](evidencias/etapa-01.md). PR #1 em rascunho. Sem merge ou início da Etapa 2.
 
-O usuário quer compreender os requisitos, a arquitetura e as decisões antes de começar a implementar. Solicitou um repositório público independente em `oovalente/aquario` e pretende continuar em outro chat.
+O usuário autorizou apenas a prova de integração.
 
 ## Contexto que deve sobreviver à conversa
 
@@ -31,7 +31,7 @@ O vídeo foi examinado visualmente por amostragem. Não foi analisado o áudio. 
 | --- | --- |
 | Vista superior e foco em água, nado e luz | Direção escolhida para o planejamento. |
 | Nome | Aquário; o nome é mantido mesmo com aparência de lago. |
-| Motor de referência | Reaproveitamento autorizado; integração ainda não testada. |
+| Motor de referência | Original preservado e adaptação local testada no Chrome. |
 | Tecnologia | HTML/CSS, módulos JavaScript e WebGL2 propostos; sem framework escolhido. |
 | Backend | Fora do escopo inicial. |
 | HTML-in-Canvas | Experimental, posterior à cena independente. |
@@ -41,9 +41,9 @@ O vídeo foi examinado visualmente por amostragem. Não foi analisado o áudio. 
 
 ## Próximo passo
 
-A decisão D-13 inclui carpas, pequenos cardumes, Marfim e Jade profundo na V1. O [plano da Etapa 1](prova-integracao.md) registra a revisão candidata, a preservação do original, as adaptações propostas e os critérios de teste. A escolha final da revisão, do servidor local e dos ambientes de medição ficará para o início autorizado da prova.
+Revisar o PR #1. Permanecem em aberto toque e rolagem em celular, outro motor de navegador, sessões prolongadas e medição de memória gráfica. Aguardar orientação antes do merge ou de iniciar a Etapa 2.
 
-Quando o usuário pedir para implementar, começar por uma prova isolada de integração, fixando a revisão da referência. Não iniciar essa prova apenas por abrir uma nova conversa.
+A execução e os testes estão no [README](../README.md).
 
 ## Arquivos de referência e disponibilidade
 
@@ -54,9 +54,9 @@ Quando o usuário pedir para implementar, começar por uma prova isolada de inte
 
 ## Validação desta base
 
-Em 16/12/2026, o planejamento incorporou os critérios RF-13 e RF-14 e o protocolo da Etapa 1. A revisão documental cobre links e coerência do escopo. As artes em `docs/conceitos/` serão comparadas à aplicação quando ela existir.
+Em 16/12/2026, a Etapa 1.1 revisou a pausa em redimensionamentos, o encerramento com erro e a preservação das evidências. Foram exercitados a troca real de abas no Chrome, o gerador em diretório temporário e 50 ciclos de estabilidade.
 
-A preparação inclui conferência dos links locais e do fechamento dos blocos Markdown. Nenhum teste gráfico, teste de aplicação ou medição de desempenho foi realizado, pois ainda não existe runtime.
+Em 16/12/2026 foram verificados SHA-256, ciclo de vida, pausa, gestos, falhas e cadência dos quadros. Os resultados valem apenas para o ambiente registrado.
 
 ## Como atualizar este arquivo
 
