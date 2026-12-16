@@ -41,13 +41,7 @@ O vídeo foi examinado visualmente por amostragem. Não foi analisado o áudio. 
 
 ## Próximo passo
 
-Definir se os cardumes entram na primeira entrega ou em etapa posterior. A arquitetura já foi discutida. Ao delimitar a futura prova técnica, considerar os seguintes pontos:
-
-1. Como controlador, adaptador e motor se dividem.
-2. O que pode ser usado da referência e quais extensões ainda são hipóteses.
-3. Como avaliar isolamento em contêiner versus documento próprio/iframe.
-4. Como validar pausa real, alimentação por controles e liberação de recursos.
-5. Quais evidências e medidas guardar desde o primeiro experimento.
+A decisão D-13 inclui carpas, pequenos cardumes, Marfim e Jade profundo na V1. O [plano da Etapa 1](prova-integracao.md) registra a revisão candidata, a preservação do original, as adaptações propostas e os critérios de teste. A escolha final da revisão, do servidor local e dos ambientes de medição ficará para o início autorizado da prova.
 
 Quando o usuário pedir para implementar, começar por uma prova isolada de integração, fixando a revisão da referência. Não iniciar essa prova apenas por abrir uma nova conversa.
 
@@ -60,7 +54,7 @@ Quando o usuário pedir para implementar, começar por uma prova isolada de inte
 
 ## Validação desta base
 
-Em 16/12/2026, as decisões D-11 e D-12 definiram a identidade do lago e os dois temas. As artes conceituais estão em `docs/conceitos/`. A validação documental abrange os links locais e a integridade das cópias dos PNGs. A comparação com a aplicação fica para a futura prova técnica.
+Em 16/12/2026, o planejamento incorporou os critérios RF-13 e RF-14 e o protocolo da Etapa 1. A revisão documental cobre links e coerência do escopo. As artes em `docs/conceitos/` serão comparadas à aplicação quando ela existir.
 
 A preparação inclui conferência dos links locais e do fechamento dos blocos Markdown. Nenhum teste gráfico, teste de aplicação ou medição de desempenho foi realizado, pois ainda não existe runtime.
 

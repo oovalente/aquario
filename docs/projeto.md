@@ -59,7 +59,7 @@ Não há medição local de desempenho do aquário nesta etapa. Valores menciona
 | JavaScript em módulos | Integração, estado e eventos | Manter o padrão do repositório. |
 | WebGL2 e GLSL | Água, peixes, luz e composição | Base gráfica proposta. |
 | Motor `underwater` da referência | Ponto de partida para a prova técnica | Reaproveitamento autorizado; extensão a avaliar. |
-| Python e `tools/build_portfolio.py` | Geração e servidor local | Aproveitar infraestrutura atual. |
+| Servidor HTTP estático disponível localmente | Servir a prova independente | Confirmar a ferramenta no ambiente. O gerador Python pertence ao portfólio. |
 | Git e ferramentas do navegador | Histórico, depuração e perfil de desempenho | Usar desde a prova inicial. |
 | Editor de código atual | Leitura e adaptação do motor | Suficiente para começar. |
 | Inkscape/Figma | Estudos de composição e diagramas | Opcionais; não são dependências de execução. |
@@ -102,18 +102,18 @@ Essa separação concentra a dependência externa em um ponto e permite explicar
 Os caminhos abaixo são uma proposta; não representam arquivos já implementados.
 
 ```text
-aquarium/
+src/
   main.mjs                  inicialização da experiência
   controller.mjs            estado, pausa e ciclo de vida
   engine-adapter.mjs        interface com o motor de referência
   config.mjs                parâmetros e limites de qualidade
-  vendor/underwater.js      versão incorporada do motor
-  vendor/ORIGIN.md           origem, revisão e modificações
   shaders/                  apenas se forem criados shaders próprios
-aquarium.css                layout da cena e dos controles
-tools/templates/aquarium.html
-assets/aquarium/             imagem alternativa e recursos de execução
-docs/aquario/
+vendor/underwater/original/underwater.js  distribuição intacta
+vendor/underwater/ORIGIN.md               origem, revisão e modificações
+styles/aquarium.css         layout da cena e dos controles
+index.html                  página independente
+assets/                     imagem alternativa e recursos de execução
+docs/
   requisitos.md
   projeto.md
   evidencias/               material de processo, quando produzido
@@ -228,12 +228,15 @@ Parar e recriar o motor não equivale automaticamente a pausar: pode perder posi
 | D-10 | Calibrar quantidade de peixes e resolução com medidas. | Proposta | Evita assumir que o desempenho do autor se repetirá aqui. |
 | D-11 | Lago ornamental minimalista e naturalista, com carpas e pequenos cardumes. | Diretriz escolhida em 16/12/2026. | A opção híbrida combina a presença individual das carpas com o movimento coletivo dos peixes menores. Preserva a vista superior, a contemplação e a interação. Ver [direção artística](direcao-artistica.md). |
 | D-12 | Marfim no modo claro e Jade profundo no escuro. | Diretriz escolhida em 16/12/2026. | O estudo com jade diluído no claro deu lugar à água incolor sobre marfim para preservar a luminosidade do fundo e distinguir os temas. As [duas referências](direcao-artistica.md) mantêm a mesma composição. |
+| D-13 | Incluir carpas, pequenos cardumes e os dois modos visuais na V1. | Escopo escolhido em 16/12/2026. | O contraste entre nado individual e coletivo faz parte da experiência desde a estreia. Manter uma simulação compartilhada permite trocar a luz e os materiais sem recriar os animais. Ver [RF-13 e RF-14](requisitos.md#6-requisitos-funcionais). |
 
 Alternativas consideradas: Canvas 2D facilita um protótipo simples, mas exigiria outra abordagem para os efeitos visados; Three.js pode ajudar numa futura cena 3D, mas não é necessário para usar o motor atual; sprites desenhados quadro a quadro facilitam direção de arte, mas mudam o método de deformação e iluminação. Reavaliar somente com uma necessidade concreta.
 
 Para mudar uma decisão, registrar data, motivo, alternativas, impacto e evidência. Não apagar o motivo de uma troca relevante: ele pode se tornar parte útil do case.
 
 ## 9. Roteiro de estudo e construção
+
+A [prova de integração](prova-integracao.md) detalha os dois primeiros estudos, incluindo a preservação do original, os testes e os critérios de passagem. As estratégias técnicas permanecem propostas até a validação.
 
 | Ordem | Estudo | Pergunta que deve ser respondida | Material a guardar |
 | --- | --- | --- | --- |

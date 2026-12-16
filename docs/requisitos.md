@@ -52,7 +52,7 @@ Nenhuma rota, descrição pública, tecnologia declarada ou estado do case será
 
 | Entrega | Prioridade |
 | --- | --- |
-| Cena independente, vista de cima, em `/lab/aquario/` | Essencial |
+| Cena independente, vista de cima, com acesso direto e retorno ao portfólio | Essencial |
 | Peixes com corpo flexível, curvas e alternância entre impulso e deslizamento | Essencial |
 | Água com ondas interativas e padrões de luz | Essencial |
 | Sombras e separação visual entre fundo, peixes e superfície | Essencial |
@@ -60,7 +60,8 @@ Nenhuma rota, descrição pública, tecnologia declarada ou estado do case será
 | Pausa, reinício, teclado, toque e movimento reduzido | Essencial |
 | Estados de carregamento, indisponibilidade e recuperação | Essencial |
 | Folhas flutuantes, partículas e bolhas discretas | Posterior |
-| Pequenos cardumes como movimento secundário junto às carpas | Parte da [identidade escolhida](direcao-artistica.md). A etapa de entrada continua em aberto. |
+| Carpas ornamentais distinguíveis e pequenos cardumes com movimento coletivo | Essencial |
+| Modos Marfim e Jade profundo conforme a [direção artística](direcao-artistica.md) | Essencial |
 | Maior diversidade de espécies e comportamentos coletivos avançados | Posterior |
 | Captura de imagem da cena e tela cheia | Posterior |
 | Submersão do conteúdo HTML com refração do texto | Experimental |
@@ -72,18 +73,20 @@ Ficam fora da primeira versão: contas, backend, banco de dados, sincronização
 
 | ID | Requisito | Critério de aceitação |
 | --- | --- | --- |
-| RF-01 | Abrir a experiência por URL própria. | `/lab/aquario/` abre diretamente e possui acesso de volta ao case e ao Lab. |
+| RF-01 | Abrir a experiência por URL própria. | A demonstração abre diretamente e permite voltar ao case e ao Lab. A [rota final](integracao-portfolio.md) permanece em aberto. |
 | RF-02 | Exibir composição vista de cima. | Fundo, peixes, superfície e sombras são reconhecíveis em desktop e celular. |
 | RF-03 | Animar o nado de forma orgânica. | Peixes alternam impulso e deslizamento; corpo e cauda acompanham curvas; não giram rigidamente no próprio eixo nem atravessam limites por erro. |
 | RF-04 | Manter comportamentos individuais. | Peixes podem explorar, desacelerar, buscar comida e reagir a perturbações, com retorno à exploração. |
 | RF-05 | Produzir ondulações interativas. | Arrastar na área da cena gera um rastro contínuo; toque ou clique gera uma perturbação localizada, sem acionar links adjacentes. |
-| RF-06 | Oferecer alimentação. | Um botão “Alimentar” deposita uma pequena porção em área válida. Peixes próximos buscam alimento; partículas são consumidas ou expiram. |
+| RF-06 | Oferecer alimentação. | Um botão “Alimentar” deposita uma pequena porção em área válida. Carpas próximas buscam alimento e depois voltam a explorar. Partículas são consumidas ou expiram. |
 | RF-07 | Limitar partículas e interações acumuladas. | Acionamentos repetidos não criam crescimento ilimitado de comida, ondas ou objetos. |
 | RF-08 | Permitir pausar e continuar. | A pausa congela simulação e efeitos; o controle mostra o estado atual. Continuar não causa saltos por tempo acumulado. |
 | RF-09 | Permitir reiniciar. | A composição retorna ao estado inicial sem duplicar eventos, canvas ou ciclos de animação. A pausa manual é preservada. |
 | RF-10 | Adaptar a composição ao tamanho disponível. | Redimensionar ou girar o celular mantém a cena válida, sem esticar peixes ou criar rolagem horizontal. |
 | RF-11 | Mostrar carregamento e falha compreensíveis. | Controles refletem a disponibilidade do motor. Uma falha preserva descrição e navegação e oferece estado estático. |
 | RF-12 | Respeitar visibilidade e preferência de movimento. | Aba oculta ou cena fora da tela suspende o trabalho contínuo. O retorno só retoma se a pessoa não pausou. Movimento reduzido inicia com cena estática e permite ativação explícita. |
+| RF-13 | Diferenciar carpas e pequenos cardumes. | É possível acompanhar uma carpa pelo padrão e pelo ritmo de nado. Os peixes menores mantêm distância entre si, mudam de direção em grupo, se dispersam com uma perturbação próxima e voltam a se agrupar. |
+| RF-14 | Alternar Marfim e Jade profundo por controle acessível. | No claro, a água é incolor sobre marfim. No escuro, o jade mantém o cardume visível. A troca preserva indivíduos, trajetórias, comida, ondas e pausa. Ao trocar com a cena pausada, os peixes ficam nas mesmas posições. |
 
 ## 7. Requisitos de interação e acessibilidade
 
@@ -136,11 +139,11 @@ HTML-in-Canvas será detectado por capacidade na execução, se a fase experimen
 | Etapa | Entrega | Condição para avançar |
 | --- | --- | --- |
 | 0 — Base documental | Estes dois documentos | Objetivos, prioridades e incertezas explícitos. |
-| 1 — Prova de integração | Motor da referência executado isoladamente, com procedência registrada | Iniciar/parar funciona no ambiente atual e o custo inicial é medido. |
-| 2 — Movimento | Peixes e câmera superior | Nado e limites são convincentes antes de adicionar mais efeitos. |
-| 3 — Água e luz | Ondas, cáusticas e sombras | Cena coerente e metas de desempenho avaliadas. |
-| 4 — Interação | Alimentação, perturbação e controles | Fluxos operáveis por mouse, toque e teclado. |
-| 5 — Integração e robustez | Lab, temas e alternativas | Requisitos essenciais verificados nos ambientes disponíveis. |
+| 1 — Prova de integração | Motor isolado, revisão e autoria registradas | Medir custo inicial, repetir início e encerramento, identificar adaptações para pausa, população, alimentação e temas. |
+| 2 — Movimento | Carpas e pequenos cardumes em vista superior | Verificar curvas, limites, identificação individual e reagrupamento com uma perturbação de teste. |
+| 3 — Água, luz e temas | Uma simulação com duas aparências | Comparar ondas, sombras e padrões de luz nos dois modos. Trocar o tema em movimento e em pausa sem reiniciar o mundo. |
+| 4 — Interação | Alimentar, agitar água, pausar, continuar, reiniciar e mudar o tema | Exercitar os controles por mouse, toque e teclado. Verificar que a página continua navegável. |
+| 5 — Validação da V1 | Desktop, celular, alternativas estáticas e navegação | Verificar requisitos essenciais, movimento reduzido e falhas gráficas. Medir os dois temas e registrar limitações. |
 | 6 — Case | Evidências, texto e links | Toda afirmação de resultado tem suporte registrado. |
 | 7 — Pesquisa opcional | Refração de HTML e efeito ampliado | Sem bloquear a conclusão da primeira versão. |
 
@@ -158,7 +161,7 @@ Para considerar a primeira versão concluída: atender os requisitos essenciais,
 
 ## 12. Questões a resolver durante os estudos
 
-- Quantidade de carpas e tamanho dos pequenos cardumes que equilibram composição e custo. Comparar a cena de carpas sozinhas com a composição híbrida antes de fechar o escopo da primeira versão.
+- Como ponto de partida, testar cinco carpas e um grupo de 8 a 15 peixes pequenos. Ajustar número e tamanho dos grupos conforme leitura em telas estreitas e medições. A presença dos dois tipos de peixe é essencial.
 - Calibrar a luz, as texturas e as variedades de carpas conforme as [referências definitivas](direcao-artistica.md) de Marfim e Jade profundo.
 - Quanto do motor será mantido e quanto exigirá extensão; decidir com a prova de integração, sem prometer de antemão uma reescrita completa.
 - Adaptação necessária para limitar o motor à área da demonstração, em vez de envolver todo o documento.

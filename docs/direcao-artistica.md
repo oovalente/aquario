@@ -49,4 +49,4 @@ Alternar impulsos curtos e deslizamentos longos nas carpas. Dar ao cardume mudan
 3. Comparar repouso, toque e retorno à calma. Conferir a relação entre onda, luz e sombra na mesma região.
 4. Repetir em paisagem e retrato. Guardar capturas, parâmetros, ambiente e limitações conforme o [plano de evidências](projeto.md).
 
-A referência visual está descrita em [requisitos](requisitos.md). A presença dos cardumes integra a identidade do projeto. A quantidade, a espécie dos peixes menores e a etapa de entrada ainda dependem de decisão.
+A [primeira versão](requisitos.md) inclui carpas e pequenos cardumes em ambos os modos. A comparação com carpas sozinhas serve para avaliar a composição. A quantidade final e a espécie dos peixes menores continuam abertas.
