@@ -35,13 +35,13 @@ O vídeo foi examinado visualmente por amostragem. Não foi analisado o áudio. 
 | Tecnologia | HTML/CSS, módulos JavaScript e WebGL2 propostos; sem framework escolhido. |
 | Backend | Fora do escopo inicial. |
 | HTML-in-Canvas | Experimental, posterior à cena independente. |
-| Quantidade de peixes, arte e qualidade | Precisam ser calibradas; nenhuma configuração final. |
+| Identidade visual | Lago ornamental minimalista e naturalista com carpas e pequenos cardumes. A [direção artística](direcao-artistica.md) reúne os conceitos definitivos de Marfim (água incolor) e Jade profundo. Quantidades e calibração gráfica permanecem abertas. |
 | Publicação e URL da demo | Não definidas. Criar o repositório não publica uma aplicação. |
 | Portfólio | Case existente continua conceitual; publicação editorial futura. |
 
 ## Próximo passo
 
-Retomar a discussão de arquitetura e o escopo da primeira prova técnica com o usuário. Antes de qualquer implementação, explicar:
+Definir se os cardumes entram na primeira entrega ou em etapa posterior. A arquitetura já foi discutida. Ao delimitar a futura prova técnica, considerar os seguintes pontos:
 
 1. Como controlador, adaptador e motor se dividem.
 2. O que pode ser usado da referência e quais extensões ainda são hipóteses.
@@ -59,6 +59,8 @@ Quando o usuário pedir para implementar, começar por uma prova isolada de inte
 - Links técnicos e autoria: `REFERENCES.md`.
 
 ## Validação desta base
+
+Em 16/12/2026, as decisões D-11 e D-12 definiram a identidade do lago e os dois temas. As artes conceituais estão em `docs/conceitos/`. A validação documental abrange os links locais e a integridade das cópias dos PNGs. A comparação com a aplicação fica para a futura prova técnica.
 
 A preparação inclui conferência dos links locais e do fechamento dos blocos Markdown. Nenhum teste gráfico, teste de aplicação ou medição de desempenho foi realizado, pois ainda não existe runtime.
 

@@ -60,7 +60,8 @@ Nenhuma rota, descrição pública, tecnologia declarada ou estado do case será
 | Pausa, reinício, teclado, toque e movimento reduzido | Essencial |
 | Estados de carregamento, indisponibilidade e recuperação | Essencial |
 | Folhas flutuantes, partículas e bolhas discretas | Posterior |
-| Cardume com comportamento coletivo e maior diversidade de peixes | Posterior |
+| Pequenos cardumes como movimento secundário junto às carpas | Parte da [identidade escolhida](direcao-artistica.md). A etapa de entrada continua em aberto. |
+| Maior diversidade de espécies e comportamentos coletivos avançados | Posterior |
 | Captura de imagem da cena e tela cheia | Posterior |
 | Submersão do conteúdo HTML com refração do texto | Experimental |
 | Aplicação do efeito em outras páginas do portfólio | Experimental |
@@ -157,8 +158,8 @@ Para considerar a primeira versão concluída: atender os requisitos essenciais,
 
 ## 12. Questões a resolver durante os estudos
 
-- Quantidade e variedade de peixes que melhor equilibram composição e custo; ponto inicial proposto: três a cinco peixes maiores, cardume posterior.
-- Aparência própria: fundo, espécies, paleta e intensidade da luz, preservando a vista superior da referência.
+- Quantidade de carpas e tamanho dos pequenos cardumes que equilibram composição e custo. Comparar a cena de carpas sozinhas com a composição híbrida antes de fechar o escopo da primeira versão.
+- Calibrar a luz, as texturas e as variedades de carpas conforme as [referências definitivas](direcao-artistica.md) de Marfim e Jade profundo.
 - Quanto do motor será mantido e quanto exigirá extensão; decidir com a prova de integração, sem prometer de antemão uma reescrita completa.
 - Adaptação necessária para limitar o motor à área da demonstração, em vez de envolver todo o documento.
 - Dispositivos de referência disponíveis e limites de qualidade por perfil.

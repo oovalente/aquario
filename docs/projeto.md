@@ -226,6 +226,8 @@ Parar e recriar o motor não equivale automaticamente a pausar: pode perder posi
 | D-08 | Preservar conteúdo sem WebGL2 ou JavaScript. | Diretriz | A demonstração gráfica não pode impedir acesso ao projeto. |
 | D-09 | Refração de HTML depois da cena independente. | Adiada | Aumenta os riscos de compatibilidade e integração. |
 | D-10 | Calibrar quantidade de peixes e resolução com medidas. | Proposta | Evita assumir que o desempenho do autor se repetirá aqui. |
+| D-11 | Lago ornamental minimalista e naturalista, com carpas e pequenos cardumes. | Diretriz escolhida em 16/12/2026. | A opção híbrida combina a presença individual das carpas com o movimento coletivo dos peixes menores. Preserva a vista superior, a contemplação e a interação. Ver [direção artística](direcao-artistica.md). |
+| D-12 | Marfim no modo claro e Jade profundo no escuro. | Diretriz escolhida em 16/12/2026. | O estudo com jade diluído no claro deu lugar à água incolor sobre marfim para preservar a luminosidade do fundo e distinguir os temas. As [duas referências](direcao-artistica.md) mantêm a mesma composição. |
 
 Alternativas consideradas: Canvas 2D facilita um protótipo simples, mas exigiria outra abordagem para os efeitos visados; Three.js pode ajudar numa futura cena 3D, mas não é necessário para usar o motor atual; sprites desenhados quadro a quadro facilitam direção de arte, mas mudam o método de deformação e iluminação. Reavaliar somente com uma necessidade concreta.
 
