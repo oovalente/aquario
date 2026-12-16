@@ -1,0 +1,15 @@
+# Dependências e resultados futuros de build
+node_modules/
+dist/
+coverage/
+
+# Configurações privadas
+.env
+.env.*
+!.env.example
+
+# Arquivos locais e temporários
+.DS_Store
+Thumbs.db
+*.log
+*.tmp

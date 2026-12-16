@@ -1,0 +1,368 @@
+# Aquário — construção, arquitetura e base para o case
+
+> Documento trazido do planejamento no portfólio em 16/12/2026. Este repositório independente passa a ser sua fonte principal. Menções ao gerador, aos templates e às rotas do portfólio descrevem a integração de origem, não arquivos já existentes aqui. Leia [Integração com o portfólio](integracao-portfolio.md) e [Continuidade](continuidade.md).
+
+
+Data de criação: 16/12/2026. Estado: planejamento. Implementação e resultados ainda não realizados.
+
+Leia primeiro [Requisitos](requisitos.md) para entender os objetivos e critérios de aceitação. Este documento explica como construir a experiência e como registrar o trabalho para, ao final, escrever sua página no portfólio.
+
+## 1. Ideia central e pergunta do projeto
+
+Transformar uma área do navegador em um ambiente aquático visto de cima, no qual o movimento dos peixes e a resposta da água produzam sensação de vida e profundidade.
+
+**Pergunta central:** como combinar comportamento, deformação do corpo, água e iluminação em uma experiência convincente, mantendo interação acessível e custo adequado ao navegador?
+
+O projeto é um estudo de computação gráfica aplicado à web. A interface deve ser simples: observar, alimentar, agitar a água, pausar e reiniciar. Complexidade de shaders e parâmetros fica na documentação e nas ferramentas de desenvolvimento.
+
+## 2. O que aprendemos com a referência
+
+A referência fornecida é o vídeo `2026-12-15_16-12-18.mp4`, do site de [Shu Ding](https://shud.in/). A análise visual mostrou peixes vistos de cima, sombras deslocadas, folhas nas bordas e ondulações que deformam a página. A revisão do [repositório](https://github.com/shuding/shud.in) localizou o motor, a integração e uma explicação técnica.
+
+| Fonte | O que sabemos | Como ajuda |
+| --- | --- | --- |
+| Vídeo, aproximadamente 0–5 s | Água, peixes e luz compõem uma cena contínua. | Referência de composição e intensidade visual. |
+| Vídeo, aproximadamente 10–12 s | Ondulações também deformam o texto. | Diferencia ambiente aquático de refração de conteúdo HTML. |
+| Vídeo, aproximadamente 21 s | A página aparece sem o efeito. | Referência para ativação e retorno ao conteúdo normal. |
+| `lib/underwater/underwater.js` | Há um motor JavaScript com shaders e simulação. | Base autorizada para estudo e integração. |
+| `components/underwater.tsx` e `water-runner.tsx` | O site carrega o motor sob demanda e controla seu ciclo de vida. | Exemplo de integração; React não precisa ser adotado pelo portfólio. |
+| `lib/underwater/underwater.d.ts` | Existe uma interface de configuração e controle. | Delimita o que podemos ajustar sem alterar o motor. |
+| `app/thoughts/_articles/water.mdx` | Texto técnico marcado como rascunho descreve superfície, luz e peixes. | Material de estudo, com afirmações do autor a verificar no nosso ambiente. |
+
+O usuário confirmou autorização para reutilização em 16/12/2026. Registrar origem e autoria ao incorporar o código. Não apresentar o motor original como criação nossa.
+
+Não há medição local de desempenho do aquário nesta etapa. Valores mencionados pelo autor descrevem o ambiente dele e não serão usados como resultados do nosso projeto.
+
+## 3. Vocabulário para entender a construção
+
+| Termo | Significado no projeto |
+| --- | --- |
+| Simulação | Atualização do mundo: posição, velocidade, comportamento, comida e água. |
+| Renderização | Transformação desse estado em uma imagem visível. |
+| CPU | Executa a lógica geral e prepara dados para a placa gráfica. |
+| GPU | Calcula muitas operações gráficas em paralelo. |
+| WebGL2 | Interface do navegador para programar a GPU e desenhar no canvas. |
+| Shader | Programa que calcula posições ou aparência na GPU, normalmente escrito em GLSL. |
+| Malha | Conjunto de vértices e triângulos que forma o corpo do peixe. |
+| Textura | Grade de dados lida pela GPU; pode guardar uma imagem, altura da água ou luz. |
+| Framebuffer | Destino intermediário onde a GPU desenha antes da imagem final. |
+| Cáusticas | Manchas e linhas de luz concentradas pela refração na superfície da água. |
+| Refração | Mudança de direção da luz ao atravessar a água; produz distorções aparentes. |
+| DPR | Relação entre pixels físicos e pixels CSS. Aumentá-lo melhora detalhe e eleva o custo. |
+| HTML-in-Canvas | Recurso de integração entre conteúdo HTML e canvas; disponibilidade deve ser detectada. |
+
+## 4. Base tecnológica e ferramentas
+
+| Ferramenta ou recurso | Papel | Decisão nesta etapa |
+| --- | --- | --- |
+| HTML e CSS existentes | Estrutura, instruções e controles acessíveis | Manter. |
+| JavaScript em módulos | Integração, estado e eventos | Manter o padrão do repositório. |
+| WebGL2 e GLSL | Água, peixes, luz e composição | Base gráfica proposta. |
+| Motor `underwater` da referência | Ponto de partida para a prova técnica | Reaproveitamento autorizado; extensão a avaliar. |
+| Python e `tools/build_portfolio.py` | Geração e servidor local | Aproveitar infraestrutura atual. |
+| Git e ferramentas do navegador | Histórico, depuração e perfil de desempenho | Usar desde a prova inicial. |
+| Editor de código atual | Leitura e adaptação do motor | Suficiente para começar. |
+| Inkscape/Figma | Estudos de composição e diagramas | Opcionais; não são dependências de execução. |
+| Blender/Aseprite | Arte 3D ou sprites | Adiar: a proposta inicial usa geometria e aparência procedural. |
+| Ferramenta de inspeção de chamadas WebGL | Diagnóstico de passes e recursos | Adotar se o perfil indicar necessidade. |
+
+Não é necessário migrar o site para React, Next.js, Unity ou Godot. Também não é necessário adicionar Three.js para iniciar a integração do motor existente. Se uma ferramenta de build se tornar útil para shaders ou depuração, registrar o motivo; a saída publicada deve continuar sendo estática.
+
+## 5. Arquitetura proposta
+
+Há duas partes: a aplicação do portfólio, que controla a experiência, e o motor gráfico, que executa simulação e desenho.
+
+```text
+Página HTML gerada + instruções + controles
+                    |
+                    v
+Controlador da experiência
+  estado, preferências, visibilidade e mensagens
+                    |
+                    v
+Adaptador do motor
+  carregar, traduzir opções, iniciar e encerrar
+                    |
+                    v
+Motor gráfico de referência / extensões próprias
+  comportamento -> peixes e comida
+  superfície    -> ondas e perturbações
+  renderização  -> luz, sombras e imagem final
+                    |
+                    v
+Canvas WebGL2
+```
+
+Eventos de interface chegam ao controlador, que verifica o estado e encaminha ações ao adaptador. O motor retorna disponibilidade ou falhas; a página apresenta mensagens sem expor detalhes técnicos desnecessários.
+
+Essa separação concentra a dependência externa em um ponto e permite explicar quais partes são do autor, quais foram adaptadas e quais foram desenvolvidas neste projeto.
+
+### 5.1 Organização prevista dos arquivos
+
+Os caminhos abaixo são uma proposta; não representam arquivos já implementados.
+
+```text
+aquarium/
+  main.mjs                  inicialização da experiência
+  controller.mjs            estado, pausa e ciclo de vida
+  engine-adapter.mjs        interface com o motor de referência
+  config.mjs                parâmetros e limites de qualidade
+  vendor/underwater.js      versão incorporada do motor
+  vendor/ORIGIN.md           origem, revisão e modificações
+  shaders/                  apenas se forem criados shaders próprios
+aquarium.css                layout da cena e dos controles
+tools/templates/aquarium.html
+assets/aquarium/             imagem alternativa e recursos de execução
+docs/aquario/
+  requisitos.md
+  projeto.md
+  evidencias/               material de processo, quando produzido
+```
+
+Arquivos de runtime ficam separados de vídeos, medições e referências de pesquisa. Não criar módulos vazios apenas para reproduzir uma estrutura idealizada; extrair responsabilidades conforme a implementação exigir.
+
+### 5.2 Limites conhecidos da API da referência
+
+A [declaração consultada](https://github.com/shuding/shud.in/blob/main/lib/underwater/underwater.d.ts) expõe `start(options)`, `stop()`, configuração de parâmetros e `splash(x, y, strength)`. Também permite escolher modo de captura ou sobreposição, quantidade de peixes, bolhas, plantas, interatividade e DPR máximo.
+
+Ela não declara operações específicas de pausa, passo de simulação, alimentação por botão ou montagem em um contêiner arbitrário. Portanto, esses pontos precisam ser inspecionados no motor; não podemos presumir que basta chamar uma função pública existente.
+
+O arquivo disponível é uma distribuição compactada com trechos de shaders legíveis. Se não houver uma fonte mais adequada, preservar uma cópia de referência e manter alterações rastreáveis. Evitar editar o arquivo de forma indiscriminada antes de compreender seus estados e recursos.
+
+O primeiro estudo deve responder:
+
+1. O motor funciona nos navegadores e dispositivos disponíveis?
+2. O modo de sobreposição pode ser limitado à cena do Lab?
+3. Como pausar realmente simulação e efeitos, preservando o estado?
+4. Como oferecer alimentação e perturbação por controles HTML?
+5. Como o encerramento libera eventos, canvas e recursos da GPU?
+
+Se o motor exigir controle de todo o documento, comparar uma adaptação para contêiner com um documento isolado em iframe de mesma origem. O iframe limita interferência no portfólio, mas exige atenção a foco, dimensionamento e comunicação. Registrar a escolha após o experimento.
+
+## 6. Como o mundo funciona
+
+### 6.1 Estado e tempo
+
+O estado do mundo contém peixes, partículas de comida, superfície e parâmetros. Cada atualização avança por um intervalo de tempo, em vez de depender de quantos quadros a tela desenha.
+
+Exemplo conceitual: posição é atualizada pela velocidade multiplicada pelo tempo decorrido. Ao voltar de uma aba oculta, o tempo acumulado deve ser descartado ou limitado. Caso contrário, peixes e ondas podem saltar.
+
+Preferir simulação com passo controlado e desenho sincronizado por `requestAnimationFrame`, se o motor permitir. Confirmar o comportamento existente antes de alterar sua integração temporal.
+
+### 6.2 Comportamento dos peixes
+
+Cada peixe mantém posição, direção, velocidade, fase do nado e objetivo. O ciclo proposto é:
+
+```text
+Explorar <-> Deslizar
+   |            |
+   +--> Buscar comida --> Explorar
+   |
+   +--> Reagir à perturbação --> Recuperar --> Explorar
+```
+
+Uma reação temporária deve ter prazo para terminar. Comida expira, objetivos inválidos são abandonados e a velocidade tem limites. Pequenas variações são controladas para evitar tremores causados por sorteios a cada quadro.
+
+A direção muda gradualmente. O corpo curva com a trajetória e uma onda se propaga ao longo da coluna até a cauda. Impulso e deslizamento criam variação de ritmo. Esses mecanismos podem ser estudados e ajustados no motor, sem pressupor uma implementação do zero.
+
+### 6.3 Superfície da água
+
+Uma grade representa a altura e o movimento da superfície. Perturbar uma região altera seu estado; a interação com células vizinhas espalha a onda. Uma parcela do movimento é amortecida para a água não acumular energia indefinidamente.
+
+É comum alternar duas texturas: uma fornece o estado anterior, outra recebe o próximo, e seus papéis são trocados. Isso evita ler e escrever no mesmo destino durante o cálculo. Verificar a organização real do motor durante o estudo.
+
+Ondas amplas dão movimento de fundo. Perturbações locais respondem ao ponteiro, aos peixes e à comida. A resolução dessa grade é independente da resolução final da tela e pode ser reduzida para controlar custo.
+
+### 6.4 Luz, sombras e composição
+
+A inclinação da superfície altera a direção da luz. Sua concentração produz cáusticas; sua passagem pelos peixes produz sombras. Essas pistas fazem um fundo simples parecer profundo.
+
+Ordem conceitual de trabalho, não promessa de reprodução literal dos passes do motor:
+
+1. Atualizar comportamento e posições.
+2. Atualizar a superfície e calcular inclinações.
+3. Preparar iluminação e oclusão.
+4. Desenhar peixes, sombras e elementos do ambiente.
+5. Compor água, refração e detalhes finais.
+
+A primeira versão deve controlar intensidade e custo desses efeitos. Escamas detalhadas, dispersão de cores e brilho adicional podem ser refinados depois de o movimento e a estabilidade estarem validados.
+
+### 6.5 Refração de conteúdo HTML
+
+Desenhar água e peixes em uma área própria é diferente de usar a página inteira como textura. O segundo caso também precisa preservar seleção de texto, foco, cliques, rolagem e componentes do site.
+
+Por isso, HTML-in-Canvas será um estudo opcional posterior, com detecção de capacidade e alternativa sem distorção de texto. O projeto pode ser concluído com a experiência independente funcionando bem.
+
+## 7. Ciclo de vida da experiência
+
+Estados previstos: `estático`, `carregando`, `executando`, `pausado` e `erro`. O controlador diferencia pausa escolhida pela pessoa de suspensão temporária por visibilidade.
+
+| Evento | Resposta esperada |
+| --- | --- |
+| Abrir com movimento normal | Carregar somente na experiência e iniciar quando a cena estiver disponível e visível. |
+| Abrir com movimento reduzido | Manter composição estática; oferecer ativação explícita. |
+| Pausar manualmente | Congelar simulação e desenho contínuo, preservando a cena. |
+| Ocultar aba ou sair da área visível | Suspender atividade sem apagar a escolha de pausa. |
+| Voltar à cena | Retomar somente quando a preferência e o estado manual permitirem. |
+| Reiniciar | Recriar o mundo sem duplicar infraestrutura; preservar pausa manual. |
+| Falhar ou perder contexto | Encerrar o que for necessário e mostrar alternativa compreensível. |
+| Encerrar | Remover listeners, cancelar ciclos e liberar recursos próprios. |
+
+Parar e recriar o motor não equivale automaticamente a pausar: pode perder posições e reconstruir o mundo. Essa diferença deve ser resolvida na prova técnica e aparecer no registro de decisões.
+
+## 8. Decisões e alternativas
+
+“Diretriz” registra uma orientação do planejamento; “proposta” exige experimento; “adiada” fica fora da primeira entrega. Nenhuma linha indica implementação concluída.
+
+| ID | Decisão | Estado | Motivo e consequência |
+| --- | --- | --- | --- |
+| D-01 | Preservar a vista superior da referência. | Diretriz | Permite estudar água, sombras e curvas do corpo como elementos centrais. |
+| D-02 | Começar pelo motor autorizado da referência. | Proposta | Reduz investigação inicial; exige compreender código compacto e delimitar adaptações. |
+| D-03 | Usar WebGL2 para a cena completa. | Proposta | Adequado aos shaders de água e iluminação; precisa de alternativa estática. |
+| D-04 | Manter HTML/CSS e geração estática existentes. | Diretriz | Evita migração de infraestrutura sem necessidade do produto. |
+| D-05 | Separar case e demonstração. | Proposta | `/projetos/aquario/` explica; `/lab/aquario/` permite experimentar. |
+| D-06 | Usar controles HTML externos ao canvas. | Diretriz | Favorece teclado, leitura de estados e manutenção. |
+| D-07 | Isolar o motor em adaptador. | Proposta | Centraliza tradução de opções e gerenciamento da dependência. |
+| D-08 | Preservar conteúdo sem WebGL2 ou JavaScript. | Diretriz | A demonstração gráfica não pode impedir acesso ao projeto. |
+| D-09 | Refração de HTML depois da cena independente. | Adiada | Aumenta os riscos de compatibilidade e integração. |
+| D-10 | Calibrar quantidade de peixes e resolução com medidas. | Proposta | Evita assumir que o desempenho do autor se repetirá aqui. |
+
+Alternativas consideradas: Canvas 2D facilita um protótipo simples, mas exigiria outra abordagem para os efeitos visados; Three.js pode ajudar numa futura cena 3D, mas não é necessário para usar o motor atual; sprites desenhados quadro a quadro facilitam direção de arte, mas mudam o método de deformação e iluminação. Reavaliar somente com uma necessidade concreta.
+
+Para mudar uma decisão, registrar data, motivo, alternativas, impacto e evidência. Não apagar o motivo de uma troca relevante: ele pode se tornar parte útil do case.
+
+## 9. Roteiro de estudo e construção
+
+| Ordem | Estudo | Pergunta que deve ser respondida | Material a guardar |
+| --- | --- | --- | --- |
+| 1 | Executar a referência isoladamente | O que funciona no nosso ambiente e o que depende do navegador? | Revisão do motor, captura e observações. |
+| 2 | Ciclo de vida e isolamento | Conseguimos iniciar, pausar, retomar e encerrar sem afetar o site? | Fluxo de estados e registro das adaptações. |
+| 3 | Nado sem efeitos intensos | Como trajetória, impulso e coluna produzem naturalidade? | Vídeo curto e parâmetros comparados. |
+| 4 | Superfície sem peixes | Como ondas se propagam, interagem e desaparecem? | Imagem da grade ou visualização de diagnóstico. |
+| 5 | Luz e profundidade | Qual contribuição visual vem de cada efeito? | Comparações com e sem sombras/cáusticas. |
+| 6 | Alimentação e perturbações | As ações são compreensíveis e operáveis em todos os modos? | Registro por mouse, toque e teclado. |
+| 7 | Perfis de qualidade | O que custa mais e qual redução preserva melhor a cena? | Tabela de medições por ambiente. |
+| 8 | Portfólio e acabamento | A experiência se integra sem prejudicar navegação ou leitura? | Capturas finais, limitações e verificações. |
+
+As entregas e critérios detalhados estão em [Requisitos](requisitos.md). Não há estimativa de prazo fechado: a prova técnica deve dimensionar o esforço das adaptações.
+
+## 10. Registro do processo e das evidências
+
+Para cada marco relevante, registrar o que mudou, por que mudou e como foi verificado. Guardar recursos de comparação com nomes legíveis, por exemplo `2026-12-xx-nado-antes-depois.mp4`, quando realmente existirem.
+
+| Data/revisão | Problema observado | Mudança e motivo | Origem do código | Verificação | Evidência |
+| --- | --- | --- | --- | --- | --- |
+| A preencher | A preencher | A preencher | Referência / adaptação / autoria própria | A preencher | A preencher |
+
+Medições devem incluir aparelho/GPU, sistema, navegador, viewport, DPR, perfil, quantidade de peixes, duração, tempo de quadro médio e percentil 95. Registrar também artefatos visuais ou falhas; números bons não substituem observação.
+
+Evidências desejadas para o case:
+
+- Cena completa em desktop e celular.
+- Sequência mostrando impulso, curva e deslizamento.
+- Comparação com e sem luz e sombras, na mesma composição.
+- Alimentação e resposta à água, com legenda explicativa.
+- Controle por teclado e composição com movimento reduzido.
+- Tabela de desempenho com contexto e limitações.
+- Diagrama da arquitetura realmente entregue.
+- Crédito ao motor de origem e descrição das contribuições próprias.
+
+Publicar somente recursos produzidos e conferidos. O vídeo local de inspiração não deve ser tratado como demonstração do nosso trabalho.
+
+## 11. Base editorial para a página do projeto
+
+### 11.1 Texto inicial de planejamento
+
+Os textos abaixo descrevem a intenção atual. Ao concluir, reescrever no passado somente aquilo que foi executado, substituindo hipóteses por decisões e evidências.
+
+**Título:** Aquário.
+
+**Resumo proposto:** Um ambiente aquático interativo no navegador, com peixes vistos de cima, ondulações e luz em movimento.
+
+**Contexto:** Quero explorar como uma página web pode transmitir a sensação de um ambiente vivo. A referência de Shu Ding aproxima computação gráfica e interação cotidiana: peixes, água e luz respondem à presença de quem navega.
+
+**Desafio:** Como combinar nado orgânico, profundidade e água interativa sem comprometer a fluidez, a acessibilidade e a navegação do portfólio?
+
+**Abordagem planejada:** Partir do estudo e da integração do motor de referência, compreender separadamente movimento, superfície e iluminação, e adaptar a experiência ao portfólio com controles acessíveis e qualidade ajustada ao dispositivo.
+
+**Resultado:** ainda não disponível.
+
+**Aprendizados:** ainda não disponíveis; preencher com descobertas observadas durante a construção.
+
+### 11.2 Perguntas para escrever o case final
+
+1. Que experiência foi efetivamente entregue e para quem?
+2. Qual era o principal desafio, e como se manifestava no protótipo?
+3. Que partes vieram do motor de Shu Ding e quais foram nossas contribuições?
+4. Quais alternativas foram comparadas e por que a arquitetura final foi escolhida?
+5. Como comportamento, corpo, luz e água contribuíram para o resultado?
+6. Quais compromissos foram necessários para desempenho e compatibilidade?
+7. Como teclado, toque, pausa e movimento reduzido foram verificados?
+8. Quais medidas, capturas e comparações comprovam as conclusões?
+9. Quais limitações permanecem e o que faria sentido desenvolver depois?
+
+### 11.3 Mapeamento para o portfólio existente
+
+A fonte editorial é `content/portfolio.json`; o gerador é `tools/build_portfolio.py`. Não editar o texto diretamente no HTML gerado. Os Markdown desta pasta não são importados automaticamente: são fonte de pesquisa e redação para a edição futura do JSON.
+
+| Campo do case | Fonte neste documento | Cuidado ao publicar |
+| --- | --- | --- |
+| `slug`, `title` | Nome e rota atuais | Preservar `aquario` salvo decisão de migração. |
+| `summary` | Resumo editorial | Descrever o que estiver disponível. |
+| `context` | Contexto e referência | Citar a inspiração de forma clara. |
+| `challenge` | Pergunta central e problemas observados | Usar um desafio concreto. |
+| `approach` | Decisões e registro do processo | Explicar a solução final e as contribuições próprias. |
+| `technologies` | Arquitetura entregue | Incluir somente tecnologias realmente usadas. |
+| `role`, `period` | Registro real de autoria e datas | Preencher ao conhecer o trabalho executado. |
+| `status` | Estado real do projeto | Atualmente `Conceito`; atualizar conforme a entrega. |
+| `evidence` | Capturas e comparações conferidas | Usar blocos suportados pelo gerador. |
+| `result` | Registro de validação | Texto com resultados verificáveis; manter `null` até existir. |
+| `learnings` | Decisões e descobertas | Registrar aprendizados específicos; manter `null` até existir. |
+| `links` | Demonstração e repositório | Usar destinos reais e acessíveis. |
+| `cover`, `coverAlt` | Recurso visual final | Distinguir ilustração editorial de captura do produto. |
+
+O gerador atual já oferece contexto, abordagem, evidências, resultados, aprendizados e links. `context`, `challenge`, `approach`, `result` e `learnings` são textos; `evidence` aceita uma lista de blocos, como imagem, parágrafo, diagrama e tabela; `links` usa objetos com `title` e `url`.
+
+Para a demonstração, avaliar uma entrada em `experiments` e um template específico: a geração genérica do Lab não incorpora automaticamente um motor gráfico. Registrar a rota em `content/routes.json` pelo fluxo de geração correspondente e usar o mecanismo existente de hashes para recursos.
+
+A legenda da capa é atualmente fixa como “Capa editorial ilustrativa.” no gerador. Se a capa passar a ser uma captura real, ajustar também essa lógica para que o case não tenha uma legenda incorreta. Recursos selecionados para publicação devem ir para `assets/`, com texto alternativo e legenda; `docs/` guarda o processo.
+
+### 11.4 Estrutura narrativa sugerida
+
+1. Apresentação visual e descrição curta da experiência.
+2. Contexto, referência e desafio.
+3. Abordagem e decisões que explicam o resultado.
+4. Evidências visuais com legendas, incluindo comparações úteis.
+5. Resultados, ambientes testados e limitações.
+6. Aprendizados e próximos estudos.
+7. Links da demonstração, repositório e crédito da referência.
+
+A página deve explicar o trabalho para alguém que não acompanhou a conversa. Não precisa reproduzir todos os requisitos ou o diário completo; selecionar decisões e evidências que sustentem a narrativa.
+
+## 12. Checklist para fechar a documentação e o case
+
+- [ ] Confrontar requisitos essenciais com a implementação entregue.
+- [ ] Atualizar a arquitetura para refletir os arquivos e fluxos reais.
+- [ ] Registrar origem e revisão do motor incorporado.
+- [ ] Distinguir estudo, adaptação e código próprio.
+- [ ] Completar evidências, medições e matriz de compatibilidade.
+- [ ] Registrar limitações sem apresentar metas como resultados.
+- [ ] Revisar resumo, contexto, desafio e abordagem.
+- [ ] Preencher resultados e aprendizados com fatos observados.
+- [ ] Confirmar autoria, período, tecnologias e links.
+- [ ] Conferir capa, legenda, textos alternativos e créditos.
+- [ ] Atualizar o JSON, gerar o site e verificar a página resultante.
+
+## 13. Referências de trabalho
+
+- [Requisitos do Aquário](requisitos.md).
+- [Estrutura editorial do portfólio](integracao-portfolio.md).
+- [Design system](https://github.com/oovalente/valentim-portfolio/blob/main/docs/design-system-v3.md).
+- [Código do site de Shu Ding](https://github.com/shuding/shud.in).
+- [Motor underwater](https://github.com/shuding/shud.in/blob/main/lib/underwater/underwater.js).
+- [Interface de tipos do motor](https://github.com/shuding/shud.in/blob/main/lib/underwater/underwater.d.ts).
+- [Integração com a página](https://github.com/shuding/shud.in/blob/main/components/underwater.tsx).
+- [Inicialização e encerramento](https://github.com/shuding/shud.in/blob/main/components/water-runner.tsx).
+- [Water: explicação técnica em rascunho](https://github.com/shuding/shud.in/blob/main/app/thoughts/_articles/water.mdx).
+
+Links de código apontam para `main` e podem mudar. Ao incorporar a referência, registrar uma revisão exata em `ORIGIN.md`; este documento não fixa uma versão que ainda não foi selecionada.
