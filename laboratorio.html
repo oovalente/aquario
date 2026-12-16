@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aquário · População</title>
+<link rel="stylesheet" href="styles/laboratorio.css">
+<main>
+  <header><span>ESTUDO 2.1 &nbsp; / &nbsp; POPULAÇÃO</span><a href="#notas">Sobre o estudo ↓</a></header>
+  <h1>Aquário</h1>
+  <p>Toque para criar ondas ou mantenha pressionado para alimentar as carpas.</p>
+  <div id="lago">
+    <img src="assets/populacao.png" alt="Cinco carpas vistas de cima em torno de oito peixes pequenos no centro do lago.">
+  </div>
+  <div class="bar">
+    <output id="estado">Cena estática</output>
+    <label><input id="interacao" type="checkbox" checked> Gestos na água</label>
+  </div>
+  <div class="actions">
+    <button id="iniciar" disabled>Iniciar</button>
+    <button id="pausar" disabled>Pausar</button>
+    <button id="comida" disabled>Alimentar</button>
+    <button id="onda" disabled>Agitar água</button>
+    <button id="parar" disabled>Encerrar</button>
+  </div>
+  <footer id="notas">
+    <strong>Sobre o estudo</strong>
+    <p>Cinco carpas e um cardume de oito peixes pequenos. Encerre e inicie novamente para reencontrar os mesmos indivíduos. Motor de <a href="https://github.com/shuding/shud.in">Shu Ding</a>.</p>
+    <noscript>Ative o JavaScript para iniciar a experiência.</noscript>
+  </footer>
+</main>
+<script type="module" src="src/laboratorio.mjs"></script>
+</html>

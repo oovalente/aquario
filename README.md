@@ -2,7 +2,7 @@
 
 Experiência web de um ambiente aquático visto de cima, inspirada no trabalho de [Shu Ding](https://shud.in/): peixes com nado orgânico, água interativa, iluminação e sombras.
 
-**Etapa 2.1 — População.** Cinco carpas e oito peixes pequenos. Consulte o [registro da população](docs/carpas-e-cardumes.md), a [prova de integração](docs/evidencias/etapa-01.md) e a [procedência do motor](vendor/underwater/ORIGIN.md).
+**Etapa 2.1.1 — Experiência imersiva.** Cinco carpas e oito peixes pequenos. Consulte o [registro da população](docs/carpas-e-cardumes.md), a [prova de integração](docs/evidencias/etapa-01.md) e a [procedência do motor](vendor/underwater/ORIGIN.md).
 
 ## Comece por aqui
 
@@ -17,7 +17,7 @@ Agentes de desenvolvimento devem ler também [AGENTS.md](AGENTS.md).
 ## Visão da arquitetura
 
 ```text
-Pessoa -> controles HTML -> controlador -> adaptador -> motor WebGL2
+Pessoa -> teclado e gestos -> controlador -> adaptador -> motor WebGL2
                                                        |
                           comportamento -> peixes -----+
                           comida --------> objetivos   |
@@ -27,7 +27,7 @@ Pessoa -> controles HTML -> controlador -> adaptador -> motor WebGL2
                                                 imagem no canvas
 ```
 
-A página usa módulos JavaScript, controles HTML e uma cena WebGL2 em iframe de mesma origem. A [lista de indivíduos](src/fish/population.mjs) é recriada ao iniciar. A posição inicial e os padrões são definidos. As trajetórias variam.
+A página usa módulos JavaScript, instruções em HTML e uma cena WebGL2 em iframe de mesma origem. A [lista de indivíduos](src/fish/population.mjs) é recriada ao iniciar. A posição inicial e os padrões são definidos. As trajetórias variam.
 
 ## Como continuar em outra conversa
 
@@ -45,11 +45,14 @@ Na raiz do repositório, com Python 3, execute:
 python -m http.server 8765 --bind 127.0.0.1
 ```
 
-Abra [o laboratório](http://127.0.0.1:8765/) e selecione **Iniciar**. Use Ctrl+C no terminal para encerrar o servidor. A cena requer WebGL2. O navegador usa os arquivos locais sem build.
+Abra [o Aquário](http://127.0.0.1:8765/). A cena ocupa a janela e começa em repouso. **W** inicia ou encerra, **Espaço** pausa ou retoma, **Enter** alimenta no centro e **A** agita a água. Um clique ou toque solta cinco grãos naquele ponto. Arraste para criar rastros. Em telas sensíveis ao toque, toque para iniciar e use o texto inferior para pausar, retomar ou encerrar.
 
-Para repetir os testes em outro terminal, use Chrome e Playwright para Python (versão testada 1.66.0). Cada medição grava um novo diretório em `resultados-locais/`, ignorado pelo Git. A imagem de repouso é uma [captura da população](assets/populacao.png). O script medir.py conserva a referência de cinco peixes da Etapa 1.
+O [laboratório](http://127.0.0.1:8765/laboratorio.html) conserva os controles da prova técnica e o gesto de manter pressionado. Use Ctrl+C no terminal para encerrar o servidor. A cena requer WebGL2. O navegador usa os arquivos locais sem build.
+
+Para repetir os testes em outro terminal, use Chrome e Playwright para Python (versão testada 1.66.0). Cada medição grava um novo diretório em `resultados-locais/`, ignorado pelo Git. A página usa capturas da cena em três proporções. O laboratório mantém a [captura da população](assets/populacao.png). O script medir.py conserva a referência de cinco peixes da Etapa 1.
 
 ```powershell
+python tools/imersao.py
 python tools/populacao.py
 python tools/verificar.py
 python tools/regressao.py

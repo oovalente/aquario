@@ -1,17 +1,18 @@
-body { margin:0; background:#f6f5ef; color:#153e39; font:1rem/1.5 system-ui }
-main { width:min(94%, 900px); margin:3vh auto }
-header,.bar,.actions { display:flex; align-items:center; flex-wrap:wrap; gap:.6rem }
-header,.bar { justify-content:space-between }
-header { font-size:.8rem; letter-spacing:.09em }
-h1 { font:normal clamp(3rem,8vw,5rem) Georgia,serif; margin:.3em 0 0 }
-a { color:inherit; text-underline-offset:.22em }
-#lago { position:relative; background:white; height:clamp(280px,52vh,560px); border-radius:18px; overflow:hidden }
-img,iframe { position:absolute; inset:0; border:none; width:100%; height:100%; object-fit:contain }
-.bar { margin:1rem 0 }
-button,label { min-height:44px; display:inline-flex; align-items:center; gap:.5em }
-button { background:transparent; border:1px solid; color:inherit; font:inherit; border-radius:2rem; padding:.6em 1.2em; cursor:pointer }
-button:enabled:hover,#iniciar:enabled { background:#153e39; color:white }
-button:disabled { opacity:.48; cursor:default }
-:focus-visible { outline:3px solid #b24917; outline-offset:3px }
-footer { margin-top:2rem; border-top:1px solid #c9cec5; padding:1rem 0 }
-input { accent-color:#153e39 }
+body { margin:0; background:#fff; overflow:hidden }
+#lago, img, iframe { position:fixed; inset:0; width:100%; height:100%; border:0 }
+img { object-fit:contain; user-select:none; pointer-events:none }
+#atalhos, #estado { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
+#instrucoes {
+  position:fixed; inset:auto 0 max(14px,env(safe-area-inset-bottom));
+  display:flex; justify-content:center; flex-wrap:wrap; align-items:center;
+  gap:0 clamp(16px,3vw,38px); padding:0 12px;
+  color:#465e59; font:12px/1.5 ui-monospace,Consolas,monospace;
+  letter-spacing:.025em; text-align:center; text-shadow:0 0 4px white,0 0 2px white;
+  pointer-events:none; user-select:none;
+}
+#instrucoes span:empty { display:none }
+#instrucoes span { padding:13px 0 }
+#aviso { flex-basis:100% }
+@media (any-pointer:coarse) {
+  #alternar, #pausa { pointer-events:auto; touch-action:manipulation }
+}

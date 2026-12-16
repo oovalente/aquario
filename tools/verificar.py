@@ -7,7 +7,7 @@ with sync_playwright() as pw:
     page.set_default_timeout(15000)
     errors = []
     page.on('pageerror', lambda e: errors.append(str(e)))
-    page.goto('http://127.0.0.1:8765/')
+    page.goto('http://127.0.0.1:8765/laboratorio.html')
     status = page.locator('#estado')
     assert status.inner_text() == 'Cena estática'
     cdp = page.context.new_cdp_session(page)

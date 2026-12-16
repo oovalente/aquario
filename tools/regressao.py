@@ -29,7 +29,7 @@ with sync_playwright() as pw:
     browser = pw.chromium.launch(channel='chrome')
     page = browser.new_page(viewport=dict(width=1000,height=900))
     page.route('**/adaptado/underwater.js', instrument)
-    page.goto('http://127.0.0.1:8765/')
+    page.goto('http://127.0.0.1:8765/laboratorio.html')
     page.click('#iniciar')
     page.wait_for_selector('#onda:enabled')
     frame = page.frames[1]

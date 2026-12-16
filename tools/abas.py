@@ -39,7 +39,7 @@ events = []
 class Handler(SimpleHTTPRequestHandler):
     def do_GET(self):
         if self.path == '/':
-            body = Path('index.html').read_bytes().replace(b'</html>', script + b'</html>')
+            body = Path('laboratorio.html').read_bytes().replace(b'</html>', script + b'</html>')
         elif self.path == '/segunda':
             body = b'<title>Teste de visibilidade</title><script>setTimeout(()=>window.close(),2500)</script>'
         else:

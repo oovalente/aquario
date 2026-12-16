@@ -1,5 +1,5 @@
 // O documento próprio limita os eventos globais à superfície do lago.
-export function mount(container, interactive, population, ready, fail) {
+export function mount(container, interactive, population, ready, fail, bindInput) {
   const frame = document.createElement('iframe')
   frame.title = 'Lago interativo visto de cima'
   frame.src = 'cena.html'
@@ -15,6 +15,7 @@ export function mount(container, interactive, population, ready, fail) {
         if (!fish.id || ids.has(fish.id)) throw new Error('Identificador de peixe inválido ou duplicado')
         ids.add(fish.id)
       }
+      bindInput?.(win)
       engine = win.motor.start({ mode: 'overlay', fish: population.length, population, maxDpr: 1, interactive })
       const canvas = frame.contentDocument.querySelector('canvas')
       canvas.addEventListener('webglcontextlost', fail, { once:true })
@@ -31,7 +32,7 @@ export function mount(container, interactive, population, ready, fail) {
   return {
     pause: () => engine.pause(),
     resume: () => engine.resume(),
-    feed: () => engine.feed(frame.clientWidth / 2, frame.clientHeight / 2),
+    feed: (x = frame.clientWidth / 2, y = frame.clientHeight / 2) => engine.feed(x, y),
     splash: () => engine.splash(frame.clientWidth / 2, frame.clientHeight / 2),
     stop() {
       clearTimeout(timer)

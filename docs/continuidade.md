@@ -4,7 +4,11 @@
 
 ## Estado atual
 
-**Etapa 2.1 implementada localmente na branch codex/carpas-e-cardumes.** A aplicação inicia cinco carpas e oito peixes pequenos. Ver [captura e testes](carpas-e-cardumes.md). O motor original permanece intacto.
+**Etapa 2.1.1 implementada localmente na branch codex/carpas-e-cardumes.** O lago ocupa a janela inteira. W inicia ou encerra, Espaço pausa ou retoma e um clique alimenta no ponto escolhido. O laboratório continua em /laboratorio.html. A página principal usa capturas de repouso em três proporções.
+
+No Chrome, tools/imersao.py verificou teclado, clique, arraste, toque emulado, pausa, encerramento e redimensionamento. Passaram também populacao.py, regressao.py e adaptar.py --check. Falta conferir em celular físico.
+
+A Etapa 2.1 foi enviada ao GitHub no commit f516929. A aplicação inicia cinco carpas e oito peixes pequenos. Ver [captura e testes](carpas-e-cardumes.md). O motor original permanece intacto.
 
 O fundo do lago passou a branco liso. Conferimos a cena com ondas e em pausa no Chrome e renovamos a imagem de repouso. A Etapa 2.2 aguarda autorização.
 
@@ -41,7 +45,7 @@ O vídeo foi examinado visualmente por amostragem. Não foi analisado o áudio. 
 
 ## Próximo passo
 
-Revisar a população no laboratório. Aguardar autorização para a Etapa 2.2 antes de alterar anatomia ou pigmentação. Permanecem em aberto toque e rolagem em celular, outro motor de navegador, sessões prolongadas e medição de memória gráfica.
+Revisar a experiência imersiva em telas e dispositivos reais. Aguardar autorização para a Etapa 2.2 antes de alterar anatomia ou pigmentação. Permanecem em aberto toque e rolagem em celular, outro motor de navegador, sessões prolongadas e medição de memória gráfica.
 
 A execução e os testes estão no [README](../README.md).
 

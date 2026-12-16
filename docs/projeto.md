@@ -233,6 +233,7 @@ Parar e recriar o motor não equivale automaticamente a pausar: pode perder posi
 | D-15 | Adiar o redimensionamento da grade em pausa e transferir as ondas ao retomar. | Etapa 1.1 em 16/12/2026. | Recriar as texturas vazias descartava as ondas. A cópia na GPU preserva o campo por posição relativa com reamostragem. A imagem congelada pode mudar de proporção durante a pausa. |
 | D-16 | Elenco explícito com IDs e sementes visuais estáveis. | Etapa 2.1 em 16/12/2026. | A distribuição proporcional incluía Blue Tang. Uma lista permite escolher cinco carpas e oito pequenos sem fixar trajetórias. O total dimensiona o buffer gráfico. |
 | D-17 | Fundo branco liso no lago claro. | Etapa 2.1 em 16/12/2026. | O marfim aparecia como manchas nas áreas transparentes da água. O branco uniforme preserva a leitura dos peixes e das sombras. |
+| D-18 | Lago em toda a janela, com instruções discretas, W e alimentação por clique. | Etapa 2.1.1 em 16/12/2026. | O laboratório separado preserva os controles da prova técnica. As duas páginas compartilham o ciclo de vida da cena. |
 
 Alternativas consideradas: Canvas 2D facilita um protótipo simples, mas exigiria outra abordagem para os efeitos visados; Three.js pode ajudar numa futura cena 3D, mas não é necessário para usar o motor atual; sprites desenhados quadro a quadro facilitam direção de arte, mas mudam o método de deformação e iluminação. Reavaliar somente com uma necessidade concreta.
 

@@ -2,31 +2,25 @@
 <html lang="pt-BR">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Aquário · População</title>
+<title>Aquário</title>
 <link rel="stylesheet" href="styles/aquarium.css">
-<main>
-  <header><span>ESTUDO 2.1 &nbsp; / &nbsp; POPULAÇÃO</span><a href="#notas">Sobre o estudo ↓</a></header>
-  <h1>Aquário</h1>
-  <p>Toque para criar ondas ou mantenha pressionado para alimentar as carpas.</p>
+<main aria-label="Aquário" aria-describedby="atalhos">
   <div id="lago">
-    <img src="assets/populacao.png" alt="Cinco carpas vistas de cima em torno de oito peixes pequenos no centro do lago.">
+    <picture>
+      <source media="(max-aspect-ratio: 2/3)" srcset="assets/lago-retrato.png">
+      <source media="(max-aspect-ratio: 6/5)" srcset="assets/lago-quadrado.png">
+      <img src="assets/lago-amplo.png" alt="Cinco carpas e um cardume de oito peixes vistos de cima.">
+    </picture>
   </div>
-  <div class="bar">
-    <output id="estado">Cena estática</output>
-    <label><input id="interacao" type="checkbox" checked> Gestos na água</label>
+  <p id="atalhos">W inicia ou encerra. Espaço pausa ou retoma. Enter alimenta no centro. A agita a água.</p>
+  <output id="estado"></output>
+  <div id="instrucoes">
+    <span id="aviso"></span>
+    <span id="alternar"></span>
+    <span id="pausa"></span>
+    <span id="alimentar"></span>
+    <noscript>Ative o JavaScript para iniciar o lago.</noscript>
   </div>
-  <div class="actions">
-    <button id="iniciar" disabled>Iniciar</button>
-    <button id="pausar" disabled>Pausar</button>
-    <button id="comida" disabled>Alimentar</button>
-    <button id="onda" disabled>Agitar água</button>
-    <button id="parar" disabled>Encerrar</button>
-  </div>
-  <footer id="notas">
-    <strong>Sobre o estudo</strong>
-    <p>Cinco carpas e um cardume de oito peixes pequenos. Encerre e inicie novamente para reencontrar os mesmos indivíduos. Motor de <a href="https://github.com/shuding/shud.in">Shu Ding</a>.</p>
-    <noscript>Ative o JavaScript para iniciar a experiência.</noscript>
-  </footer>
 </main>
 <script type="module" src="src/main.mjs"></script>
 </html>
