@@ -11,13 +11,13 @@
 - Inicialização: [water-runner.tsx](https://github.com/shuding/shud.in/blob/main/components/water-runner.tsx).
 - Explicação técnica: [Water, arquivo em rascunho](https://github.com/shuding/shud.in/blob/main/app/thoughts/_articles/water.mdx).
 
-Pesquisa realizada em 16/12/2026. Links para `main` podem mudar. Nenhuma revisão foi selecionada ou incorporada nesta base documental.
+A revisão incorporada em 16/12/2026 está fixada no [registro de origem](vendor/underwater/ORIGIN.md).
 
 ## Autorização registrada
 
 O usuário confirmou em 16/12/2026: “é um repositorio publico, autorização está confirmada”. Esta é a confirmação registrada na conversa para o reaproveitamento da referência. Ela não é apresentada como uma declaração de licença emitida pelo autor.
 
-Na futura incorporação, registrar em `ORIGIN.md` o endereço de origem, commit exato, arquivos importados, avisos existentes e alterações realizadas. Não atribuir uma licença presumida aos arquivos de terceiros.
+O registro inclui autor, arquivo, integridade, revisão e alterações. Não atribuir licença presumida.
 
 ## Contribuições a distinguir no case
 
@@ -25,7 +25,7 @@ Na futura incorporação, registrar em `ORIGIN.md` o endereço de origem, commit
 - **Adaptação:** mudanças feitas para integrar, controlar ou ampliar esse motor no Aquário, quando existirem.
 - **Autoria própria:** interface, arquitetura de integração, estudos, recursos e funcionalidades que forem efetivamente desenvolvidos aqui.
 
-Essa distinção deverá acompanhar o repositório e a página final do projeto. Não há contribuições de implementação a declarar nesta etapa.
+O [relatório da prova](docs/evidencias/etapa-01.md) distingue as extensões locais do motor original.
 
 ## Vídeo de inspiração
 

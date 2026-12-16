@@ -1,6 +1,6 @@
 # Etapa 1 — Prova de integração do Aquário
 
-Plano de 16/12/2026. Nenhum arquivo do motor foi incorporado e nenhum teste foi executado. A prova deve mostrar se conseguimos controlar o ciclo de vida do motor em uma página independente e identificar o custo das mudanças necessárias à [V1](requisitos.md).
+Protocolo de 16/12/2026. Ver [execução, evidências e limitações](evidencias/etapa-01.md).
 
 ## 1. Preservar uma referência verificável
 

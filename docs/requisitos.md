@@ -3,7 +3,7 @@
 > Documento trazido do planejamento no portfólio em 16/12/2026. Este repositório independente passa a ser sua fonte principal. Menções ao gerador, aos templates e às rotas do portfólio descrevem a integração de origem, não arquivos já existentes aqui. Leia [Integração com o portfólio](integracao-portfolio.md) e [Continuidade](continuidade.md).
 
 
-Data de criação: 16/12/2026. Estado: planejamento, sem implementação do aquário nesta entrega.
+Em 16/12/2026 foi executada a [prova da Etapa 1](evidencias/etapa-01.md). A aprovação da V1 permanece pendente.
 
 Este documento define o que a experiência deve entregar e como verificar cada parte. O documento [Projeto, arquitetura e case](projeto.md) explica a construção e reúne o material para a futura página do portfólio.
 

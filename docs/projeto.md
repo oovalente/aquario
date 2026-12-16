@@ -3,7 +3,7 @@
 > Documento trazido do planejamento no portfólio em 16/12/2026. Este repositório independente passa a ser sua fonte principal. Menções ao gerador, aos templates e às rotas do portfólio descrevem a integração de origem, não arquivos já existentes aqui. Leia [Integração com o portfólio](integracao-portfolio.md) e [Continuidade](continuidade.md).
 
 
-Data de criação: 16/12/2026. Estado: planejamento. Implementação e resultados ainda não realizados.
+Etapa 1 executada em 16/12/2026. As etapas posteriores permanecem propostas.
 
 Leia primeiro [Requisitos](requisitos.md) para entender os objetivos e critérios de aceitação. Este documento explica como construir a experiência e como registrar o trabalho para, ao final, escrever sua página no portfólio.
 
@@ -31,7 +31,7 @@ A referência fornecida é o vídeo `2026-12-15_16-12-18.mp4`, do site de [Shu D
 
 O usuário confirmou autorização para reutilização em 16/12/2026. Registrar origem e autoria ao incorporar o código. Não apresentar o motor original como criação nossa.
 
-Não há medição local de desempenho do aquário nesta etapa. Valores mencionados pelo autor descrevem o ambiente dele e não serão usados como resultados do nosso projeto.
+As [medições locais](evidencias/etapa-01.md) referem-se à prova isolada.
 
 ## 3. Vocabulário para entender a construção
 
@@ -229,6 +229,7 @@ Parar e recriar o motor não equivale automaticamente a pausar: pode perder posi
 | D-11 | Lago ornamental minimalista e naturalista, com carpas e pequenos cardumes. | Diretriz escolhida em 16/12/2026. | A opção híbrida combina a presença individual das carpas com o movimento coletivo dos peixes menores. Preserva a vista superior, a contemplação e a interação. Ver [direção artística](direcao-artistica.md). |
 | D-12 | Marfim no modo claro e Jade profundo no escuro. | Diretriz escolhida em 16/12/2026. | O estudo com jade diluído no claro deu lugar à água incolor sobre marfim para preservar a luminosidade do fundo e distinguir os temas. As [duas referências](direcao-artistica.md) mantêm a mesma composição. |
 | D-13 | Incluir carpas, pequenos cardumes e os dois modos visuais na V1. | Escopo escolhido em 16/12/2026. | O contraste entre nado individual e coletivo faz parte da experiência desde a estreia. Manter uma simulação compartilhada permite trocar a luz e os materiais sem recriar os animais. Ver [RF-13 e RF-14](requisitos.md#6-requisitos-funcionais). |
+| D-14 | Isolar o overlay em iframe de mesma origem e gerar a adaptação a partir do original. | Adotada na Etapa 1 em 16/12/2026. | Preserva os gestos sem expor os controles aos eventos globais. Ver [testes](evidencias/etapa-01.md). |
 
 Alternativas consideradas: Canvas 2D facilita um protótipo simples, mas exigiria outra abordagem para os efeitos visados; Three.js pode ajudar numa futura cena 3D, mas não é necessário para usar o motor atual; sprites desenhados quadro a quadro facilitam direção de arte, mas mudam o método de deformação e iluminação. Reavaliar somente com uma necessidade concreta.
 
@@ -370,4 +371,4 @@ A página deve explicar o trabalho para alguém que não acompanhou a conversa. 
 - [Inicialização e encerramento](https://github.com/shuding/shud.in/blob/main/components/water-runner.tsx).
 - [Water: explicação técnica em rascunho](https://github.com/shuding/shud.in/blob/main/app/thoughts/_articles/water.mdx).
 
-Links de código apontam para `main` e podem mudar. Ao incorporar a referência, registrar uma revisão exata em `ORIGIN.md`; este documento não fixa uma versão que ainda não foi selecionada.
+A revisão incorporada consta no [registro de origem](../vendor/underwater/ORIGIN.md).

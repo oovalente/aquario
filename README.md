@@ -2,7 +2,7 @@
 
 Experiência web de um ambiente aquático visto de cima, inspirada no trabalho de [Shu Ding](https://shud.in/): peixes com nado orgânico, água interativa, iluminação e sombras.
 
-**Estado: planejamento. Ainda não existe aplicação executável neste repositório.** A etapa atual é compreender a construção e registrar requisitos e decisões antes de implementar.
+**Etapa 1 — prova local de integração.** Consulte o [relatório técnico](docs/evidencias/etapa-01.md) e a [procedência do motor](vendor/underwater/ORIGIN.md).
 
 ## Comece por aqui
 
@@ -27,21 +27,36 @@ Pessoa -> controles HTML -> controlador -> adaptador -> motor WebGL2
                                                 imagem no canvas
 ```
 
-HTML/CSS e JavaScript em módulos são a base proposta. WebGL2 executa os efeitos gráficos. O primeiro estudo técnico avaliará a integração do motor `underwater` da referência, incluindo isolamento, pausa, alimentação e encerramento. Não foi decidido reescrever o motor nem adotar um framework.
+A página usa módulos JavaScript, controles HTML e uma cena WebGL2 em iframe de mesma origem. A prova preserva os cinco peixes da distribuição padrão para essa quantidade.
 
 ## Como continuar em outra conversa
 
 Abra este repositório como projeto no Codex e envie:
 
-> Leia AGENTS.md e os documentos indicados no README. Retome pelo estado e próximo passo de docs/continuidade.md. Primeiro explique seu entendimento e as pendências. Ainda estamos planejando; não comece a implementar até eu pedir.
+> Leia AGENTS.md e os documentos indicados aqui. Retome pelo relatório da Etapa 1 e por docs/continuidade.md. Não avance à Etapa 2 sem pedido explícito.
 
 A conversa anterior não precisa estar disponível: as decisões relevantes devem permanecer nos arquivos. Ao terminar cada etapa futura, atualizar o documento de continuidade com o que foi feito, como foi verificado e o próximo passo.
 
 ## Desenvolvimento e validação
 
-Não há dependências para instalar, servidor da aplicação, build ou testes de runtime nesta etapa. A validação atual é documental: links locais, coerência entre documentos e separação entre propostas e resultados.
+Na raiz do repositório, com Python 3, execute:
 
-Os comandos de desenvolvimento serão documentados quando a base executável for escolhida. Não interpretar comandos do portfólio de origem como infraestrutura já existente neste repositório.
+```powershell
+python -m http.server 8765 --bind 127.0.0.1
+```
+
+Abra [o laboratório](http://127.0.0.1:8765/) e selecione **Iniciar**. Use Ctrl+C no terminal para encerrar o servidor. A cena requer WebGL2. O navegador usa os arquivos locais sem build.
+
+Para repetir os testes em outro terminal, use Chrome e Playwright para Python (versão testada 1.66.0). As medições substituem os JSONs e PNGs locais em docs/evidencias, inclusive a captura estática.
+
+```powershell
+python tools/verificar.py
+python tools/gestos.py
+python tools/medir.py original
+python tools/medir.py adaptado
+```
+
+Para regenerar apenas a cópia adaptada a partir da distribuição preservada, execute `python tools/adaptar.py`.
 
 ## Relação com o portfólio
 
