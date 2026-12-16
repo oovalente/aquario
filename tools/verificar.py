@@ -4,7 +4,7 @@ from playwright.sync_api import sync_playwright
 with sync_playwright() as pw:
     browser = pw.chromium.launch(channel='chrome')
     page = browser.new_page(viewport=dict(width=1000, height=900), reduced_motion='reduce')
-    page.set_default_timeout(5000)
+    page.set_default_timeout(15000)
     errors = []
     page.on('pageerror', lambda e: errors.append(str(e)))
     page.goto('http://127.0.0.1:8765/')
@@ -22,7 +22,7 @@ with sync_playwright() as pw:
         assert frame.locator('canvas').count() == 1
         return frame
 
-    for n in range(1, 11):
+    for n in range(1, 51):
         frame = start()
         page.wait_for_timeout(350)
         if n == 1:
@@ -59,7 +59,7 @@ with sync_playwright() as pw:
             print('pausa, visibilidade simulada e retomada OK')
         page.click('#parar')
         assert len(page.frames) == 1
-        if n in (1,5,10):
+        if n in (1,5,10,25,50):
             cdp.send('HeapProfiler.collectGarbage')
             print(n, {m['name']:m['value'] for m in cdp.send('Performance.getMetrics')['metrics']
                       if m['name'] in ('Documents','JSEventListeners','JSHeapUsedSize')})

@@ -4,7 +4,7 @@
 
 ## Estado atual
 
-**Etapa 1 implementada e testada localmente.** Ver [relatório e pendências](evidencias/etapa-01.md). Sem publicação ou início da Etapa 2.
+**Etapa 1.1 — estabilização da prova.** Ver [relatório e pendências](evidencias/etapa-01.md). PR #1 em rascunho. Sem merge ou início da Etapa 2.
 
 O usuário autorizou apenas a prova de integração.
 
@@ -41,7 +41,7 @@ O vídeo foi examinado visualmente por amostragem. Não foi analisado o áudio. 
 
 ## Próximo passo
 
-Revisar as limitações da [prova](evidencias/etapa-01.md), em especial toque, visibilidade real e sessões longas. Manter o escopo na Etapa 1 até nova solicitação.
+Revisar o PR #1. Permanecem em aberto toque e rolagem em celular, outro motor de navegador, sessões prolongadas e medição de memória gráfica. Aguardar orientação antes do merge ou de iniciar a Etapa 2.
 
 A execução e os testes estão no [README](../README.md).
 
@@ -54,7 +54,7 @@ A execução e os testes estão no [README](../README.md).
 
 ## Validação desta base
 
-Em 16/12/2026, o planejamento incorporou os critérios RF-13 e RF-14 e o protocolo da Etapa 1. A revisão documental cobre links e coerência do escopo. As artes em `docs/conceitos/` serão comparadas à aplicação quando ela existir.
+Em 16/12/2026, a Etapa 1.1 revisou a pausa em redimensionamentos, o encerramento com erro e a preservação das evidências. Foram exercitados a troca real de abas no Chrome, o gerador em diretório temporário e 50 ciclos de estabilidade.
 
 Em 16/12/2026 foram verificados SHA-256, ciclo de vida, pausa, gestos, falhas e cadência dos quadros. Os resultados valem apenas para o ambiente registrado.
 

@@ -32,9 +32,13 @@ export function mount(container, interactive, ready, fail) {
       clearTimeout(timer)
       frame.onload = null
       // A transição do motor pode adiar a destruição do contexto.
-      const doc = frame.contentDocument
-      if (doc) doc.startViewTransition = undefined
-      try { engine?.stop() } finally { frame.remove() }
+      try {
+        const doc = frame.contentDocument
+        if (doc) doc.startViewTransition = undefined
+        engine?.stop()
+      } finally {
+        frame.remove()
+      }
     }
   }
 }

@@ -47,16 +47,21 @@ python -m http.server 8765 --bind 127.0.0.1
 
 Abra [o laboratório](http://127.0.0.1:8765/) e selecione **Iniciar**. Use Ctrl+C no terminal para encerrar o servidor. A cena requer WebGL2. O navegador usa os arquivos locais sem build.
 
-Para repetir os testes em outro terminal, use Chrome e Playwright para Python (versão testada 1.66.0). As medições substituem os JSONs e PNGs locais em docs/evidencias, inclusive a captura estática.
+Para repetir os testes em outro terminal, use Chrome e Playwright para Python (versão testada 1.66.0). Cada medição grava um novo diretório em `resultados-locais/`, ignorado pelo Git. As evidências históricas e a imagem de repouso em `assets/fallback.png` são independentes.
 
 ```powershell
 python tools/verificar.py
+python tools/regressao.py
 python tools/gestos.py
+python tools/abas.py
+python -O tools/adaptar.py --check
 python tools/medir.py original
 python tools/medir.py adaptado
 ```
 
-Para regenerar apenas a cópia adaptada a partir da distribuição preservada, execute `python tools/adaptar.py`.
+O teste de abas abre uma janela do Chrome no Windows com perfil temporário e servidor próprio em porta local livre. Aguarde as duas trocas automáticas sem interagir. O teste de estabilidade executa 50 ciclos. Para medir desempenho, rode cada medição separadamente.
+
+A opção `--check` compara uma regeneração temporária byte a byte. Para regenerar a cópia adaptada no repositório, execute `python tools/adaptar.py`.
 
 ## Relação com o portfólio
 

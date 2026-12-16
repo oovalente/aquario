@@ -22,10 +22,16 @@ function render(message) {
 }
 
 function end(message) {
-  scene?.stop()
-  scene = null
-  ready = manual = suspended = false
-  render(message)
+  try {
+    scene?.stop()
+  } catch (error) {
+    console.error(error)
+    message = 'Falha ao encerrar a cena. Tente iniciar novamente.'
+  } finally {
+    scene = null
+    ready = manual = suspended = false
+    render(message)
+  }
 }
 
 start.onclick = () => {

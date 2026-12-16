@@ -2,11 +2,16 @@
 import json
 import platform
 import sys
+from datetime import datetime
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 
 version = sys.argv[1]
-assert version in ('original', 'adaptado')
+if version not in ('original', 'adaptado'):
+    raise SystemExit('Escolha original ou adaptado')
+output = Path('resultados-locais') / datetime.now().strftime('%Y%m%d-%H%M%S-%f')
+output.mkdir(parents=True)
+print(output)
 with sync_playwright() as pw:
     browser = pw.chromium.launch(channel='chrome')
     page = browser.new_page(viewport=dict(width=800, height=500), device_scale_factor=1)
@@ -31,12 +36,12 @@ with sync_playwright() as pw:
       requestAnimationFrame(frame)
     })""")
     assert page.locator('canvas').count() == 1
-    page.screenshot(path=f'docs/evidencias/{version}.png')
+    page.screenshot(path=output / f'{version}.png')
     page.evaluate('window.engine.stop()')
     delta = sorted(b-a for a,b in zip(samples,samples[1:]))
     mean = sum(delta)/len(delta)
     data = dict(version=version, chrome=browser.version, system=platform.platform(),
                 gpu=gpu, fps=1000/mean, mean_ms=mean, p95_ms=delta[(95*len(delta)-1)//100])
     print(data)
-    Path(f'docs/evidencias/{version}.json').write_text(
+    (output / f'{version}.json').write_text(
         json.dumps(dict(data, frames_ms=samples), indent=2), encoding='utf8')

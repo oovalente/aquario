@@ -14,5 +14,6 @@ O [gerador](../../tools/adaptar.py) confere a revisão por SHA-256 e escreve ape
 
 - Em `uQ`, o relógio local desconta pausas também dos prazos das gotas. A pausa cancela o próximo quadro, interrompe o gesto ativo e ignora novas entradas. A retomada redefine o instante anterior sem recriar a simulação. A prova usa apenas overlay.
 - O método local `feed(x,y)` chama a mesma rotina interna `L` do gesto prolongado com cinco grãos e reinicia o contador de alimentação recente.
+- Na Etapa 1.1, a pausa adia a atualização da grade até a retomada. No redimensionamento, a extensão de `resize` copia as duas texturas da simulação para as novas dimensões por vizinho mais próximo e libera as anteriores. A rotina de observação ajusta coordenadas de grãos e perturbações pendentes.
 
 Ver [comparação e limites](../../docs/evidencias/etapa-01.md). A interface, o isolamento e os testes são trabalho do Aquário.
