@@ -12,7 +12,7 @@ No Chrome local, o [teste de população](../tools/populacao.py) conferiu 13 IDs
 
 As [cinco fichas técnicas e artísticas](fichas-carpas.md) detalham proporções, pigmentação, personalidade, ritmo e respostas a estímulos. São alvos para os experimentos das subetapas 2.2 a 2.5.
 
-Começar com cinco carpas e oito peixes prateados em um grupo. Comparar com cinco carpas sozinhas e com grupos de 12 e 15. A espécie dos pequenos e a quantidade final ficam abertas.
+Esta composição de 13 indivíduos serve de referência para medir o impacto da ampliação prevista na Etapa 2.4.1.
 
 A aplicação define o elenco. O adaptador valida identificadores únicos e calcula o total antes de reservar espaço gráfico. Usar a distribuição original de `populate` quando o elenco estiver ausente, preservando os testes da prova. Manter o [original](../vendor/underwater/ORIGIN.md) intacto e gerar a adaptação.
 
@@ -74,9 +74,26 @@ Comparar repouso, onda próxima, alimentação e onda durante a busca. A fuga fo
 
 Reaproveitar o perfil de sardinha e seu destino compartilhado. Ajustar separação para evitar sobreposição, alinhamento para coordenar curvas e coesão para reunir o grupo. Observar desvios diante das carpas e a resposta a uma onda lateral. Manter a alimentação das carpas. Vários grupos independentes exigiriam destinos e vizinhanças por grupo.
 
+<a id="blue-tangs"></a>
+
+## 2.4.1 — Blue Tangs e ampliação da população
+
+Plano de 17/12/2026 para a V1, com **8 carpas, 6 Blue Tangs e 35 pequenos prateados**. Os dois primeiros Blue Tangs fazem parte dos seis previstos.
+
+| Cenário de comparação | Carpas | Blue Tangs | Prateados | Total |
+| --- | ---: | ---: | ---: | ---: |
+| Referência atual | 5 | 0 | 8 | 13 |
+| Primeiro teste com o par | 5 | 2 | 8 | 15 |
+| População da V1 | 8 | 6 | 35 | 49 |
+
+1. Testar o par com o perfil Blue Tang do motor. Observar o contraste da cauda amarela, o nado entre as carpas e a reação a ondas.
+2. Preservar as cinco carpas já identificadas. Definir fichas, marcas e proporções das três novas antes de ampliar o grupo para oito.
+3. Completar os seis Blue Tangs e distribuir os 35 prateados. Avaliar se um cardume ou vários grupos preservam melhor o espaço livre. A divisão permanece em aberto.
+4. Conferir os 49 identificadores após pausa, retomada, reinício e redimensionamento. Na Etapa 3, repetir a conferência nos dois temas.
+
 ## 2.5 — Critérios de saída
 
 - Reiniciar e conferir contagem, marcas e nadadeiras. Seguir cada carpa durante cruzamentos sem rótulos, inclusive após pausa e redimensionamento.
 - Registrar vídeos de reta, curva, repouso, alimentação e recuperação. Repetir uma onda no mesmo ponto, observando distância entre vizinhos, tempo de reagrupamento e indivíduos isolados.
-- Comparar as quatro populações no mesmo ambiente. Registrar dimensões, densidade de pixels, sementes, duração, média e percentil 95 dos intervalos entre quadros. Repetir em retrato e reexecutar as regressões da Etapa 1.1.
-- Escolher a menor população que forme um grupo reconhecível sem encobrir as carpas. Documentar limitações. A calibração de luz e temas pertence à Etapa 3.
+- Comparar os três cenários da Etapa 2.4.1 no mesmo ambiente. Registrar dimensões, densidade de pixels, sementes, duração, média e percentil 95 dos intervalos entre quadros. Repetir em retrato e reexecutar as regressões da Etapa 1.1.
+- Validar a composição de 49 peixes, observando sobreposições, espaço aberto e tempo de reagrupamento. Documentar limitações. A calibração de luz e temas pertence à Etapa 3.

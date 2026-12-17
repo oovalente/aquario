@@ -236,6 +236,7 @@ Parar e recriar o motor não equivale automaticamente a pausar: pode perder posi
 | D-18 | Lago em toda a janela, com instruções discretas, W e alimentação por clique. | Etapa 2.1.1 em 16/12/2026. | O laboratório separado preserva os controles da prova técnica. As duas páginas compartilham o ciclo de vida da cena. |
 | D-19 | Comparar as carpas em poses fixas fora da página principal. | Etapa 2.2.1 em 17/12/2026. | A captura isolada permite verificar a aparência sem variações de movimento. O jade provisório serve para avaliar contraste. |
 | D-20 | Largura do tronco independente do comprimento, com perfil anatômico por indivíduo. | Etapa 2.2.2 em 17/12/2026. | Evita aplicar a escala duas vezes e mantém a mesma geometria para corpo e sombra sem aumentar os 16 valores por peixe. |
+| D-21 | Ampliar a V1 para 8 carpas, 6 Blue Tangs e 35 pequenos prateados. | Planejado em 17/12/2026 para a Etapa 2.4.1. | A composição ornamental incorpora o contraste azul e amarelo e amplia o movimento coletivo. Testar dois Blue Tangs primeiro para isolar o efeito da nova espécie. |
 
 Alternativas consideradas: Canvas 2D facilita um protótipo simples, mas exigiria outra abordagem para os efeitos visados; Three.js pode ajudar numa futura cena 3D, mas não é necessário para usar o motor atual; sprites desenhados quadro a quadro facilitam direção de arte, mas mudam o método de deformação e iluminação. Reavaliar somente com uma necessidade concreta.
 
@@ -243,7 +244,7 @@ Para mudar uma decisão, registrar data, motivo, alternativas, impacto e evidên
 
 ## 9. Roteiro de estudo e construção
 
-O [plano da Etapa 2](carpas-e-cardumes.md) detalha população, aparência, nado e comportamento coletivo. Os perfis e as quantidades são propostas para comparação.
+O [plano da Etapa 2](carpas-e-cardumes.md) detalha população, aparência, nado e comportamento coletivo. A V1 prevê 49 indivíduos. Os grupos menores servem como referência de comparação.
 
 A [prova de integração](prova-integracao.md) detalha os dois primeiros estudos, incluindo a preservação do original, os testes e os critérios de passagem. As estratégias técnicas permanecem propostas até a validação.
 

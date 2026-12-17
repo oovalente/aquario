@@ -4,7 +4,9 @@
 
 ## Estado atual
 
-**Etapa 2.2.2 implementada localmente na branch codex/carpas-e-cardumes.** A [comparação](http://127.0.0.1:8765/comparacao.html) reúne cinco pranchas e duas séries de 20 capturas. A referência da Etapa 2.2.1 foi enviada no commit 620ba0c. As [medidas](carpas-e-cardumes.md#referencias) seguem as fichas. As imagens de repouso foram renovadas.
+**Planejamento atualizado em 17/12/2026.** A [Etapa 2.4.1](carpas-e-cardumes.md#blue-tangs) prevê testar dois Blue Tangs e chegar a 8 carpas, 6 Blue Tangs e 35 pequenos prateados (49 peixes). Apenas a documentação mudou. A população ativa continua com 5 carpas e 8 prateados. Faltam definir as três carpas adicionais e a divisão do cardume. A próxima implementação continua sendo a Etapa 2.2.3, mediante autorização.
+
+**Etapa 2.2.2 enviada à branch codex/carpas-e-cardumes no commit 29cf923.** A [comparação](http://127.0.0.1:8765/comparacao.html) reúne cinco pranchas e duas séries de 20 capturas. A referência da Etapa 2.2.1 foi enviada no commit 620ba0c. As [medidas](carpas-e-cardumes.md#referencias) seguem as fichas. As imagens de repouso foram renovadas.
 
 No Chrome local, conferimos largura e ombros na GPU, as duas séries, o comparador em quatro larguras, população, imersão e regressão de pausa, falha e reinício. A regeneração da cópia adaptada passou. O motor original, a pigmentação e o nado permanecem intactos.
 
@@ -43,7 +45,7 @@ O vídeo foi examinado visualmente por amostragem. Não foi analisado o áudio. 
 | Tecnologia | HTML/CSS, módulos JavaScript e WebGL2 propostos; sem framework escolhido. |
 | Backend | Fora do escopo inicial. |
 | HTML-in-Canvas | Experimental, posterior à cena independente. |
-| Identidade visual | Lago ornamental minimalista e naturalista com carpas e pequenos cardumes. A [direção artística](direcao-artistica.md) reúne os conceitos definitivos de Marfim (água incolor) e Jade profundo. Quantidades e calibração gráfica permanecem abertas. |
+| Identidade visual | Lago ornamental minimalista e naturalista com carpas e pequenos cardumes. A [direção artística](direcao-artistica.md) reúne os conceitos definitivos de Marfim (água incolor) e Jade profundo. A V1 prevê 49 peixes. A calibração gráfica permanece aberta. |
 | Publicação e URL da demo | Não definidas. Criar o repositório não publica uma aplicação. |
 | Portfólio | Case existente continua conceitual; publicação editorial futura. |
 

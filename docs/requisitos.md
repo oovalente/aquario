@@ -60,9 +60,9 @@ Nenhuma rota, descrição pública, tecnologia declarada ou estado do case será
 | Pausa, reinício, teclado, toque e movimento reduzido | Essencial |
 | Estados de carregamento, indisponibilidade e recuperação | Essencial |
 | Folhas flutuantes, partículas e bolhas discretas | Posterior |
-| Carpas ornamentais distinguíveis e pequenos cardumes com movimento coletivo | Essencial |
+| População de 49 peixes em ambos os modos, com 8 carpas, 6 Blue Tangs e 35 pequenos prateados | Essencial |
 | Modos Marfim e Jade profundo conforme a [direção artística](direcao-artistica.md) | Essencial |
-| Maior diversidade de espécies e comportamentos coletivos avançados | Posterior |
+| Espécies adicionais além dos três grupos previstos e comportamentos coletivos avançados | Posterior |
 | Captura de imagem da cena e tela cheia | Posterior |
 | Submersão do conteúdo HTML com refração do texto | Experimental |
 | Aplicação do efeito em outras páginas do portfólio | Experimental |
@@ -85,7 +85,7 @@ Ficam fora da primeira versão: contas, backend, banco de dados, sincronização
 | RF-10 | Adaptar a composição ao tamanho disponível. | Redimensionar ou girar o celular mantém a cena válida, sem esticar peixes ou criar rolagem horizontal. |
 | RF-11 | Mostrar carregamento e falha compreensíveis. | Controles refletem a disponibilidade do motor. Uma falha preserva descrição e navegação e oferece estado estático. |
 | RF-12 | Respeitar visibilidade e preferência de movimento. | Aba oculta ou cena fora da tela suspende o trabalho contínuo. O retorno só retoma se a pessoa não pausou. Movimento reduzido inicia com cena estática e permite ativação explícita. |
-| RF-13 | Diferenciar carpas e pequenos cardumes. | É possível acompanhar uma carpa pelo padrão e pelo ritmo de nado. Os peixes menores mantêm distância entre si, mudam de direção em grupo, se dispersam com uma perturbação próxima e voltam a se agrupar. |
+| RF-13 | Exibir 8 carpas, 6 Blue Tangs e 35 pequenos prateados. | Conferir os 49 indivíduos ao iniciar, reiniciar e trocar de tema. É possível acompanhar cada carpa pelo padrão e pelo ritmo de nado e distinguir os seis Blue Tangs pelo corpo azul e cauda amarela. Os prateados mantêm distância entre si, mudam de direção em grupo, se dispersam com uma perturbação próxima e voltam a se agrupar. |
 | RF-14 | Alternar Marfim e Jade profundo por controle acessível. | No claro, a água é incolor sobre marfim. No escuro, o jade mantém o cardume visível. A troca preserva indivíduos, trajetórias, comida, ondas e pausa. Ao trocar com a cena pausada, os peixes ficam nas mesmas posições. |
 
 ## 7. Requisitos de interação e acessibilidade
@@ -140,7 +140,7 @@ HTML-in-Canvas será detectado por capacidade na execução, se a fase experimen
 | --- | --- | --- |
 | 0 — Base documental | Estes dois documentos | Objetivos, prioridades e incertezas explícitos. |
 | 1 — Prova de integração | Motor isolado, revisão e autoria registradas | Medir custo inicial, repetir início e encerramento, identificar adaptações para pausa, população, alimentação e temas. |
-| 2 — Movimento | Carpas e pequenos cardumes em vista superior | Verificar curvas, limites, identificação individual e reagrupamento com uma perturbação de teste. |
+| 2 — Movimento | Carpas, Blue Tangs e cardume prateado em vista superior | Verificar curvas, limites, identificação individual e reagrupamento com uma perturbação de teste. |
 | 3 — Água, luz e temas | Uma simulação com duas aparências | Comparar ondas, sombras e padrões de luz nos dois modos. Trocar o tema em movimento e em pausa sem reiniciar o mundo. |
 | 4 — Interação | Alimentar, agitar água, pausar, continuar, reiniciar e mudar o tema | Exercitar os controles por mouse, toque e teclado. Verificar que a página continua navegável. |
 | 5 — Validação da V1 | Desktop, celular, alternativas estáticas e navegação | Verificar requisitos essenciais, movimento reduzido e falhas gráficas. Medir os dois temas e registrar limitações. |
@@ -161,7 +161,7 @@ Para considerar a primeira versão concluída: atender os requisitos essenciais,
 
 ## 12. Questões a resolver durante os estudos
 
-- Como ponto de partida, testar cinco carpas e um grupo de 8 a 15 peixes pequenos. Ajustar número e tamanho dos grupos conforme leitura em telas estreitas e medições. A presença dos dois tipos de peixe é essencial.
+- Definir as três carpas adicionais e a distribuição dos 35 prateados. Avaliar espaço livre, legibilidade e desempenho com os 49 peixes em telas estreitas.
 - Calibrar a luz, as texturas e as variedades de carpas conforme as [referências definitivas](direcao-artistica.md) de Marfim e Jade profundo.
 - Quanto do motor será mantido e quanto exigirá extensão; decidir com a prova de integração, sem prometer de antemão uma reescrita completa.
 - Adaptação necessária para limitar o motor à área da demonstração, em vez de envolver todo o documento.

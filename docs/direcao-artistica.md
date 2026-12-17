@@ -51,4 +51,4 @@ Alternar impulsos curtos e deslizamentos longos nas carpas. Dar ao cardume mudan
 3. Comparar repouso, toque e retorno à calma. Conferir a relação entre onda, luz e sombra na mesma região.
 4. Repetir em paisagem e retrato. Guardar capturas, parâmetros, ambiente e limitações conforme o [plano de evidências](projeto.md).
 
-A [primeira versão](requisitos.md) inclui carpas e pequenos cardumes em ambos os modos. A comparação com carpas sozinhas serve para avaliar a composição. A quantidade final e a espécie dos peixes menores continuam abertas.
+A [primeira versão](requisitos.md) prevê 8 carpas, 6 Blue Tangs e 35 pequenos prateados nos dois modos. As carpas permanecem em primeiro plano. O azul e o amarelo dos Blue Tangs criam pontos de contraste, e os prateados dão movimento ao conjunto. A mistura de espécies é uma escolha ornamental. As pranchas originais continuam orientando luz e composição. A contagem segue o [plano da Etapa 2.4.1](carpas-e-cardumes.md#blue-tangs).

@@ -6,6 +6,8 @@ Experiência web de um ambiente aquático visto de cima, inspirada no trabalho d
 
 **Experiência imersiva.** Cinco carpas e oito peixes pequenos. Consulte o [registro da população](docs/carpas-e-cardumes.md), a [prova de integração](docs/evidencias/etapa-01.md) e a [procedência do motor](vendor/underwater/ORIGIN.md).
 
+**População planejada para a V1** — 8 carpas, 6 Blue Tangs e 35 pequenos prateados (49 peixes). A [Etapa 2.4.1](docs/carpas-e-cardumes.md#blue-tangs) prevê testar primeiro dois dos seis Blue Tangs.
+
 ## Comece por aqui
 
 1. [Continuidade e próximo passo](docs/continuidade.md): contexto para retomar em outra conversa.
