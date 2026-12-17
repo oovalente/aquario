@@ -1,6 +1,6 @@
 # Etapa 2 — Carpas e cardumes
 
-A população da Etapa 2.1 está implementada. As etapas seguintes permanecem propostas. Avaliar [RF-03, RF-04 e RF-13](requisitos.md#6-requisitos-funcionais) com a luz atual do laboratório. A [direção artística](direcao-artistica.md) orienta as silhuetas e proporções.
+A população e a referência visual até a Etapa 2.2.1 estão disponíveis. As etapas seguintes permanecem propostas. Avaliar [RF-03, RF-04 e RF-13](requisitos.md#6-requisitos-funcionais) com a luz atual do laboratório. A [direção artística](direcao-artistica.md) orienta as silhuetas e proporções.
 
 ## 2.1 — População
 
@@ -19,6 +19,22 @@ A aplicação define o elenco. O adaptador valida identificadores únicos e calc
 Separar perfil compartilhado, identidade individual e estado momentâneo. A ordem de desenho muda com a profundidade. Associar os traços ao identificador do animal. Reiniciar deve preservar o elenco. Repetir trajetórias em testes também exige controlar tempo, estímulos e sorteios do movimento.
 
 ## 2.2 — Anatomia e aparência
+
+<a id="referencias"></a>
+
+### 2.2.1 — Referências e comparações visuais
+
+Em 17/12/2026, registramos a aparência do commit afad305 antes de alterar proporções. A [página de comparação](http://127.0.0.1:8765/comparacao.html) reúne as cinco pranchas, quatro capturas WebGL por indivíduo e notas de leitura. Selecione uma imagem para ampliar. O aumento de 3× das capturas amplia os pixels existentes. A prancha orienta a composição e a [ficha](fichas-carpas.md) define as proporções relativas.
+
+O [script de captura](../tools/comparar_carpas.py) intercepta o módulo adaptado somente no navegador de teste. Usa a população atual, pausa o motor antes da animação e envia ao desenho a linha de dados de uma carpa por vez. O [registro dos perfis](evidencias/carpas-2.2.1/perfis.json) conserva ID, variedade, semente, comprimento base e nadadeiras longas. Não há peixes vizinhos, plantas, comida ou estímulos.
+
+- Chrome 159.0.8154.59, janela de 180 × 230 px, densidade 1, cabeça para cima, posição (90, 80) e profundidade 0,5.
+- Tempo gráfico fixo em 1, peitorais em 0,8, oscilação desligada. Curvatura 0 ou 1. As poses controladas isolam a silhueta e não avaliam o nado.
+- A mesma iluminação incide sobre fundos CSS branco (#ffffff) e jade (#103f38). O jade é um teste de contraste. O tema escuro completo fica para a Etapa 3. A prancha conserva o Marfim histórico.
+- Com o servidor do README ativo, execute `python tools/comparar_carpas.py` para conferir os 20 PNGs e o arquivo de perfis byte a byte. Para gerar outra série, acrescente `--saida resultados-locais/nova-serie` com um diretório inexistente. Preserve a referência durante as próximas etapas.
+- A repetição no mesmo Chrome foi idêntica. Outro navegador, GPU ou codificador PNG pode produzir diferenças. Examine as imagens antes de concluir que houve regressão. A página carregou as 25 imagens, sem rolagem horizontal, com ampliação e fechamento por Esc em 390, 768, 1120 e 1440 px de largura.
+
+### Alvos para as próximas subetapas
 
 | Indivíduo proposto | Sinal visual | Ritmo a experimentar |
 | --- | --- | --- |

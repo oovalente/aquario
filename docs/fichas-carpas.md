@@ -6,7 +6,7 @@ Proposta de calibração de 16/12/2026 para o [plano de população](carpas-e-ca
 
 As pranchas são estudos conceituais gerados para o projeto. Cada uma mostra o mesmo indivíduo em duas poses nos fundos Marfim e Jade profundo. As ampliações e paletas orientam o acabamento. Para comparar tamanhos entre indivíduos, usar a tabela de proporções.
 
-A identidade acompanha o identificador ao reiniciar ou mudar a ordem de desenho. Ela inclui proporções, padrão, semente visual, nadadeiras e tendências de comportamento. Posição, fase do nado, medo e alvo de alimentação são temporários. Ainda não há sementes escolhidas.
+A identidade acompanha o identificador ao reiniciar ou mudar a ordem de desenho. Ela inclui proporções, padrão, semente visual, nadadeiras e tendências de comportamento. Posição, fase do nado, medo e alvo de alimentação são temporários. As sementes usadas na Etapa 2.1 constam nos [perfis de referência](evidencias/carpas-2.2.1/perfis.json).
 
 A tabela usa a Kohaku como referência de comprimento base e de largura máxima do tronco, sem nadadeiras. As duas medidas são independentes. Por exemplo, 105% de comprimento e 95% de largura produz um corpo mais esguio. A coluna de largura já expressa o alvo final, sem multiplicar novamente pelo comprimento.
 

@@ -2,7 +2,9 @@
 
 Experiência web de um ambiente aquático visto de cima, inspirada no trabalho de [Shu Ding](https://shud.in/): peixes com nado orgânico, água interativa, iluminação e sombras.
 
-**Etapa 2.1.1 — Experiência imersiva.** Cinco carpas e oito peixes pequenos. Consulte o [registro da população](docs/carpas-e-cardumes.md), a [prova de integração](docs/evidencias/etapa-01.md) e a [procedência do motor](vendor/underwater/ORIGIN.md).
+**Etapa 2.2.1 — Referências visuais.** A [comparação das cinco carpas](http://127.0.0.1:8765/comparacao.html) usa capturas da Etapa 2.1.1. Consulte o [método de captura](docs/carpas-e-cardumes.md#referencias).
+
+**Experiência imersiva.** Cinco carpas e oito peixes pequenos. Consulte o [registro da população](docs/carpas-e-cardumes.md), a [prova de integração](docs/evidencias/etapa-01.md) e a [procedência do motor](vendor/underwater/ORIGIN.md).
 
 ## Comece por aqui
 
@@ -33,7 +35,7 @@ A página usa módulos JavaScript, instruções em HTML e uma cena WebGL2 em ifr
 
 Abra este repositório como projeto no Codex e envie:
 
-> Leia AGENTS.md e os documentos indicados aqui. Retome por docs/continuidade.md. Não avance à Etapa 2.2 sem pedido explícito.
+> Leia AGENTS.md e os documentos indicados aqui. Retome por docs/continuidade.md. Não avance à Etapa 2.2.2 sem pedido explícito.
 
 A conversa anterior não precisa estar disponível: as decisões relevantes devem permanecer nos arquivos. Ao terminar cada etapa futura, atualizar o documento de continuidade com o que foi feito, como foi verificado e o próximo passo.
 
@@ -52,6 +54,7 @@ O [laboratório](http://127.0.0.1:8765/laboratorio.html) conserva os controles d
 Para repetir os testes em outro terminal, use Chrome e Playwright para Python (versão testada 1.66.0). Cada medição grava um novo diretório em `resultados-locais/`, ignorado pelo Git. A página usa capturas da cena em três proporções. O laboratório mantém a [captura da população](assets/populacao.png). O script medir.py conserva a referência de cinco peixes da Etapa 1.
 
 ```powershell
+python tools/comparar_carpas.py
 python tools/imersao.py
 python tools/populacao.py
 python tools/verificar.py
