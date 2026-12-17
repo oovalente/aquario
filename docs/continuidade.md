@@ -4,7 +4,9 @@
 
 ## Estado atual
 
-**Etapa 2.5-A executada em 17/12/2026 sobre e464cd3.** [Relatório técnico](evidencias/etapa-2.5-a.md). Regressões aprovadas. Com 49 peixes, as duas janelas no Chrome atingiram 60 FPS na medição de 30 s. Em 100 ciclos, um documento e 33 ouvintes por coleta. Até 30 s houve 132 ingestões e três expirações na referência. Nas bordas, 17 de 60 grãos saíram da simulação. Faltam medições em celular real. Aplicação e motor preservados. Aguardar autorização para a Etapa 2.5-B.
+**Etapa 2 encerrada em 17/12/2026.** Validação técnica em a92750b e validação visual realizada pelo usuário. O [encerramento](carpas-e-cardumes.md) mantém os 49 peixes, o comportamento e a experiência imersiva. Confirmado fundo branco liso #FFFFFF sob água incolor. A [Etapa 3](agua-luz-temas.md) está planejada, sem alterações na aplicação.
+
+**Etapa 2.5-A executada em 17/12/2026 sobre e464cd3.** [Relatório técnico](evidencias/etapa-2.5-a.md). Regressões aprovadas. Com 49 peixes, as duas janelas no Chrome atingiram 60 FPS na medição de 30 s. Em 100 ciclos, um documento e 33 ouvintes por coleta. Até 30 s houve 132 ingestões e três expirações na referência. Nas bordas, 17 de 60 grãos saíram da simulação. Faltam medições em celular real. Aplicação e motor preservados.
 
 **Etapas 2.4.1-B, C e D enviadas em e464cd3.** O [estudo](carpas-e-cardumes.md#populacao-final) registra 18 e 49 indivíduos, capturas, testes e limites. Duas Kohaku e uma Sanke reutilizam os modelos atuais. Oito carpas, seis Blue Tangs e 35 prateados em um cardume. Motor preservado. Conferidos anatomia, 49 IDs, susto, alimentação, reação conjunta, Blue Tangs, cardume, imersão, regressão e gerador. Consumo em 15 s caiu de 126 para 119 de 135 grãos em relação à população de 15. Observar densidade e fluidez em celular real.
 
@@ -69,13 +71,13 @@ O vídeo foi examinado visualmente por amostragem. Não foi analisado o áudio. 
 | Tecnologia | HTML/CSS, módulos JavaScript e WebGL2 propostos; sem framework escolhido. |
 | Backend | Fora do escopo inicial. |
 | HTML-in-Canvas | Experimental, posterior à cena independente. |
-| Identidade visual | Lago ornamental minimalista e naturalista com carpas e pequenos cardumes. A [direção artística](direcao-artistica.md) reúne os conceitos definitivos de Marfim (água incolor) e Jade profundo. A V1 prevê 49 peixes. A calibração gráfica permanece aberta. |
+| Identidade visual | Lago ornamental minimalista e naturalista com carpas e pequenos cardumes. A [direção artística](direcao-artistica.md) reúne os conceitos definitivos de Branco liso (água incolor) e Jade profundo. A cena tem 49 peixes. A calibração gráfica permanece aberta. |
 | Publicação e URL da demo | Não definidas. Criar o repositório não publica uma aplicação. |
 | Portfólio | Case existente continua conceitual; publicação editorial futura. |
 
 ## Próximo passo
 
-Revisar a experiência imersiva em telas e dispositivos reais. Revisar a leitura dos véus sobre branco, inclusive perto das bordas. Permanecem em aberto toque e rolagem em celular, outro motor de navegador, sessões prolongadas e medição de memória gráfica.
+Aguardar autorização para iniciar 3.1. Manter como pendências de validação o comportamento dos grãos nas bordas e a experiência imersiva em telas e dispositivos reais. Revisar a leitura dos véus sobre branco, inclusive perto das bordas. Permanecem em aberto toque e rolagem em celular, outro motor de navegador, sessões prolongadas e medição de memória gráfica.
 
 A execução e os testes estão no [README](../README.md).
 

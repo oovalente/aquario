@@ -61,7 +61,7 @@ Nenhuma rota, descrição pública, tecnologia declarada ou estado do case será
 | Estados de carregamento, indisponibilidade e recuperação | Essencial |
 | Folhas flutuantes, partículas e bolhas discretas | Posterior |
 | População de 49 peixes em ambos os modos, com 8 carpas, 6 Blue Tangs e 35 pequenos prateados | Essencial |
-| Modos Marfim e Jade profundo conforme a [direção artística](direcao-artistica.md) | Essencial |
+| Modos Branco liso e Jade profundo conforme a [direção artística](direcao-artistica.md) | Essencial |
 | Espécies adicionais além dos três grupos previstos e comportamentos coletivos avançados | Posterior |
 | Captura de imagem da cena e tela cheia | Posterior |
 | Submersão do conteúdo HTML com refração do texto | Experimental |
@@ -86,7 +86,7 @@ Ficam fora da primeira versão: contas, backend, banco de dados, sincronização
 | RF-11 | Mostrar carregamento e falha compreensíveis. | Controles refletem a disponibilidade do motor. Uma falha preserva descrição e navegação e oferece estado estático. |
 | RF-12 | Respeitar visibilidade e preferência de movimento. | Aba oculta ou cena fora da tela suspende o trabalho contínuo. O retorno só retoma se a pessoa não pausou. Movimento reduzido inicia com cena estática e permite ativação explícita. |
 | RF-13 | Exibir 8 carpas, 6 Blue Tangs e 35 pequenos prateados. | Conferir os 49 indivíduos ao iniciar, reiniciar e trocar de tema. É possível acompanhar cada carpa pelo padrão e pelo ritmo de nado e distinguir os seis Blue Tangs pelo corpo azul e cauda amarela. Os prateados mantêm distância entre si, mudam de direção em grupo, se dispersam com uma perturbação próxima e voltam a se agrupar. |
-| RF-14 | Alternar Marfim e Jade profundo por controle acessível. | No claro, a água é incolor sobre marfim. No escuro, o jade mantém o cardume visível. A troca preserva indivíduos, trajetórias, comida, ondas e pausa. Ao trocar com a cena pausada, os peixes ficam nas mesmas posições. |
+| RF-14 | Alternar Branco liso e Jade profundo por controle acessível. | No claro, a água é incolor sobre branco liso (`#FFFFFF`), sem textura mineral, gradiente ou tom jade. No escuro, o jade mantém o cardume visível. A troca preserva indivíduos, trajetórias, comida, ondas e pausa. Ao trocar com a cena pausada, os peixes ficam nas mesmas posições. |
 
 ## 7. Requisitos de interação e acessibilidade
 
@@ -162,7 +162,7 @@ Para considerar a primeira versão concluída: atender os requisitos essenciais,
 ## 12. Questões a resolver durante os estudos
 
 - Reavaliar espaço livre, legibilidade e desempenho com os 49 peixes em dispositivos móveis reais e nos dois temas. As três carpas adicionais reutilizam Kohaku e Sanke, e os 35 prateados compartilham um destino.
-- Calibrar a luz, as texturas e as variedades de carpas conforme as [referências definitivas](direcao-artistica.md) de Marfim e Jade profundo.
+- Calibrar luz e sombras conforme a [direção artística](direcao-artistica.md), preservando o fundo branco liso no claro e a leitura dos 49 peixes no Jade profundo.
 - Quanto do motor será mantido e quanto exigirá extensão; decidir com a prova de integração, sem prometer de antemão uma reescrita completa.
 - Adaptação necessária para limitar o motor à área da demonstração, em vez de envolver todo o documento.
 - Dispositivos de referência disponíveis e limites de qualidade por perfil.

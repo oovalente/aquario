@@ -2,6 +2,8 @@
 
 Experiência web de um ambiente aquático visto de cima, inspirada no trabalho de [Shu Ding](https://shud.in/): peixes com nado orgânico, água interativa, iluminação e sombras.
 
+**Etapa 2 encerrada.** A validação visual foi realizada pelo usuário. A [Etapa 3 — Água, iluminação e temas](docs/agua-luz-temas.md) está planejada. O modo claro mantém o fundo branco liso `#FFFFFF`, com água incolor.
+
 **Etapa 2.5-A — Validação técnica.** [Resultados de estabilidade, alimentação e desempenho](docs/evidencias/etapa-2.5-a.md). Para medir as quatro populações, rode medir_populacoes.py isoladamente. O teste lê também as revisões locais cc7884a e 9c23fa1.
 
 **Etapas 2.4.1-B a D — População de 49 peixes.** Duas Kohaku e uma Sanke reutilizam as formas e pinturas existentes. Consulte a [validação com 49 indivíduos](docs/carpas-e-cardumes.md#populacao-final).
@@ -51,7 +53,7 @@ A página usa módulos JavaScript, instruções em HTML e uma cena WebGL2 em ifr
 
 Abra este repositório como projeto no Codex e envie:
 
-> Leia AGENTS.md e os documentos indicados aqui. Retome por docs/continuidade.md. Não avance à Etapa 2.5-B sem pedido explícito.
+> Leia AGENTS.md e os documentos indicados aqui. Retome por docs/continuidade.md. Não avance à Etapa 3 sem pedido explícito.
 
 A conversa anterior não precisa estar disponível: as decisões relevantes devem permanecer nos arquivos. Ao terminar cada etapa futura, atualizar o documento de continuidade com o que foi feito, como foi verificado e o próximo passo.
 

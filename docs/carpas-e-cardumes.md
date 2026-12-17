@@ -232,7 +232,13 @@ O p95 em retrato abaixo da média indica que alguns intervalos longos elevaram a
 - Uma composição preliminar deixou dois ensaios coletivos sem consumo após susto. Restauramos a posição da Butterfly e ajustamos a formação inicial dos prateados. Repetindo os três ensaios, foram consumidos 4, 5 e 2 grãos de cinco em 15 s. Sem impacto, nos 27 ensaios a 30, 60 e 120 Hz, o consumo foi 41, 38 e 40 de 45, respectivamente. Total de 119/135 ante 126/135 com 15 peixes. O teste histórico usa a população de cc7884a. A ampliação altera a vizinhança e a sequência aleatória, mesmo com as regras preservadas.
 - O teste de população verifica 49 IDs e 784 valores no buffer de desenho em três ciclos com pausa, retomada e redimensionamento. Conferimos capturas em paisagem e retrato. Reavaliar em aparelho móvel real e nos dois temas quando disponíveis.
 
-## 2.5 — Critérios de saída
+## 2.5 — Encerramento em 17/12/2026
+
+- **2.5-A.** O [relatório técnico](evidencias/etapa-2.5-a.md) registra testes, desempenho e limitações. A aplicação de e464cd3 permanece a referência. A validação técnica foi publicada em a92750b.
+- **2.5-B.** O usuário informou que realizou a validação visual e pediu o encerramento. Confirmou a manutenção do fundo branco liso. Não foram fornecidos vídeos ou resultados individuais da inspeção. Os vídeos previstos ficam como evidência opcional.
+- **2.5-C.** Encerramento funcional e documental com oito carpas, seis Blue Tangs e 35 prateados. Preservar os controles e comportamentos atuais. Na próxima validação, acompanhar grãos junto às bordas, desempenho em celular real e memória gráfica. A [Etapa 3](agua-luz-temas.md) está apenas planejada.
+
+### Critérios originalmente previstos
 
 - Reiniciar e conferir contagem, marcas e nadadeiras. Seguir cada carpa durante cruzamentos sem rótulos, inclusive após pausa e redimensionamento.
 - Registrar vídeos de reta, curva, repouso, alimentação e recuperação. Repetir uma onda no mesmo ponto, observando distância entre vizinhos, tempo de reagrupamento e indivíduos isolados.
