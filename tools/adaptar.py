@@ -100,7 +100,7 @@ prefix = replace_once(prefix, anchor, anchor + """
     if (pigment == 5.0) {
       finCol = vec3(0.63, 0.69, 0.78);
       finOp = 0.92;
-    }""")
+    }\n""" + (fish_dir / 'harmony.glsl').read_text(encoding='utf8').rstrip())
 anchor = '// A fin as a fan from its root:'
 prefix = replace_once(prefix, anchor, (fish_dir / 'veil.glsl').read_text(encoding='utf8') + anchor)
 anchor = '  float E = extent(s, sp, id);'

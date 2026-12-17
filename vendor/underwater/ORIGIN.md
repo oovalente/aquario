@@ -41,3 +41,7 @@ O índice 4 seleciona o material [ogon.glsl](../../src/fish/ogon.glsl) do Aquár
 ## Etapa 2.2.6 — Butterfly platinada
 
 O gerador incorpora [veil.glsl](../../src/fish/veil.glsl) e [platinum.glsl](../../src/fish/platinum.glsl), de autoria do Aquário. O bit 128 de iC.w ativa a nova cobertura das nadadeiras longas. Os bits 4 a 6 selecionam o pigmento, com índice 5 para platina. A malha recebe espaço lateral para as peitorais. A membrana e sua sombra compartilham o contorno. O motor original fornece a coluna, as fases do movimento e a iluminação.
+
+## Etapa 2.2.7 — Harmonização
+
+O gerador incorpora [harmony.glsl](../../src/fish/harmony.glsl), de autoria do Aquário, ao acabamento das carpas com pigmento explícito. A ferramenta de captura desativa o ajuste somente na resposta de teste das séries antigas. O original permanece intacto.

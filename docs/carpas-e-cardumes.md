@@ -1,6 +1,6 @@
 # Etapa 2 — Carpas e cardumes
 
-A população e a referência visual até a Etapa 2.2.6 estão disponíveis. As etapas seguintes permanecem propostas. Avaliar [RF-03, RF-04 e RF-13](requisitos.md#6-requisitos-funcionais) com a luz atual do laboratório. A [direção artística](direcao-artistica.md) orienta as silhuetas e proporções.
+A população e a referência visual até a Etapa 2.2.7 estão disponíveis. As etapas seguintes permanecem propostas. Avaliar [RF-03, RF-04 e RF-13](requisitos.md#6-requisitos-funcionais) com a luz atual do laboratório. A [direção artística](direcao-artistica.md) orienta as silhuetas e proporções.
 
 ## 2.1 — População
 
@@ -81,11 +81,28 @@ As quatro imagens da Ogon coincidiram byte a byte em capturas repetidas no Chrom
 
 A [prancha](conceitos/carpas/koi-05-butterfly-platinada.png) orientou o alongamento das peitorais e pélvicas, a cauda arredondada e os raios translúcidos. Mantivemos o comprimento base de 114 px e a extensão nominal de 161,88 px. O [véu](../src/fish/veil.glsl) varia a largura, o contorno e a transparência de cada dobra em coordenadas locais. A fase varia da raiz à ponta. A abertura responde à posição das peitorais e à inclinação do corpo. A sombra usa a mesma cobertura. A [platina](../src/fish/platinum.glsl) combina dorso branco frio, flancos cinza-azulados e bordas de escama mais escuras.
 
-O comparador abre na Butterfly. A imagem anterior permaneceu igual da 2.2.2 à 2.2.5. A [nova série](evidencias/carpas-2.2.6/perfis.json) contém quatro capturas em branco e jade de teste. O comando `python tools/comparar_carpas.py` confere também as outras 16 contra suas referências. Na preparação, a Sanke variou novamente um nível de verde no pixel (110, 76) em curva. As verificações finais das séries 2.2.5 e 2.2.6 passaram sem mudar a tolerância.
+A opção Butterfly preserva o estudo dos véus. A imagem anterior permaneceu igual da 2.2.2 à 2.2.5. A [nova série](evidencias/carpas-2.2.6/perfis.json) contém quatro capturas em branco e jade de teste. O comando `python tools/comparar_carpas.py --butterfly` confere também as outras 16 contra suas referências. Na preparação, a Sanke variou novamente um nível de verde no pixel (110, 76) em curva. As verificações finais das séries 2.2.5 e 2.2.6 passaram sem mudar a tolerância.
 
 No Chrome, observamos oito fases em curva intermediária (0,55) com a oscilação principal da coluna desligada e avanço de π/4 nas fases das nadadeiras e do corpo. Os oito quadros foram distintos. Ao chegar a 2π, a ponta e a sombra ainda diferiam do quadro inicial. A deformação original da cauda usa também 0,8 vezes a fase do corpo. As dobras são uma aproximação procedural da prancha. Em branco, as pontas ficam mais sutis que no jade.
 
-### Alvos para as próximas subetapas
+### 2.2.7 — Harmonização e validação visual
+
+O [acabamento comum](../src/fish/harmony.glsl) reforça o volume dos flancos e o contraste das membranas claras. Preserva a temperatura mais quente da Kohaku e da Sanke, a coroa e o branco perolado da Tancho e o tom frio da Butterfly. Reduz a saturação e a intensidade dos reflexos do ouro. São escolhas de calibração visual. As marcas, a anatomia, as fases de nado e o cardume permanecem iguais.
+
+No [comparador](http://127.0.0.1:8765/comparacao.html), Conjunto mostra as cinco carpas na mesma escala. Alterne branco e jade de teste, reta e curva. Ocultar nomes esconde também as fichas individuais. A ordem permanece fixa. Desmarque a opção para comparar as pranchas. A linha anterior reúne os últimos PNGs de cada carpa até 2.2.6. A [nova série](evidencias/carpas-2.2.7/perfis.json) inclui 20 PNGs próprios.
+
+No Chrome, `python tools/harmonia.py` verificou seis opções, quatro larguras (390, 768, 1120 e 1440 px), ampliação, ocultação e combinações de pose e fundo. Medimos a distância média ao branco (255 menos a luminosidade ponderada RGB) na mesma área de 12 × 9 pixels da cauda clara de cada carpa, em pose reta no branco. Valores maiores indicam mais contraste local.
+
+| Carpa | Antes | Agora |
+| --- | ---: | ---: |
+| Kohaku | 0,3 | 15,4 |
+| Tancho | 10,7 | 18,3 |
+| Sanke | 0,0 | 10,0 |
+| Butterfly | 22,4 | 29,7 |
+
+A cauda dourada foi avaliada visualmente. A métrica cobre somente as regiões amostradas e não mede reconhecimento durante cruzamentos. `python tools/comparar_carpas.py` reproduziu a série atual e `--butterfly` reproduziu a anterior. O jade continua provisório. A validação em aparelho móvel físico permanece pendente.
+
+### Referências de ritmo para a Etapa 2.3
 
 | Indivíduo proposto | Sinal visual | Ritmo a experimentar |
 | --- | --- | --- |

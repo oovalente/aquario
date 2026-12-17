@@ -4,7 +4,9 @@
 
 ## Estado atual
 
-**Etapa 2.2.6 implementada localmente em 17/12/2026.** A Butterfly recebeu véus translúcidos e acabamento platinado independentes. Atualizamos as imagens de repouso e o [comparador](http://127.0.0.1:8765/comparacao.html). Conferimos oito fases, cinco opções em quatro larguras, anatomia, população, imersão, regeneração e as séries 2.2.5 e 2.2.6. A variação intermitente da Sanke está registrada no [estudo](carpas-e-cardumes.md#referencias). Aguardar autorização para a Etapa 2.2.7.
+**Etapa 2.2.7 implementada localmente em 17/12/2026.** O [comparador](http://127.0.0.1:8765/comparacao.html) abre no conjunto com controles de pose, fundo e nomes. Ajustamos as nadadeiras claras, o volume dos flancos e o brilho do ouro. Renovamos as imagens de repouso. O [estudo](carpas-e-cardumes.md#referencias) registra os testes de contraste e suas limitações. Passaram a reprodução das séries 2.2.6 e 2.2.7, os testes do comparador, da anatomia, da população, da imersão, de regressão e a verificação do gerador. Aguardar autorização para a Etapa 2.3.
+
+**Etapa 2.2.6 enviada em 5df5dd6.** A Butterfly recebeu véus translúcidos e acabamento platinado independentes. Atualizamos as imagens de repouso e o [comparador](http://127.0.0.1:8765/comparacao.html). Conferimos oito fases, cinco opções em quatro larguras, anatomia, população, imersão, regeneração e as séries 2.2.5 e 2.2.6. A variação intermitente da Sanke está registrada no [estudo](carpas-e-cardumes.md#referencias).
 
 **Etapa 2.2.5 enviada em 5b3ccb9.** O [comparador](http://127.0.0.1:8765/comparacao.html) abre no novo acabamento da Ogon dourada. Atualizamos as imagens de repouso. Conferimos a regeneração, as séries 2.2.4 e 2.2.5, a anatomia na GPU, os 13 indivíduos, a imersão e o comparador em quatro larguras. Houve variação intermitente na Sanke em curva. A repetição final passou nas duas séries.
 

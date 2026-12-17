@@ -9,9 +9,14 @@ FUNDOS = {'branco': '#ffffff', 'jade': '#103f38'}
 POSES = {'reta': 0, 'curva': 1.0}
 
 
-def instrument(route):
+def instrument(route, version):
     response = route.fetch()
     code = response.text()
+    if version != '2.2.7':
+        switch = 'const bool harmonize = true;'
+        if code.count(switch) != 1:
+            raise RuntimeError('Revisar a reprodução dos acabamentos anteriores')
+        code = code.replace(switch, 'const bool harmonize = false;')
     marker = 'let o={mode:V,'
     if code.count(marker) != 1:
         raise RuntimeError('Revisar o ponto de captura do motor adaptado')
@@ -34,7 +39,7 @@ def instrument(route):
 
 def capture(browser, version):
     page = browser.new_page(viewport=dict(width=180, height=230), device_scale_factor=1)
-    page.route('**/adaptado/underwater.js', instrument)
+    page.route('**/adaptado/underwater.js', lambda route: instrument(route, version))
     page.goto('http://127.0.0.1:8765/cena.html')
     roster = page.evaluate("""async version => {
       const anterior = version === '2.2.1'
@@ -46,7 +51,7 @@ def capture(browser, version):
         '2.2.5': ['kohaku', 'tancho', 'sanke', 'ogon'],
       }
       for (const fish of population) {
-        if (version !== '2.2.6') delete fish.veil
+        if (pigments[version]) delete fish.veil
         if (pigments[version] && !pigments[version].includes(fish.pigment)) delete fish.pigment
       }
       if (anterior) for (const fish of population) delete fish.anatomy
@@ -85,8 +90,9 @@ if __name__ == '__main__':
     history.add_argument('--kohaku-tancho', dest='version', action='store_const', const='2.2.3')
     history.add_argument('--sanke', dest='version', action='store_const', const='2.2.4')
     history.add_argument('--ogon', dest='version', action='store_const', const='2.2.5')
+    history.add_argument('--butterfly', dest='version', action='store_const', const='2.2.6')
     args = parser.parse_args()
-    version = args.version or '2.2.6'
+    version = args.version or '2.2.7'
     base = EVIDENCE / ('carpas-' + version)
     with sync_playwright() as pw:
         chrome = pw.chromium.launch(channel='chrome')
