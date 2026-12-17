@@ -4,7 +4,9 @@
 
 ## Estado atual
 
-**Etapa 2.3.3 implementada localmente em 17/12/2026.** Distribuímos os grãos entre as carpas e ajustamos a aproximação, a profundidade e a sucção. O [estudo](carpas-e-cardumes.md) registra 27 cenários de alimentação e os limites da comparação com f40ba86. Passaram alimentação, susto isolado, nado espontâneo, imersão, população, regressão e reprodução do gerador. Pendente avaliação visual. Aguardar autorização para a validação conjunta da Etapa 2.3.4.
+**Etapa 2.3.4 implementada localmente em 17/12/2026.** Corrigimos a mordida simultânea ao susto ao liberar a reserva antes da virada. O [estudo](carpas-e-cardumes.md) registra 60 cenários individuais e três coletivos. Passaram os testes conjuntos, de susto, alimentação, imersão, população, regressão e reprodução do gerador. Nado espontâneo preservado nos 3.600 quadros comparados. Pendente avaliação visual da transição. Aguardar autorização para a Etapa 2.4.
+
+**Etapa 2.3.3 enviada em bbc663d.** Distribuímos os grãos entre as carpas e ajustamos a aproximação, a profundidade e a sucção. O [estudo](carpas-e-cardumes.md) registra 27 cenários de alimentação e os limites da comparação com f40ba86. Passaram alimentação, susto isolado, nado espontâneo, imersão, população, regressão e reprodução do gerador. Pendente avaliação visual.
 
 **Etapa 2.3.2 enviada em f40ba86.** Após o diagnóstico 2.3.1, restringimos a mudança ao susto das carpas. O [estudo](carpas-e-cardumes.md) descreve os cenários. No Chrome, tools/susto.py confirmou igualdade dos dados de desenho dos 13 peixes por 3.600 quadros sem estímulos externos e verificou a fuga das cinco carpas. Passaram também imersão, população, regressão e reprodução do gerador. Falta avaliar a sensação do susto com o mouse no lago.
 

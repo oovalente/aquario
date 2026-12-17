@@ -2,6 +2,8 @@
 
 Experiência web de um ambiente aquático visto de cima, inspirada no trabalho de [Shu Ding](https://shud.in/): peixes com nado orgânico, água interativa, iluminação e sombras.
 
+**Etapa 2.3.4 — Susto durante a alimentação.** A carpa libera o grão no quadro em que começa a fuga. O teste conjunto usa a revisão local `bbc663d` como referência.
+
 **Etapa 2.3.3 — Alimentação das carpas.** Um clique solta cinco grãos. As carpas distribuem os alvos e reduzem a velocidade perto da comida. Os testes de alimentação e susto usam a revisão local `f40ba86` para comparar com a Etapa 2.3.2.
 
 **Etapa 2.3.2 — Susto das carpas.** O cursor lento provoca um desvio leve. Passagens rápidas próximas podem provocar uma arrancada com mergulho temporário. O teste de nado usa a revisão local `f34ad3c` como referência.
@@ -41,7 +43,7 @@ A página usa módulos JavaScript, instruções em HTML e uma cena WebGL2 em ifr
 
 Abra este repositório como projeto no Codex e envie:
 
-> Leia AGENTS.md e os documentos indicados aqui. Retome por docs/continuidade.md. Não avance à Etapa 2.3.4 sem pedido explícito.
+> Leia AGENTS.md e os documentos indicados aqui. Retome por docs/continuidade.md. Não avance à Etapa 2.4 sem pedido explícito.
 
 A conversa anterior não precisa estar disponível: as decisões relevantes devem permanecer nos arquivos. Ao terminar cada etapa futura, atualizar o documento de continuidade com o que foi feito, como foi verificado e o próximo passo.
 
@@ -72,6 +74,7 @@ python tools/comparar_carpas.py
 python tools/imersao.py
 python tools/susto.py
 python tools/alimentacao.py
+python tools/reacoes.py
 python tools/populacao.py
 python tools/verificar.py
 python tools/regressao.py

@@ -209,7 +209,7 @@ feeding = (fish_dir / 'feeding.js').read_text(encoding='utf-8-sig')
 prefix = replace_once(prefix, 'class dJ', feeding + '\nclass dJ')
 anchor = 'let j=this.fish,R=this.w,X=this.h;'
 prefix = replace_once(prefix, anchor, anchor + '''
-this.foodTargets = assignKoiFood(j,M?.pellets,this.foodTargets);
+this.foodTargets = assignKoiFood(j,M?.pellets,this.foodTargets,Y,K);
 ''')
 anchor = 'if(Z.species===0&&M&&Z.flee<0.4){let h=-1,y=560,l=1/0;if(M.pellets.forEach'
 prefix = replace_once(prefix, anchor, '''

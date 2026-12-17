@@ -1,9 +1,12 @@
 // Uma reserva por carpa e por grão. A identidade do objeto sobrevive a splice e shift.
-function assignKoiFood(fish, pellets, previous) {
+function assignKoiFood(fish, pellets, previous, pointer, impacts) {
   if (!pellets?.length || !fish.some(f => f.species === 0 && f.id)) return null
   const candidates = []
   for (const koi of fish) {
     if (koi.species !== 0 || !koi.id || koi.flee >= 0.4) continue
+    // O motor resolve a mordida antes da virada. Liberar o grão já no quadro do susto.
+    if (koi.escape || ((impacts.length || pointer.inside) &&
+        senseKoiThreat(koi, gJ[koi.species].fleeRadius, pointer, impacts).start)) continue
     const offset = koi.L * 0.38 * (1 + (0.5 - koi.z) * 0.14) * Math.cos(koi.pitch)
     const x = koi.x + Math.cos(koi.a) * offset
     const y = koi.y + Math.sin(koi.a) * offset

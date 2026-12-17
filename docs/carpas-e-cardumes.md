@@ -148,7 +148,18 @@ O [teste de alimentação](../tools/alimentacao.py) compara com f40ba86 no Chrom
 
 A contagem usa ingestões efetivas. O teste também verifica reservas exclusivas e elegíveis. O [teste de susto](../tools/susto.py) compara, separadamente, seis segundos após um impacto sem alimento com f40ba86 para cada carpa nas três frequências. As medições descrevem esses cenários e não avaliam a naturalidade visual ou o desempenho gráfico.
 
-A Etapa 2.3.4, validação conjunta de susto e alimentação, aguarda autorização.
+### 2.3.4 — Susto durante a alimentação
+
+O motor processa a mordida antes da virada. Em bbc663d, se o grão já estava na boca, a carpa podia engolir e iniciar a fuga no mesmo quadro. O seletor de comida agora consulta a mesma detecção de ameaça da virada antes de reservar o grão. A reserva fica suspensa enquanto a manobra está ativa ou a intensidade de fuga é igual ou superior a 0,4. Depois, a carpa concorre pelos grãos ainda disponíveis.
+
+O [teste conjunto](../tools/reacoes.py) executa no Chrome quatro cenários por carpa a 30, 60 e 120 Hz simulados, com uma carpa isolada por vez. Cada cenário cobre 15 combinações.
+
+- Com o grão na boca e impacto forte, as ingestões no quadro do susto caíram de 15 para zero.
+- Com o grão disponível, a reserva voltou entre 1,00 e 1,03 s após o impacto e houve uma ingestão em até 15 s em cada execução. O impacto ocorre no primeiro passo após a reserva inicial.
+- Ao retirar o grão durante a fuga, não houve nova reserva nem mordida.
+- O cursor rápido próximo foi ignorado a 4,99 s da alimentação e provocou fuga a 5 s. Impactos explícitos continuam válidos durante a proteção.
+
+Em mais três execuções com 13 peixes, uma porção central e um impacto próximo de uma carpa em busca após um segundo, o grupo consumiu cinco grãos por execução em até 15 s, sem reservas duplicadas. O [teste de imersão](../tools/imersao.py) verifica se o clique e o toque enviam uma porção sem enfileirar impacto. Os cenários são determinísticos. Não medem a naturalidade visual nem cobrem todas as posições ou intensidades.
 
 ## 2.4 — Cardume
 

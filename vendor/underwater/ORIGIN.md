@@ -53,3 +53,7 @@ O gerador incorpora [fright.js](../../src/fish/fright.js), de autoria do Aquári
 ## Etapa 2.3.3 — Alimentação
 
 O gerador incorpora [feeding.js](../../src/fish/feeding.js), de autoria do Aquário, para distribuir grãos e regular a aproximação das carpas identificadas. Adapta a profundidade durante a busca e o alcance e a velocidade da sucção no simulador. Preserva a gestão dos grãos e o consumo de Shu Ding. O original permanece intacto.
+
+## Etapa 2.3.4 — Prioridade da fuga
+
+O Aquário compartilha a detecção de ameaça de [fright.js](../../src/fish/fright.js) com [feeding.js](../../src/fish/feeding.js). O gerador passa ponteiro e impactos ao seletor antes da mordida. O motor original permanece intacto.

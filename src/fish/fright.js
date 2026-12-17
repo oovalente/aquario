@@ -1,5 +1,5 @@
 // Incorporado a dJ.update por tools/adaptar.py. Distâncias em px, tempos em segundos.
-function steerKoi(fish, radius, pointer, impacts, width, height, margin, dt, dx, dy) {
+function senseKoiThreat(fish, radius, pointer, impacts) {
   let intensity = 0, awayX = 0, awayY = 0
   function consider(source, range, weight) {
     const x = fish.x - source.x, y = fish.y - source.y
@@ -18,8 +18,13 @@ function steerKoi(fish, radius, pointer, impacts, width, height, margin, dt, dx,
       (0.08 + 1.5 * speed * speed) * (1 - pointer.idle))
   }
 
+  return {intensity, awayX, awayY, start: intensity >= 0.32 && fish.startle === 0}
+}
+
+function steerKoi(fish, radius, pointer, impacts, width, height, margin, dt, dx, dy) {
+  let {intensity, awayX, awayY, start} = senseKoiThreat(fish, radius, pointer, impacts)
   // Uma passagem lenta só desvia o rumo. O intervalo entre arrancadas é do motor.
-  if (intensity >= 0.32 && fish.startle === 0) {
+  if (start) {
     const force = Math.min(1, intensity)
     const pad = Math.max(margin, fish.L * 0.8)
     const wall = distance => 1.6 * Math.max(0, 1 - distance / pad)

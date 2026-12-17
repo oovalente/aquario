@@ -6,6 +6,9 @@ def probe(route):
     response = route.fetch()
     code = response.text().replace('let o={mode:V,', '''
     window.portions = []
+    window.impacts = 0
+    const push = ZJ.push.bind(ZJ)
+    ZJ.push = (...args) => { window.impacts += args.length; return push(...args) }
     const feed = D.feed.bind(D)
     D.feed = (...args) => { portions.push(args); return feed(...args) }
     let o={mode:V,''')
@@ -41,6 +44,7 @@ with sync_playwright() as pw:
                 page.mouse.down()
                 page.mouse.move(255, 240, steps=4)
                 page.mouse.up()
+            assert frame.evaluate('window.impacts') == 0
             assert frame.evaluate('portions') == [[145, 311, 5]], frame.evaluate('portions')
         if touch:
             page.tap('#pausa')
