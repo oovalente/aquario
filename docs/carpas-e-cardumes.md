@@ -1,6 +1,6 @@
 # Etapa 2 — Carpas e cardumes
 
-A população e a referência visual até a Etapa 2.2.3 estão disponíveis. As etapas seguintes permanecem propostas. Avaliar [RF-03, RF-04 e RF-13](requisitos.md#6-requisitos-funcionais) com a luz atual do laboratório. A [direção artística](direcao-artistica.md) orienta as silhuetas e proporções.
+A população e a referência visual até a Etapa 2.2.4 estão disponíveis. As etapas seguintes permanecem propostas. Avaliar [RF-03, RF-04 e RF-13](requisitos.md#6-requisitos-funcionais) com a luz atual do laboratório. A [direção artística](direcao-artistica.md) orienta as silhuetas e proporções.
 
 ## 2.1 — População
 
@@ -57,7 +57,15 @@ O [desenho das marcas](../src/fish/pigment.glsl) usa coordenadas do corpo para q
 - Kohaku recebeu quatro ilhas assimétricas de vermelhão sobre branco quente. A irregularidade acompanha as escamas e o vermelho termina antes da raiz da cauda.
 - Tancho recebeu uma coroa de raio uniforme entre os olhos. O branco perolado ganha sombra fria nos flancos para destacar o contorno sobre branco.
 
-O comparador abre na série de pigmentação, com as duas pranchas e 16 capturas de antes e depois. A opção Anatomia conserva a comparação anterior. Com o servidor ativo, `python tools/comparar_carpas.py` verifica as [oito imagens novas](evidencias/carpas-2.2.3/perfis.json) e compara as outras 12 diretamente com a série 2.2.2. No Chrome local, as 12 foram idênticas. Nas oito imagens novas, a contagem de regiões conectadas com vermelho mais de 60 níveis acima do verde e do azul resultou em quatro por pose da Kohaku e uma por pose da Tancho, nos dois fundos. Essa leitura cobre apenas as poses fixas.
+A opção Kohaku e Tancho mostra a série de pigmentação, com as duas pranchas e 16 capturas de antes e depois. A opção Anatomia conserva a comparação anterior. Com o servidor ativo, `python tools/comparar_carpas.py --kohaku-tancho` verifica as [oito imagens novas](evidencias/carpas-2.2.3/perfis.json) e compara as outras 12 diretamente com a série 2.2.2. No Chrome local, as 12 foram idênticas. Nas oito imagens novas, a contagem de regiões conectadas com vermelho mais de 60 níveis acima do verde e do azul resultou em quatro por pose da Kohaku e uma por pose da Tancho, nos dois fundos. Essa leitura cobre apenas as poses fixas.
+
+### 2.2.4 — Pigmentação tricolor da Sanke
+
+A [ficha e a prancha](fichas-carpas.md#koi-03--sanke--exploradora) orientaram a distribuição das cores. Mantivemos o focinho e a raiz da cauda claros. As duas manchas vermelhas dianteiras formam uma diagonal nos ombros. Uma faixa branca separa esse conjunto das duas manchas menores. Seis acentos pretos acompanham o dorso e as escamas em coordenadas locais. A luz pode clarear parte das marcas durante uma curva.
+
+O comparador abre na Sanke. O antes reutiliza as imagens da Etapa 2.2.2, idênticas na 2.2.3. A [nova série](evidencias/carpas-2.2.4/perfis.json) guarda quatro capturas e os perfis. Com o servidor ativo, `python tools/comparar_carpas.py` verifica esses arquivos e confere as outras 16 capturas diretamente contra as referências anteriores.
+
+No Chrome local, a primeira série em curva diferiu das seguintes em um nível de verde no pixel (110, 76) em ambos os fundos. As duas repetições concordaram. Guardamos os PNGs reproduzidos e confirmamos a igualdade byte a byte em nova execução, sem tolerância adicional.
 
 ### Alvos para as próximas subetapas
 

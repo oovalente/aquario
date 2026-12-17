@@ -29,3 +29,7 @@ O gerador incorpora [anatomy.glsl](../../src/fish/anatomy.glsl), de autoria do A
 ## Etapa 2.2.3 — Pigmentação
 
 O gerador insere [pigment.glsl](../../src/fish/pigment.glsl), de autoria do Aquário, no cálculo de cor das carpas. O atributo iC.w soma 16 vezes o índice do pigmento ao valor anterior. Os quatro bits inferiores conservam anatomia e nadadeiras. O índice zero usa a pigmentação original, 1 seleciona Kohaku e 2 seleciona Tancho. O modelo de escamas, a iluminação e o movimento continuam a cargo do motor.
+
+## Etapa 2.2.4 — Sanke
+
+O Aquário acrescenta o índice de pigmentação 3 em pigment.glsl e no gerador. O desenho da Sanke combina placas vermelhas e acentos pretos independentes. A mistura do preto ocorre após o tratamento das escamas. A distribuição original permanece intacta.

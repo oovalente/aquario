@@ -40,7 +40,10 @@ def capture(browser, version):
       const anterior = version === '2.2.1'
       const { createPopulation } = await import('./src/fish/population.mjs')
       const population = createPopulation().filter(f => f.species === 0)
-      if (version !== '2.2.3') for (const fish of population) delete fish.pigment
+      for (const fish of population) {
+        if (anterior || version === '2.2.2' || (version === '2.2.3' && fish.pigment === 'sanke'))
+          delete fish.pigment
+      }
       if (anterior) for (const fish of population) delete fish.anatomy
       const engine = motor.start({mode:'overlay', population, fish:population.length,
         maxDpr:1, interactive:false, plants:0, bubbles:0})
@@ -71,21 +74,25 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser()
     parser.add_argument('--saida', type=Path, help='Gravar em diretório novo')
     history = parser.add_mutually_exclusive_group()
-    history.add_argument('--anatomia', action='store_true', help='Reproduzir a Etapa 2.2.2')
-    history.add_argument('--anterior', action='store_true', help='Reproduzir a anatomia da Etapa 2.2.1')
+    history.add_argument('--anterior', dest='version', action='store_const', const='2.2.1')
+    history.add_argument('--anatomia', dest='version', action='store_const', const='2.2.2')
+    history.add_argument('--kohaku-tancho', dest='version', action='store_const', const='2.2.3')
     args = parser.parse_args()
-    version = '2.2.1' if args.anterior else '2.2.2' if args.anatomia else '2.2.3'
+    version = args.version or '2.2.4'
     base = EVIDENCE / ('carpas-' + version)
     with sync_playwright() as pw:
         chrome = pw.chromium.launch(channel='chrome')
         print('Chrome', chrome.version)
         files = capture(chrome, version)
-    if version == '2.2.3':
-        # Reutilizar os 12 PNGs anteriores sem duplicar as evidências.
-        for name in list(files):
-            if name.startswith(('koi-03-', 'koi-04-', 'koi-05-')):
-                if files.pop(name) != (EVIDENCE / 'carpas-2.2.2' / name).read_bytes():
-                    raise SystemExit('Mudança fora das duas carpas: ' + name)
+    # Conferir os indivíduos inalterados contra a última série que os registrou.
+    references = {
+        '2.2.3': {'koi-03': '2.2.2', 'koi-04': '2.2.2', 'koi-05': '2.2.2'},
+        '2.2.4': {'koi-01': '2.2.3', 'koi-02': '2.2.3', 'koi-04': '2.2.2', 'koi-05': '2.2.2'},
+    }
+    for name in list(files):
+        reference = references.get(version, {}).get(name[:6])
+        if reference and files.pop(name) != (EVIDENCE / ('carpas-' + reference) / name).read_bytes():
+            raise SystemExit('Mudança fora do escopo: ' + name)
     if args.saida:
         args.saida.mkdir(parents=True, exist_ok=False)
         for name, data in files.items():

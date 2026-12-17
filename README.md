@@ -2,7 +2,7 @@
 
 Experiência web de um ambiente aquático visto de cima, inspirada no trabalho de [Shu Ding](https://shud.in/): peixes com nado orgânico, água interativa, iluminação e sombras.
 
-**Etapa 2.2.3 — Pigmentação da Kohaku e da Tancho.** O [comparador](http://127.0.0.1:8765/comparacao.html) abre na comparação das duas carpas e permite selecionar a anatomia das cinco. Consulte o [método de captura](docs/carpas-e-cardumes.md#referencias).
+**Etapa 2.2.4 — Pigmentação tricolor da Sanke.** O [comparador](http://127.0.0.1:8765/comparacao.html) abre na Sanke e preserva as comparações da Kohaku e da Tancho e a anatomia das cinco. Consulte o [método de captura](docs/carpas-e-cardumes.md#referencias).
 
 **Experiência imersiva.** Cinco carpas e oito peixes pequenos. Consulte o [registro da população](docs/carpas-e-cardumes.md), a [prova de integração](docs/evidencias/etapa-01.md) e a [procedência do motor](vendor/underwater/ORIGIN.md).
 
@@ -37,7 +37,7 @@ A página usa módulos JavaScript, instruções em HTML e uma cena WebGL2 em ifr
 
 Abra este repositório como projeto no Codex e envie:
 
-> Leia AGENTS.md e os documentos indicados aqui. Retome por docs/continuidade.md. Não avance à Etapa 2.2.4 sem pedido explícito.
+> Leia AGENTS.md e os documentos indicados aqui. Retome por docs/continuidade.md. Não avance à Etapa 2.2.5 sem pedido explícito.
 
 A conversa anterior não precisa estar disponível: as decisões relevantes devem permanecer nos arquivos. Ao terminar cada etapa futura, atualizar o documento de continuidade com o que foi feito, como foi verificado e o próximo passo.
 
@@ -59,6 +59,7 @@ Para repetir os testes em outro terminal, use Chrome e Playwright para Python (v
 python tools/anatomia.py
 python tools/comparar_carpas.py --anterior
 python tools/comparar_carpas.py --anatomia
+python tools/comparar_carpas.py --kohaku-tancho
 python tools/comparar_carpas.py
 python tools/imersao.py
 python tools/populacao.py

@@ -34,7 +34,7 @@ populate(J){
       fish.seed = spec.seed;
       fish.fancy = spec.fancy;
       fish.anatomy = spec.anatomy ?? 0;
-      fish.pigment = spec.pigment === "kohaku" ? 1 : spec.pigment === "tancho" ? 2 : 0;
+      fish.pigment = ({kohaku: 1, tancho: 2, sanke: 3})[spec.pigment] ?? 0;
       fish.cruise *= spec.length / fish.L;
       fish.L = spec.length;
       fish.v = fish.cruise;
@@ -72,7 +72,9 @@ for direction, attr in [('out', 'iC'), ('in', 'vC')]:
     assign = 'vBaseLength = iA.w;\n  ' if direction == 'out' else ''
     prefix = replace_once(prefix, anchor, assign +
                           f'float bf = mod({attr}.w, 2.0);\n  Sp sp = anatomy(id, mod({attr}.w, 16.0), vBaseLength);')
-# As marcas explícitas substituem apenas a cobertura original de vermelho.
+# As marcas explícitas usam as coordenadas do corpo e preservam as escamas.
+anchor = '    if (v >= 0.83 && v < 0.93) {'
+prefix = replace_once(prefix, anchor, '    if (pigment == 3.0) col = mix(col, sumi, ink);\n    else ' + anchor.lstrip())
 pigment = (root.parents[1] / 'src/fish/pigment.glsl').read_text(encoding='utf8')
 anchor = '    if (v < 0.75) {\n      // kohaku'
 prefix = replace_once(prefix, anchor, pigment.rstrip() + ' else ' + anchor.lstrip())
