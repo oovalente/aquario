@@ -57,3 +57,7 @@ O gerador incorpora [feeding.js](../../src/fish/feeding.js), de autoria do Aquá
 ## Etapa 2.3.4 — Prioridade da fuga
 
 O Aquário compartilha a detecção de ameaça de [fright.js](../../src/fish/fright.js) com [feeding.js](../../src/fish/feeding.js). O gerador passa ponteiro e impactos ao seletor antes da mordida. O motor original permanece intacto.
+
+## Etapas 3.1-B e C — Água clara
+
+O gerador incorpora [clear.glsl](../../src/water/clear.glsl), de autoria do Aquário, à composição overlay. A opção clearWater é desativada por padrão e habilitada no lago. O ajuste reutiliza inclinação, iluminação e cintilação de Shu Ding. Não altera a simulação nem o original.

@@ -230,6 +230,17 @@ anchor = 'let xJ=Math.atan2(x,d),BJ='
 prefix = replace_once(prefix, anchor, 'if(grain)approachKoiFood(Z,foodDistance,J);' + anchor)
 prefix = replace_once(prefix, 'Z.escape?.depth??Z.zTarget',
                       'Z.escape?.depth??grain?.z??Z.zTarget')
+# Composição sobre fundo branco somente nas cenas que a solicitam.
+water = (root.parents[1] / 'src/water/clear.glsl').read_text(encoding='utf8')
+anchor = 'uniform float uRipples;'
+prefix = replace_once(prefix, anchor, anchor + '\nuniform float uClearWater;')
+anchor = '  vec3 fishS = fish.a > 0.0 ?'
+prefix = replace_once(prefix, anchor, water + anchor)
+prefix = replace_once(prefix, 'rgb += toSrgb(surfAdd) * 0.6;', 'rgb += reflection;')
+anchor = 'Q.uniform1f(A.uRipples,W.ripples)'
+prefix = replace_once(prefix, anchor, anchor + ',Q.uniform1f(A.uClearWater,W.clearWater)')
+prefix = replace_once(prefix, 'SQ={depth:', 'SQ={clearWater:0,depth:')
+
 target = root / 'adaptado/underwater.js'
 generated = (prefix + 'function uQ(J={}){' + clock + body).encode()
 if args.check:

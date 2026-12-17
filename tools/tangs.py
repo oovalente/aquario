@@ -48,7 +48,7 @@ with sync_playwright() as pw:
               const {createPopulation}=await import('./src/fish/population.mjs')
               let seed=19
               Math.random=()=>(seed=(1664525*seed+1013904223)>>>0)/4294967296
-              const scene=motor.start({mode:'overlay',population:createPopulation(),maxDpr:1})
+              const scene=motor.start({mode:'overlay',clearWater:1,population:createPopulation(),maxDpr:1})
               await new Promise(requestAnimationFrame)
               scene.pause()
             }""")

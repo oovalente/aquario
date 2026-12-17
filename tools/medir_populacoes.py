@@ -32,7 +32,7 @@ with sync_playwright() as pw:
                 throw Error('população inválida')
               let seed=19
               Math.random=()=>(seed=(1664525*seed+1013904223)>>>0)/4294967296
-              window.scene=motor.start({mode:'overlay',fish:n,population,maxDpr:1,interactive:true})
+              window.scene=motor.start({mode:'overlay',clearWater:1,fish:n,population,maxDpr:1,interactive:true})
               const gl=document.querySelector('canvas').getContext('webgl2')
               const ext=gl.getExtension('WEBGL_debug_renderer_info')
               window.gl=gl

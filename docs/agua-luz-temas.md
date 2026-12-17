@@ -2,11 +2,34 @@
 
 Planejamento de 17/12/2026. A [direção artística](direcao-artistica.md) e o [relatório da Etapa 2](evidencias/etapa-2.5-a.md) orientam a comparação. Manter uma simulação para os 49 peixes e variar apenas a aparência. Preservar os arquivos originais de Shu Ding e registrar as adaptações no gerador e na procedência do motor.
 
-## 3.1 — Referência e água
+## 3.1 — Água clara
 
-Usar a cena atual como referência do claro. Manter o fundo branco uniforme `#FFFFFF` e a água incolor. Não aplicar textura mineral, grão, gradiente, marfim ou jade no fundo. Registrar uma cena em repouso, uma passagem dos peixes, um arraste e um impacto com a tecla A. Repetir nos mesmos pontos e instantes em paisagem e retrato.
+### 3.1-A — Diagnóstico
 
-Reaproveitar a simulação de ondas. Conferir amplitude, refração (deslocamento aparente da imagem sob a água) e dissipação. Ajustar somente se a onda esconder o peixe, deformar demais sua silhueta ou deixar resíduos em repouso. Preservar a relação entre estímulo e reação. Alimentar por clique continua sem disparar susto.
+No modo overlay, somar reflexos à base branca saturava as áreas claras. Nas duas referências fornecidas, a mediana da média RGB dos pixels claros e neutros foi 246,7 com agitação e 247 em calmaria. As referências usam outra composição e resolução. Esses números orientam o contraste, sem exigir correspondência pixel a pixel.
+
+### 3.1-B — Contraste
+
+O [acabamento da água](../src/water/clear.glsl) é ativado por clearWater na cena do Aquário. A inclinação ambiente e a simulada são projetadas em uma direção de luz. O resultado controla a diferença entre a crista branca e a face sombreada. Em uma superfície plana, a atenuação adicional vai a zero. O fundo continua #FFFFFF, sem textura, gradiente ou tonalidade jade.
+
+### 3.1-C — Cáusticas e cintilação
+
+A luz concentrada pelas ondas, os reflexos de sol e as partículas já calculados pelo motor reduzem localmente a atenuação. O cálculo reutiliza a passagem de composição existente. A refração, o relógio, os parâmetros físicos e a lógica dos peixes permanecem iguais. A calibração de sombras e materiais da Etapa 3.2 aguarda autorização.
+
+### Verificação
+
+O [teste](../tools/ondas.py) usa Chrome, DPR 1, semente 19 e passos de 1/60 s. Compara 798e55e e a adaptação atual nas atualizações 24, 48, 75 e 240. O ponteiro atravessa a água entre 25 e 48 e um impacto é aplicado em 49. A última captura observa a evolução após o impacto, sem exigir água imóvel. Nos oito pares, os 784 valores de desenho dos 49 peixes coincidiram. A cor CSS permaneceu branca.
+
+| Cena | Branco puro antes → depois, 1000 × 600 | Antes → depois, 390 × 844 |
+|---|---:|---:|
+| Calma | 91,19% → 0,38% | 84,48% → 0,22% |
+| Rastro | 90,30% → 1,65% | 84,70% → 1,88% |
+| Impacto | 91,29% → 2,90% | 85,90% → 3,30% |
+| Após o impacto | 91,25% → 3,30% | 87,20% → 3,33% |
+
+A amostra usa média RGB de pelo menos 230 e diferença entre canais inferior a 10. A mediana durante a onda passou de 255 para 247,3 nas duas janelas. A métrica inclui objetos claros e não mede a cor CSS. [Antes](evidencias/ondas/antes.png) · [Calma](evidencias/ondas/calma.png) · [Impacto](evidencias/ondas/onda.png) · [Rastro em retrato](evidencias/ondas/retrato.png).
+
+Com 49 peixes, Chrome 159 em Windows 11, Intel Iris Xe e DPR 1, medimos 30 s após 3 s de aquecimento. Em 1000 × 700 houve 60 FPS e máximo de 17,2 ms. Em 390 × 844 houve 59,23 FPS, 13 intervalos acima de 25 ms e quatro acima de 50 ms, com máximo de 84,4 ms. P95 de 16,9 ms nos dois formatos. Uma amostra em retrato no desktop não identifica a causa dos picos nem valida hardware móvel.
 
 ## 3.2 — Luz e sombras
 
