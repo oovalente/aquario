@@ -4,7 +4,9 @@
 
 ## Estado atual
 
-**Etapa 2.3.4 implementada localmente em 17/12/2026.** Corrigimos a mordida simultânea ao susto ao liberar a reserva antes da virada. O [estudo](carpas-e-cardumes.md) registra 60 cenários individuais e três coletivos. Passaram os testes conjuntos, de susto, alimentação, imersão, população, regressão e reprodução do gerador. Nado espontâneo preservado nos 3.600 quadros comparados. Pendente avaliação visual da transição. Aguardar autorização para a Etapa 2.4.
+**Etapa 2.4-A concluída localmente em 17/12/2026.** O [diagnóstico e planejamento](carpas-e-cardumes.md#diagnostico-cardume) registra nove simulações, cadência em duas janelas e o plano 2.4.1-A a D. Os oito prateados se reagruparam nos seis ensaios com estímulo, em 2,63 a 22,02 s. Passaram a verificação do gerador e o teste de população. Preservamos o motor e os 13 indivíduos. Sem refinamentos 2.4-B a F. Aguardar autorização para a Etapa 2.4.1-A, primeiro par de Blue Tangs.
+
+**Etapa 2.3.4 enviada em ce9c170.** Corrigimos a mordida simultânea ao susto ao liberar a reserva antes da virada. O [estudo](carpas-e-cardumes.md) registra 60 cenários individuais e três coletivos. Passaram os testes conjuntos, de susto, alimentação, imersão, população, regressão e reprodução do gerador. Nado espontâneo preservado nos 3.600 quadros comparados. Pendente avaliação visual da transição.
 
 **Etapa 2.3.3 enviada em bbc663d.** Distribuímos os grãos entre as carpas e ajustamos a aproximação, a profundidade e a sucção. O [estudo](carpas-e-cardumes.md) registra 27 cenários de alimentação e os limites da comparação com f40ba86. Passaram alimentação, susto isolado, nado espontâneo, imersão, população, regressão e reprodução do gerador. Pendente avaliação visual.
 

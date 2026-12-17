@@ -161,9 +161,25 @@ O [teste conjunto](../tools/reacoes.py) executa no Chrome quatro cenários por c
 
 Em mais três execuções com 13 peixes, uma porção central e um impacto próximo de uma carpa em busca após um segundo, o grupo consumiu cinco grãos por execução em até 15 s, sem reservas duplicadas. O [teste de imersão](../tools/imersao.py) verifica se o clique e o toque enviam uma porção sem enfileirar impacto. Os cenários são determinísticos. Não medem a naturalidade visual nem cobrem todas as posições ou intensidades.
 
-## 2.4 — Cardume
+<a id="diagnostico-cardume"></a>
 
-Reaproveitar o perfil de sardinha e seu destino compartilhado. Ajustar separação para evitar sobreposição, alinhamento para coordenar curvas e coesão para reunir o grupo. Observar desvios diante das carpas e a resposta a uma onda lateral. Manter a alimentação das carpas. Vários grupos independentes exigiriam destinos e vizinhanças por grupo.
+## 2.4-A — Diagnóstico do cardume
+
+O nado coletivo de Shu Ding foi aprovado pelo usuário. Preservamos as regras de separação, alinhamento, coesão, destino e fuga. Dispensamos os refinamentos 2.4-B a 2.4-F. A próxima validação coletiva acompanhará a ampliação.
+
+O [diagnóstico](../tools/cardume.py) usa a população de ce9c170, cinco carpas e oito prateados. No Chrome 159.0.8154.59, executamos três cenários com as sementes 19, 83 e 145, a 60 Hz simulados em 1000 × 700. Cada média cobre os primeiros 30 s, incluindo os 10 s iniciais de nado livre. O estímulo dura uma atualização, 20 px à esquerda do primeiro prateado. O impacto tem força 1,4 e o cursor simulado, velocidade de 1.100 px/s.
+
+| Cenário | Vizinho mais próximo, média | Alinhamento | Sem vizinho | Perto de carpa | Reagrupamento por semente |
+|---|---:|---:|---:|---:|---|
+| Livre | 28,4 px | 0,945 | 1,74% | 38,93% | Sem estímulo |
+| Impacto | 29,2 px | 0,931 | 2,93% | 34,83% | 2,63 / 2,63 / 13,40 s |
+| Cursor rápido | 34,1 px | 0,902 | 4,88% | 38,40% | 2,63 / 2,63 / 22,02 s |
+
+O alinhamento é o comprimento médio resultante das direções unitárias do grupo. Vale 1 quando todos apontam na mesma direção. As porcentagens contam observações individuais por quadro. Um prateado está isolado quando não há outro a menos de 90 px. A proximidade de uma carpa usa o limiar de separação do motor, 75% da soma dos comprimentos em projeção. A medida não indica colisão nem considera profundidade.
+
+Nos seis ensaios com estímulo, os oito entraram em fuga no primeiro quadro. Para contar a recuperação, exigimos meio segundo contínuo sem fuga e com os oito ligados por uma cadeia de vizinhos a menos de 90 px. O teste acompanha recuperações pendentes por até 60 s após o estímulo. A semente 145 mostrou uma recomposição mais longa nos dois ensaios. O tempo inclui a reunião do grupo, além do susto. Registrar essa variação para comparação futura.
+
+Na cena imersiva, após 20 quadros de aquecimento, 120 intervalos de requestAnimationFrame em cada janela (1000 × 700 e 390 × 844, DPR 1) tiveram média de 16,67 ms e percentil 95 de 16,80 ms em ambas. A janela em retrato usa Chrome de computador sem interface visível. A cadência mede chamadas do navegador, sem isolar custo da GPU ou prever desempenho com 49 peixes. A simulação com sementes e a medição da cena são independentes.
 
 <a id="blue-tangs"></a>
 
@@ -175,16 +191,19 @@ Plano de 17/12/2026 para a V1, com **8 carpas, 6 Blue Tangs e 35 pequenos pratea
 | --- | ---: | ---: | ---: | ---: |
 | Referência atual | 5 | 0 | 8 | 13 |
 | Primeiro teste com o par | 5 | 2 | 8 | 15 |
+| Com as três novas carpas | 8 | 2 | 8 | 18 |
 | População da V1 | 8 | 6 | 35 | 49 |
 
-1. Testar o par com o perfil Blue Tang do motor. Observar o contraste da cauda amarela, o nado entre as carpas e a reação a ondas.
-2. Preservar as cinco carpas já identificadas. Definir fichas, marcas e proporções das três novas antes de ampliar o grupo para oito.
-3. Completar os seis Blue Tangs e distribuir os 35 prateados. Avaliar se um cardume ou vários grupos preservam melhor o espaço livre. A divisão permanece em aberto.
-4. Conferir os 49 identificadores após pausa, retomada, reinício e redimensionamento. Na Etapa 3, repetir a conferência nos dois temas.
+Planejamento futuro, ainda sem implementação.
+
+- **2.4.1-A** — Introduzir o primeiro par de Blue Tangs. Observar contraste, cruzamentos e reação a ondas.
+- **2.4.1-B** — Definir fichas, marcas e proporções das três novas carpas antes de adicioná-las. Preservar as cinco atuais.
+- **2.4.1-C** — Completar seis Blue Tangs e 35 prateados em um único cardume com o comportamento original. Avaliar visualmente se há motivo para dividir o grupo.
+- **2.4.1-D** — Validar composição, interações, desempenho e os 49 identificadores após pausa, retomada, reinício e redimensionamento. Repetir nos dois temas na Etapa 3.
 
 ## 2.5 — Critérios de saída
 
 - Reiniciar e conferir contagem, marcas e nadadeiras. Seguir cada carpa durante cruzamentos sem rótulos, inclusive após pausa e redimensionamento.
 - Registrar vídeos de reta, curva, repouso, alimentação e recuperação. Repetir uma onda no mesmo ponto, observando distância entre vizinhos, tempo de reagrupamento e indivíduos isolados.
-- Comparar os três cenários da Etapa 2.4.1 no mesmo ambiente. Registrar dimensões, densidade de pixels, sementes, duração, média e percentil 95 dos intervalos entre quadros. Repetir em retrato e reexecutar as regressões da Etapa 1.1.
+- Comparar as quatro populações da Etapa 2.4.1 no mesmo ambiente. Registrar dimensões, densidade de pixels, sementes, duração, média e percentil 95 dos intervalos entre quadros. Repetir em retrato e reexecutar as regressões da Etapa 1.1.
 - Validar a composição de 49 peixes, observando sobreposições, espaço aberto e tempo de reagrupamento. Documentar limitações. A calibração de luz e temas pertence à Etapa 3.
