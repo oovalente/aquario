@@ -1,6 +1,6 @@
 # Etapa 2 — Carpas e cardumes
 
-A população e a referência visual até a Etapa 2.2.1 estão disponíveis. As etapas seguintes permanecem propostas. Avaliar [RF-03, RF-04 e RF-13](requisitos.md#6-requisitos-funcionais) com a luz atual do laboratório. A [direção artística](direcao-artistica.md) orienta as silhuetas e proporções.
+A população e a referência visual até a Etapa 2.2.2 estão disponíveis. As etapas seguintes permanecem propostas. Avaliar [RF-03, RF-04 e RF-13](requisitos.md#6-requisitos-funcionais) com a luz atual do laboratório. A [direção artística](direcao-artistica.md) orienta as silhuetas e proporções.
 
 ## 2.1 — População
 
@@ -31,8 +31,24 @@ O [script de captura](../tools/comparar_carpas.py) intercepta o módulo adaptado
 - Chrome 159.0.8154.59, janela de 180 × 230 px, densidade 1, cabeça para cima, posição (90, 80) e profundidade 0,5.
 - Tempo gráfico fixo em 1, peitorais em 0,8, oscilação desligada. Curvatura 0 ou 1. As poses controladas isolam a silhueta e não avaliam o nado.
 - A mesma iluminação incide sobre fundos CSS branco (#ffffff) e jade (#103f38). O jade é um teste de contraste. O tema escuro completo fica para a Etapa 3. A prancha conserva o Marfim histórico.
-- Com o servidor do README ativo, execute `python tools/comparar_carpas.py` para conferir os 20 PNGs e o arquivo de perfis byte a byte. Para gerar outra série, acrescente `--saida resultados-locais/nova-serie` com um diretório inexistente. Preserve a referência durante as próximas etapas.
+- Com o servidor do README ativo, execute `python tools/comparar_carpas.py --anterior` para conferir os 20 PNGs e o arquivo de perfis byte a byte. Para gerar outra série, acrescente `--saida resultados-locais/nova-serie` com um diretório inexistente. Preserve a referência durante as próximas etapas.
 - A repetição no mesmo Chrome foi idêntica. Outro navegador, GPU ou codificador PNG pode produzir diferenças. Examine as imagens antes de concluir que houve regressão. A página carregou as 25 imagens, sem rolagem horizontal, com ampliação e fechamento por Esc em 390, 768, 1120 e 1440 px de largura.
+
+### 2.2.2 — Anatomia individual
+
+Os [perfis anatômicos](../src/fish/anatomy.glsl) usam a meia largura de referência da Kohaku (0,135 × 120 px). O desenho divide a meia largura desejada pelo comprimento base de cada peixe antes de aplicar a escala. Assim, a Tancho e a Ogon podem ter o mesmo comprimento e larguras diferentes. As fichas definem as proporções. As posições dos ombros e a abertura das nadadeiras são escolhas iniciais de calibração a partir das pranchas.
+
+| Carpa | Base (px) | Tronco máximo (px) | Largura relativa | Ajuste visual |
+| --- | ---: | ---: | ---: | --- |
+| Kohaku | 120 | 32,4 | 100% | Ombros a 30% e cauda menos bifurcada |
+| Tancho | 126 | 30,78 | 95% | Ombros a 32%, flancos estreitos e peitorais finas |
+| Sanke | 114 | 31,752 | 98% | Ombros a 29%, pedúnculo curto e bifurcação marcada |
+| Ogon | 126 | 34,992 | 108% | Ombros a 26%, cabeça cheia e afunilamento gradual |
+| Butterfly | 114 | 30,78 | 95% | Ombros a 31,5%, peitorais longas e extensão nominal de 161,88 px com véu |
+
+O [teste de anatomia](../tools/anatomia.py) executou a função de largura na GPU em 861 pontos por peixe. Os valores da tabela representam a largura máxima do tronco sem nadadeiras, antes da perspectiva. Em movimento a projeção varia. O desenho e a sombra usam a mesma forma. A pigmentação acompanha o contorno novo com as mesmas sementes e funções de cor.
+
+A [segunda série](evidencias/carpas-2.2.2/perfis.json) mantém as poses da primeira. No Chrome local, `python tools/comparar_carpas.py` reproduziu as 20 capturas atuais. Com `--anterior`, os perfis individuais são desligados e as 20 capturas antigas foram reproduzidas. As 45 imagens do comparador abriram em 390, 768, 1120 e 1440 px. O fundo jade continua provisório. A baixa visibilidade das nadadeiras claras sobre branco e a distribuição das manchas ficam para a calibração de aparência.
 
 ### Alvos para as próximas subetapas
 

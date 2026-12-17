@@ -4,7 +4,9 @@
 
 ## Estado atual
 
-**Etapa 2.2.1 preparada localmente na branch codex/carpas-e-cardumes.** A [comparação](http://127.0.0.1:8765/comparacao.html) apresenta as cinco pranchas e 20 capturas do motor sem alterações anatômicas. A [metodologia](carpas-e-cardumes.md#referencias) registra poses, fundos e limites. A repetição foi idêntica no Chrome local. A página foi conferida em quatro larguras. Revisar as diferenças antes de autorizar a Etapa 2.2.2.
+**Etapa 2.2.2 implementada localmente na branch codex/carpas-e-cardumes.** A [comparação](http://127.0.0.1:8765/comparacao.html) reúne cinco pranchas e duas séries de 20 capturas. A referência da Etapa 2.2.1 foi enviada no commit 620ba0c. As [medidas](carpas-e-cardumes.md#referencias) seguem as fichas. As imagens de repouso foram renovadas.
+
+No Chrome local, conferimos largura e ombros na GPU, as duas séries, o comparador em quatro larguras, população, imersão e regressão de pausa, falha e reinício. A regeneração da cópia adaptada passou. O motor original, a pigmentação e o nado permanecem intactos.
 
 **Etapa 2.1.1 enviada ao GitHub em afad305.** O lago ocupa a janela inteira. W inicia ou encerra, Espaço pausa ou retoma e um clique alimenta no ponto escolhido. O laboratório continua em /laboratorio.html. A página principal usa capturas de repouso em três proporções.
 
@@ -47,7 +49,7 @@ O vídeo foi examinado visualmente por amostragem. Não foi analisado o áudio. 
 
 ## Próximo passo
 
-Revisar a experiência imersiva em telas e dispositivos reais. Aguardar autorização para a Etapa 2.2.2 antes de alterar anatomia ou pigmentação. Permanecem em aberto toque e rolagem em celular, outro motor de navegador, sessões prolongadas e medição de memória gráfica.
+Revisar a experiência imersiva em telas e dispositivos reais. Aguardar autorização para a Etapa 2.2.3 antes de calibrar a pigmentação da Kohaku e da Tancho. Permanecem em aberto toque e rolagem em celular, outro motor de navegador, sessões prolongadas e medição de memória gráfica.
 
 A execução e os testes estão no [README](../README.md).
 

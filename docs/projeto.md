@@ -3,7 +3,7 @@
 > Documento trazido do planejamento no portfólio em 16/12/2026. Este repositório independente passa a ser sua fonte principal. Menções ao gerador, aos templates e às rotas do portfólio descrevem a integração de origem, não arquivos já existentes aqui. Leia [Integração com o portfólio](integracao-portfolio.md) e [Continuidade](continuidade.md).
 
 
-Etapa 2.2.1 preparada em 17/12/2026. As etapas posteriores permanecem propostas.
+Etapa 2.2.2 implementada em 17/12/2026. As etapas posteriores permanecem propostas.
 
 Leia primeiro [Requisitos](requisitos.md) para entender os objetivos e critérios de aceitação. Este documento explica como construir a experiência e como registrar o trabalho para, ao final, escrever sua página no portfólio.
 
@@ -235,6 +235,7 @@ Parar e recriar o motor não equivale automaticamente a pausar: pode perder posi
 | D-17 | Fundo branco liso no lago claro. | Etapa 2.1 em 16/12/2026. | O marfim aparecia como manchas nas áreas transparentes da água. O branco uniforme preserva a leitura dos peixes e das sombras. |
 | D-18 | Lago em toda a janela, com instruções discretas, W e alimentação por clique. | Etapa 2.1.1 em 16/12/2026. | O laboratório separado preserva os controles da prova técnica. As duas páginas compartilham o ciclo de vida da cena. |
 | D-19 | Comparar as carpas em poses fixas fora da página principal. | Etapa 2.2.1 em 17/12/2026. | A captura isolada permite verificar a aparência sem variações de movimento. O jade provisório serve para avaliar contraste. |
+| D-20 | Largura do tronco independente do comprimento, com perfil anatômico por indivíduo. | Etapa 2.2.2 em 17/12/2026. | Evita aplicar a escala duas vezes e mantém a mesma geometria para corpo e sombra sem aumentar os 16 valores por peixe. |
 
 Alternativas consideradas: Canvas 2D facilita um protótipo simples, mas exigiria outra abordagem para os efeitos visados; Three.js pode ajudar numa futura cena 3D, mas não é necessário para usar o motor atual; sprites desenhados quadro a quadro facilitam direção de arte, mas mudam o método de deformação e iluminação. Reavaliar somente com uma necessidade concreta.
 

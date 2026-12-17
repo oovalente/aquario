@@ -21,3 +21,7 @@ Ver [comparação e limites](../../docs/evidencias/etapa-01.md). A interface, o 
 ## Etapa 2.1 — População
 
 O gerador acrescenta uma opção de população explícita à inicialização e a `populate`. Cada registro usa `spawn` do motor e recebe identificador, comprimento, posição inicial, direção, semente visual e variante de nadadeiras. A semente aleatória do movimento fica separada. A capacidade gráfica acompanha o tamanho da lista. A distribuição numérica anterior permanece disponível. Ver [validação](../../docs/carpas-e-cardumes.md).
+
+## Etapa 2.2.2 — Anatomia
+
+O gerador incorpora [anatomy.glsl](../../src/fish/anatomy.glsl), de autoria do Aquário, ao código compartilhado pelos shaders de vértices e fragmentos. Estende Sp com posição dos ombros, fim do afunilamento e abertura peitoral. O campo iC.w recebe duas vezes o índice anatômico mais o indicador de nadadeiras longas. O perfil zero usa a forma de referência. As funções originais de pigmentação e nado permanecem sem alterações.

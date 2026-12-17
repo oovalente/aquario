@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 
-BASE = Path('docs/evidencias/carpas-2.2.1')
+BASE = Path('docs/evidencias/carpas-2.2.2')
 FUNDOS = {'branco': '#ffffff', 'jade': '#103f38'}
 POSES = {'reta': 0, 'curva': 1.0}
 
@@ -32,18 +32,23 @@ def instrument(route):
     """ + marker))
 
 
-def capture(browser):
+def capture(browser, anterior=False):
     page = browser.new_page(viewport=dict(width=180, height=230), device_scale_factor=1)
     page.route('**/adaptado/underwater.js', instrument)
     page.goto('http://127.0.0.1:8765/cena.html')
-    roster = page.evaluate("""async () => {
+    roster = page.evaluate("""async anterior => {
       const { createPopulation } = await import('./src/fish/population.mjs')
       const population = createPopulation().filter(f => f.species === 0)
+      if (anterior) for (const fish of population) delete fish.anatomy
       const engine = motor.start({mode:'overlay', population, fish:population.length,
         maxDpr:1, interactive:false, plants:0, bubbles:0})
       engine.pause()
-      return population.map(({id,variety,seed,length,fancy})=>({id,variety,seed,length,fancy}))
-    }""")
+      return population.map(({id,variety,seed,length,fancy,anatomy}) => {
+        const profile = {id,variety,seed,length,fancy}
+        if (!anterior) profile.anatomy = anatomy
+        return profile
+      })
+    }""", anterior)
     if [f['id'] for f in roster] != [f'koi-{i:02}' for i in range(1, 6)]:
         raise ValueError('Elenco inesperado')
     files = {'perfis.json': (json.dumps(roster, ensure_ascii=False, indent=2)+'\n').encode()}
@@ -62,11 +67,14 @@ def capture(browser):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser()
     parser.add_argument('--saida', type=Path, help='Gravar em diretório novo')
+    parser.add_argument('--anterior', action='store_true', help='Reproduzir a anatomia da Etapa 2.2.1')
     args = parser.parse_args()
+    if args.anterior:
+        BASE = BASE.with_name('carpas-2.2.1')
     with sync_playwright() as pw:
         chrome = pw.chromium.launch(channel='chrome')
         print('Chrome', chrome.version)
-        files = capture(chrome)
+        files = capture(chrome, args.anterior)
     if args.saida:
         args.saida.mkdir(parents=True, exist_ok=False)
         for name, data in files.items():

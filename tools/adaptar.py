@@ -33,6 +33,7 @@ populate(J){
       fish.motionSeed = fish.seed;
       fish.seed = spec.seed;
       fish.fancy = spec.fancy;
+      fish.anatomy = spec.anatomy ?? 0;
       fish.cruise *= spec.length / fish.L;
       fish.L = spec.length;
       fish.v = fish.cruise;
@@ -45,6 +46,31 @@ populate(J){
   }
   if(this.fish=[],J<=0)return;''')
 prefix = replace_once(prefix, 'E=Z.seed*100', 'E=(Z.motionSeed??Z.seed)*100')
+# O quarto componente de iC transporta perfil e bit Butterfly sem mudar o passo.
+prefix = replace_once(prefix, 'J[Y++]=K.fancy?1:0',
+                      'J[Y++]=2*(K.anatomy??0)+(K.fancy?1:0)')
+prefix = replace_once(prefix, 'iC; // seed, amp, thrust, -',
+                      'iC; // seed, amp, thrust, 2 * anatomy + fancy')
+prefix = replace_once(prefix, '};\n// bf: butterfly',
+                      '  float shoulder, taperEnd, fan;\n};\n// bf: butterfly')
+for marker, params in [('0.76, 1.42);', '0.3, 0.82, 0.36'),
+                       ('0.76, 1.0);', '0.3, 0.82, 0.42'),
+                       ('0.06, 0.79, 1.0);', '0.3, 0.82, 0.34'),
+                       ('0.08, 0.79, 1.0);', '0.34, 0.82, 0.34')]:
+    prefix = replace_once(prefix, marker, marker.replace(')', ', ' + params + ')'))
+anatomy = (root.parents[1] / 'src/fish/anatomy.glsl').read_text(encoding='utf8')
+anchor = 'const float BODY_END = 0.86;'
+prefix = replace_once(prefix, anchor, anatomy + anchor)
+prefix = replace_once(prefix, 'float hl = id > 1.5 ? 0.34 : 0.3;', 'float hl = sp.shoulder;')
+prefix = replace_once(prefix, 'BODY_END - 0.04 - hl', 'sp.taperEnd - hl')
+prefix = replace_once(prefix, 'koi ? (bf > 0.5 ? 0.36 : 0.42) : 0.34', 'sp.fan')
+for direction, attr in [('out', 'iC'), ('in', 'vC')]:
+    anchor = f'flat {direction} vec4 vC;'
+    prefix = replace_once(prefix, anchor, anchor + f'\nflat {direction} float vBaseLength;')
+    anchor = f'float bf = {attr}.w;\n  Sp sp = species(id, bf);'
+    assign = 'vBaseLength = iA.w;\n  ' if direction == 'out' else ''
+    prefix = replace_once(prefix, anchor, assign +
+                          f'float bf = mod({attr}.w, 2.0);\n  Sp sp = anatomy(id, {attr}.w, vBaseLength);')
 body = replace_once(body, 'z=J.fish??', 'z=J.population?.length??J.fish??')
 body = replace_once(body, 'Z=new dJ(q,Q,z)', 'Z=new dJ(q,Q,J.population??z)')
 # Manter o par de texturas anterior até copiar altura e velocidade na GPU.

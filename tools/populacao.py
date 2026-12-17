@@ -26,8 +26,9 @@ def snapshot(frame):
     result = frame.evaluate('inspectFish()')
     assert result['count'] == 13 and result['size'] == 208
     roster = {}
-    for key, profile, seed, fancy, length, gpu_profile, gpu_seed, gpu_fancy, gpu_length in result['rows']:
-        assert (profile, fancy, length) == (gpu_profile, gpu_fancy, gpu_length)
+    for key, profile, seed, fancy, length, gpu_profile, gpu_seed, shape, gpu_length in result['rows']:
+        assert (profile, fancy, length) == (gpu_profile, shape % 2, gpu_length)
+        assert shape // 2 == (int(key[-2:]) if profile == 0 else 0)
         assert abs(seed - gpu_seed) < 1e-6
         assert key not in roster
         roster[key] = (profile, seed, fancy, length)
