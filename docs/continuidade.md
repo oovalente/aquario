@@ -4,7 +4,9 @@
 
 ## Estado atual
 
-**Etapa 2.2.4 implementada localmente em 17/12/2026.** A Sanke recebeu manchas vermelhas e acentos pretos sobre branco. Atualizamos o comparador e as imagens de repouso. Conferimos as séries 2.2.3 e 2.2.4, a anatomia na GPU, os 13 indivíduos, a imersão, a regeneração do motor e as três opções do comparador em quatro larguras. A [metodologia](carpas-e-cardumes.md#referencias) registra a variação inicial de um pixel. Aguardar autorização para a Etapa 2.2.5 (Ogon dourada).
+**Etapa 2.2.5 implementada localmente em 17/12/2026.** O [comparador](http://127.0.0.1:8765/comparacao.html) abre no novo acabamento da Ogon dourada. Atualizamos as imagens de repouso. Conferimos a regeneração, as séries 2.2.4 e 2.2.5, a anatomia na GPU, os 13 indivíduos, a imersão e o comparador em quatro larguras. Houve variação intermitente na Sanke em curva. A repetição final passou nas duas séries. Aguardar autorização para a Etapa 2.2.6.
+
+**Etapa 2.2.4 enviada em 2d04f00.** A Sanke recebeu manchas vermelhas e acentos pretos sobre branco. Atualizamos o comparador e as imagens de repouso. Conferimos as séries 2.2.3 e 2.2.4, a anatomia na GPU, os 13 indivíduos, a imersão, a regeneração do motor e as três opções do comparador em quatro larguras. A [metodologia](carpas-e-cardumes.md#referencias) registra a variação inicial de um pixel.
 
 **Etapa 2.2.3 enviada em 8e9fc18.** O [comparador](http://127.0.0.1:8765/comparacao.html) mostra as quatro manchas da Kohaku e a coroa da Tancho. As imagens de repouso foram renovadas. Conferimos as três séries de capturas, a anatomia na GPU, a população, a imersão, a regeneração do motor e as duas opções do comparador em quatro larguras.
 
@@ -55,7 +57,7 @@ O vídeo foi examinado visualmente por amostragem. Não foi analisado o áudio. 
 
 ## Próximo passo
 
-Revisar a experiência imersiva em telas e dispositivos reais. Revisar a leitura das três cores da Sanke em movimento. Permanecem em aberto toque e rolagem em celular, outro motor de navegador, sessões prolongadas e medição de memória gráfica.
+Revisar a experiência imersiva em telas e dispositivos reais. Revisar os reflexos da Ogon em movimento. Permanecem em aberto toque e rolagem em celular, outro motor de navegador, sessões prolongadas e medição de memória gráfica.
 
 A execução e os testes estão no [README](../README.md).
 

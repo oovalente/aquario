@@ -11,7 +11,7 @@ populate(J){
       fish.seed = spec.seed;
       fish.fancy = spec.fancy;
       fish.anatomy = spec.anatomy ?? 0;
-      fish.pigment = ({kohaku: 1, tancho: 2, sanke: 3})[spec.pigment] ?? 0;
+      fish.pigment = ({kohaku: 1, tancho: 2, sanke: 3, ogon: 4})[spec.pigment] ?? 0;
       fish.cruise *= spec.length / fish.L;
       fish.L = spec.length;
       fish.v = fish.cruise;
@@ -636,7 +636,8 @@ void main() {
   float finOp = 0.55;
 
   if (koi) {
-    float v = vC.w >= 16.0 ? 0.0 : fract(seed * 7.31);
+    float pigment = floor(vC.w / 16.0);
+    float v = pigment == 4.0 ? 1.0 : (pigment > 0.0 ? 0.0 : fract(seed * 7.31));
     vec3 white = vec3(0.96, 0.95, 0.92);
     // hi (red) is deeper on the back and warmer, more orange on the flanks
     vec3 redDeep = mix(vec3(0.84, 0.16, 0.04), vec3(0.9, 0.24, 0.05), fract(seed * 3.71));
@@ -652,7 +653,6 @@ void main() {
     float bias = 0.1 * (1.0 - abs(yn)) - 0.22 * smoothstep(0.68, 0.86, s) - 0.2 * smoothstep(0.08, 0.0, s);
     float hi = 0.0;
     // Aquário · posições locais, do focinho (0) à raiz da cauda (0,76).
-    float pigment = floor(vC.w / 16.0);
     float ink = 0.0;
     if (pigment == 1.0) {
       // Kohaku · quatro ilhas assimétricas. A borda acompanha as escamas.
@@ -731,6 +731,17 @@ void main() {
     else if (v >= 0.83 && v < 0.93) {
       float n2 = fbm(bp * 1.1 + 11.0);
       col = mix(col, sumi, smoothstep(0.64, 0.68, n2 + jag * 0.5) * smoothstep(0.2, 0.3, s) * 0.95);
+    } else if (pigment == 4.0) {
+      // Aquário · ouro contínuo. O relevo e a luz acompanham cada escama.
+      float flank = smoothstep(0.28, 1.0, abs(yn));
+      vec3 gold = mix(vec3(1.0, 0.75, 0.13), vec3(0.92, 0.57, 0.075), flank);
+      float border = clamp(rim * 0.78 + scaleOcc * 0.48, 0.0, 1.0);
+      col = mix(gold, vec3(0.67, 0.34, 0.055), border);
+      col *= 1.0 + 0.12 * (sh2.x - 0.5) * aa + 0.06 * (n - 0.5);
+      metal = 0.48;
+      rough = mix(0.32, 0.41, border);
+      sparkle = 0.73;
+      coat = 0.78;
     } else if (v >= 0.93) {
       // ogon: metallic gold, or platinum
       vec3 metalCol = fract(seed * 13.7) < 0.6 ? vec3(1.0, 0.82, 0.36) : vec3(0.95, 0.95, 0.93);
@@ -757,7 +768,7 @@ void main() {
     col *= 1.0 - 0.16 * pore;
     if (v < 0.93) col = mix(col, col * vec3(1.0, 0.94, 0.92), head * (0.3 + 0.4 * fbm(vec2(s, y) * 40.0 + seed)) * 0.4);
     sss = 0.55;
-    finCol = white;
+    finCol = pigment == 4.0 ? vec3(0.98, 0.68, 0.17) : white;
     finOp = bf > 0.5 ? 0.7 : 0.82;
   } else if (id < 1.5) {
     // Sardine: dark blue-green back, mirror-silver flanks

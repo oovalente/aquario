@@ -1,5 +1,4 @@
     // Aquário · posições locais, do focinho (0) à raiz da cauda (0,76).
-    float pigment = floor(vC.w / 16.0);
     float ink = 0.0;
     if (pigment == 1.0) {
       // Kohaku · quatro ilhas assimétricas. A borda acompanha as escamas.

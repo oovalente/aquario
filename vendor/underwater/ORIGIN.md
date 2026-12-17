@@ -33,3 +33,7 @@ O gerador insere [pigment.glsl](../../src/fish/pigment.glsl), de autoria do Aqu�
 ## Etapa 2.2.4 — Sanke
 
 O Aquário acrescenta o índice de pigmentação 3 em pigment.glsl e no gerador. O desenho da Sanke combina placas vermelhas e acentos pretos independentes. A mistura do preto ocorre após o tratamento das escamas. A distribuição original permanece intacta.
+
+## Etapa 2.2.5 — Ogon dourada
+
+O índice 4 seleciona o material [ogon.glsl](../../src/fish/ogon.glsl) do Aquário. O gerador acrescenta o tom dourado das nadadeiras e o material usa as bordas, o relevo e o modelo de iluminação de Shu Ding. O perfil platinado continua no caminho de referência.

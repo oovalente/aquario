@@ -1,6 +1,6 @@
 # Etapa 2 — Carpas e cardumes
 
-A população e a referência visual até a Etapa 2.2.4 estão disponíveis. As etapas seguintes permanecem propostas. Avaliar [RF-03, RF-04 e RF-13](requisitos.md#6-requisitos-funcionais) com a luz atual do laboratório. A [direção artística](direcao-artistica.md) orienta as silhuetas e proporções.
+A população e a referência visual até a Etapa 2.2.5 estão disponíveis. As etapas seguintes permanecem propostas. Avaliar [RF-03, RF-04 e RF-13](requisitos.md#6-requisitos-funcionais) com a luz atual do laboratório. A [direção artística](direcao-artistica.md) orienta as silhuetas e proporções.
 
 ## 2.1 — População
 
@@ -63,9 +63,19 @@ A opção Kohaku e Tancho mostra a série de pigmentação, com as duas pranchas
 
 A [ficha e a prancha](fichas-carpas.md#koi-03--sanke--exploradora) orientaram a distribuição das cores. Mantivemos o focinho e a raiz da cauda claros. As duas manchas vermelhas dianteiras formam uma diagonal nos ombros. Uma faixa branca separa esse conjunto das duas manchas menores. Seis acentos pretos acompanham o dorso e as escamas em coordenadas locais. A luz pode clarear parte das marcas durante uma curva.
 
-O comparador abre na Sanke. O antes reutiliza as imagens da Etapa 2.2.2, idênticas na 2.2.3. A [nova série](evidencias/carpas-2.2.4/perfis.json) guarda quatro capturas e os perfis. Com o servidor ativo, `python tools/comparar_carpas.py` verifica esses arquivos e confere as outras 16 capturas diretamente contra as referências anteriores.
+O comparador mantém a opção Sanke. O antes reutiliza as imagens da Etapa 2.2.2, idênticas na 2.2.3. A [nova série](evidencias/carpas-2.2.4/perfis.json) guarda quatro capturas e os perfis. Com o servidor ativo, `python tools/comparar_carpas.py --sanke` verifica esses arquivos e confere as outras 16 capturas diretamente contra as referências anteriores.
 
 No Chrome local, a primeira série em curva diferiu das seguintes em um nível de verde no pixel (110, 76) em ambos os fundos. As duas repetições concordaram. Guardamos os PNGs reproduzidos e confirmamos a igualdade byte a byte em nova execução, sem tolerância adicional.
+
+### 2.2.5 — Acabamento metálico da Ogon dourada
+
+A [prancha](conceitos/carpas/koi-04-ogon-dourada.png) orientou o [material individual](../src/fish/ogon.glsl). A cor varia do ouro luminoso no dorso ao âmbar nos flancos. A borda da escama é mais escura e rugosa que o centro. Os parâmetros de reflexão metálica (0,48), rugosidade (0,32 a 0,41), inclinação das escamas (0,73) e brilho da película (0,78) são escolhas artísticas iniciais. A cauda e as nadadeiras recebem dourado e conservam a transparência do motor. A luz global permanece igual.
+
+O comparador abre na Ogon. A referência da Etapa 2.2.2 permaneceu igual até a 2.2.4. A [série atual](evidencias/carpas-2.2.5/perfis.json) registra quatro PNGs e os cinco perfis. Rode `python tools/comparar_carpas.py` para conferir também as 16 imagens das outras carpas.
+
+Na pose reta sobre branco, a diferença média absoluta de luminosidade entre pixels horizontais vizinhos passou de 10,2 para 21,3 na região central das escamas. Usamos x de 82 a 97 contra x+1 e y de 69 a 96, com 0,299 R + 0,587 G + 0,114 B em escala de 0 a 255. É um indicador local de contraste nessa pose. A apreciação dos reflexos em movimento ainda depende de revisão visual.
+
+As quatro imagens da Ogon coincidiram byte a byte em capturas repetidas no Chrome. Houve divergência intermitente na Sanke em curva em ambas as séries, como no estudo anterior. As verificações finais passaram sem alterar a tolerância ou substituir evidências antigas.
 
 ### Alvos para as próximas subetapas
 

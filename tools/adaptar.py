@@ -34,7 +34,7 @@ populate(J){
       fish.seed = spec.seed;
       fish.fancy = spec.fancy;
       fish.anatomy = spec.anatomy ?? 0;
-      fish.pigment = ({kohaku: 1, tancho: 2, sanke: 3})[spec.pigment] ?? 0;
+      fish.pigment = ({kohaku: 1, tancho: 2, sanke: 3, ogon: 4})[spec.pigment] ?? 0;
       fish.cruise *= spec.length / fish.L;
       fish.L = spec.length;
       fish.v = fish.cruise;
@@ -81,7 +81,14 @@ prefix = replace_once(prefix, anchor, pigment.rstrip() + ' else ' + anchor.lstri
 anchor = '    if (v < 0.75) {\n      float cover'
 prefix = replace_once(prefix, anchor, anchor.replace('v <', 'pigment == 0.0 && v <'))
 prefix = replace_once(prefix, 'float v = fract(seed * 7.31);',
-                      'float v = vC.w >= 16.0 ? 0.0 : fract(seed * 7.31);')
+                      'float pigment = floor(vC.w / 16.0);\n'
+                      '    float v = pigment == 4.0 ? 1.0 : (pigment > 0.0 ? 0.0 : fract(seed * 7.31));')
+# Perfil dourado separado da variante platinada do motor.
+gold = (root.parents[1] / 'src/fish/ogon.glsl').read_text(encoding='utf8')
+anchor = '    } else if (v >= 0.93) {'
+prefix = replace_once(prefix, anchor, '    } else if (pigment == 4.0) {\n' + gold + anchor)
+prefix = replace_once(prefix, '    finCol = white;',
+                      '    finCol = pigment == 4.0 ? vec3(0.98, 0.68, 0.17) : white;')
 body = replace_once(body, 'z=J.fish??', 'z=J.population?.length??J.fish??')
 body = replace_once(body, 'Z=new dJ(q,Q,z)', 'Z=new dJ(q,Q,J.population??z)')
 # Manter o par de texturas anterior até copiar altura e velocidade na GPU.
