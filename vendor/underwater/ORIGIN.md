@@ -49,3 +49,7 @@ O gerador incorpora [harmony.glsl](../../src/fish/harmony.glsl), de autoria do A
 ## Etapa 2.3.2 — Susto
 
 O gerador incorpora [fright.js](../../src/fish/fright.js), de autoria do Aquário, às carpas identificadas. Adapta a leitura da velocidade do ponteiro, a virada, a flexão e a profundidade. Mantém a recuperação de velocidade e o intervalo entre arrancadas de Shu Ding. O original permanece intacto.
+
+## Etapa 2.3.3 — Alimentação
+
+O gerador incorpora [feeding.js](../../src/fish/feeding.js), de autoria do Aquário, para distribuir grãos e regular a aproximação das carpas identificadas. Adapta a profundidade durante a busca e o alcance e a velocidade da sucção no simulador. Preserva a gestão dos grãos e o consumo de Shu Ding. O original permanece intacto.

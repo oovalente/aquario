@@ -204,6 +204,32 @@ body = replace_once(body, anchor,
                     'i.koiSpeed=i.inside&&i.idle<0.25?(i.koiSpeed??0)*0.7+Math.min(w,6000)*0.3:0;' + anchor)
 anchor = 'i.speed*=Math.pow(0.02,H)'
 body = replace_once(body, anchor, anchor + ',i.koiSpeed=(i.koiSpeed??0)*Math.pow(0.02,H)')
+# Distribuir os alvos antes de mover os peixes. Manter o seletor original na referencia.
+feeding = (fish_dir / 'feeding.js').read_text(encoding='utf-8-sig')
+prefix = replace_once(prefix, 'class dJ', feeding + '\nclass dJ')
+anchor = 'let j=this.fish,R=this.w,X=this.h;'
+prefix = replace_once(prefix, anchor, anchor + '''
+this.foodTargets = assignKoiFood(j,M?.pellets,this.foodTargets);
+''')
+anchor = 'if(Z.species===0&&M&&Z.flee<0.4){let h=-1,y=560,l=1/0;if(M.pellets.forEach'
+prefix = replace_once(prefix, anchor, '''
+let grain=this.foodTargets?.get(Z), foodDistance=0;
+if(Z.species===0&&M&&Z.flee<0.4){
+  let h=-1,y=560,l=1/0;
+  if (grain) {
+    h=M.pellets.indexOf(grain);
+    foodDistance=y=Math.hypot(grain.x-I,grain.y-S);
+  }
+  if(!Z.id&&M.pellets.forEach''')
+anchor = 'Z.zTarget=Math.max(0.04,Math.min(0.92,C.z)),Z.nextZ=4'
+prefix = replace_once(prefix, anchor, '!grain&&(' + anchor + ')')
+prefix = replace_once(prefix, 'M.suck(h,I,S,Z.z,35*J)', 'M.suck(h,I,S,Z.z,(grain?90:35)*J)')
+prefix = replace_once(prefix, 'y<Z.L*0.12+C.r', 'y<Z.L*(grain?0.17:0.12)+C.r')
+prefix = replace_once(prefix, 'Z.escape?2.2:c?0.9:0.3', 'Z.escape?2.2:grain?1.45:c?0.9:0.3')
+anchor = 'let xJ=Math.atan2(x,d),BJ='
+prefix = replace_once(prefix, anchor, 'if(grain)approachKoiFood(Z,foodDistance,J);' + anchor)
+prefix = replace_once(prefix, 'Z.escape?.depth??Z.zTarget',
+                      'Z.escape?.depth??grain?.z??Z.zTarget')
 target = root / 'adaptado/underwater.js'
 generated = (prefix + 'function uQ(J={}){' + clock + body).encode()
 if args.check:

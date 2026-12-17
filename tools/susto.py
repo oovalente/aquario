@@ -6,6 +6,7 @@ from playwright.sync_api import sync_playwright
 
 engine = 'vendor/underwater/adaptado/underwater.js'
 baseline = check_output(['git', 'show', 'f34ad3c:' + engine]).decode()
+fright = check_output(['git', 'show', 'f40ba86:' + engine]).decode()
 with sync_playwright() as pw:
     browser = pw.chromium.launch(channel='chrome')
     page = browser.new_page()
@@ -43,7 +44,7 @@ with sync_playwright() as pw:
         Math.random = originalRandom
         return result
       }
-      const [old,current] = engines
+      const [old,current,previous] = engines
       const ref = simulate(old,3600)
       check(ref[0].some(Boolean),'buffer vazio')
       simulate(current,3600).forEach((frame,i) =>
@@ -58,6 +59,8 @@ with sync_playwright() as pw:
       const splash = strength => i => i ? [] : [{x:520,y:350,strength}]
       for (const fps of [30,60,120]) for (let index=0;index<5;index++) {
         const run = simulate(current,6*fps,splash(1.4),index,fps)
+        const before = simulate(previous,6*fps,splash(1.4),index,fps)
+        check(JSON.stringify(run)===JSON.stringify(before),'susto alterado')
         const mild = simulate(current,fps,splash(0.5),index,fps)
         const maxZ = frames => Math.max(...frames.map(f=>f.z))
         check(run[0].flee>mild[0].flee && maxZ(run)>maxZ(mild),'intensidade')
@@ -74,6 +77,6 @@ with sync_playwright() as pw:
         function splashRepeated(){return [{x:500,y:350,strength:1.4}]}
         check(repeated.filter(f=>f.escape?.age===1/fps).length===1,'repeticao')
       }
-      return engines.map(e=>({parado:peak(e,0,3),lento:peak(e,80,0),rapido:peak(e,1100,0)}))
-    }""", [baseline, Path(engine).read_text(encoding='utf8')]))
+      return engines.slice(0,2).map(e=>({parado:peak(e,0,3),lento:peak(e,80,0),rapido:peak(e,1100,0)}))
+    }""", [baseline, Path(engine).read_text(encoding='utf8'), fright]))
     browser.close()

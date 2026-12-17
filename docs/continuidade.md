@@ -4,7 +4,9 @@
 
 ## Estado atual
 
-**Etapa 2.3.2 implementada localmente em 17/12/2026.** Após o diagnóstico 2.3.1, restringimos a mudança ao susto das carpas. O [estudo](carpas-e-cardumes.md) descreve os cenários. No Chrome, tools/susto.py confirmou igualdade dos dados de desenho dos 13 peixes por 3.600 quadros sem estímulos externos e verificou a fuga das cinco carpas. Passaram também imersão, população, regressão e reprodução do gerador. Falta avaliar a sensação do susto com o mouse no lago. Aguardar autorização para a Etapa 2.3.3, alimentação.
+**Etapa 2.3.3 implementada localmente em 17/12/2026.** Distribuímos os grãos entre as carpas e ajustamos a aproximação, a profundidade e a sucção. O [estudo](carpas-e-cardumes.md) registra 27 cenários de alimentação e os limites da comparação com f40ba86. Passaram alimentação, susto isolado, nado espontâneo, imersão, população, regressão e reprodução do gerador. Pendente avaliação visual. Aguardar autorização para a validação conjunta da Etapa 2.3.4.
+
+**Etapa 2.3.2 enviada em f40ba86.** Após o diagnóstico 2.3.1, restringimos a mudança ao susto das carpas. O [estudo](carpas-e-cardumes.md) descreve os cenários. No Chrome, tools/susto.py confirmou igualdade dos dados de desenho dos 13 peixes por 3.600 quadros sem estímulos externos e verificou a fuga das cinco carpas. Passaram também imersão, população, regressão e reprodução do gerador. Falta avaliar a sensação do susto com o mouse no lago.
 
 **Etapa 2.2.7 enviada em f34ad3c.** O [comparador](http://127.0.0.1:8765/comparacao.html) abre no conjunto com controles de pose, fundo e nomes. Ajustamos as nadadeiras claras, o volume dos flancos e o brilho do ouro. Renovamos as imagens de repouso. O [estudo](carpas-e-cardumes.md#referencias) registra os testes de contraste e suas limitações. Passaram a reprodução das séries 2.2.6 e 2.2.7, os testes do comparador, da anatomia, da população, da imersão, de regressão e a verificação do gerador.
 

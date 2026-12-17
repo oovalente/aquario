@@ -132,9 +132,23 @@ O [teste](../tools/susto.py) compara o motor adaptado com f34ad3c no Chrome. Com
 
 Para cada carpa isolada a 30, 60 e 120 Hz simulados, verificamos intensidade, mergulho, afastamento, recuperação, direção inicial no canto superior esquerdo e impactos repetidos. Isso não mede desempenho gráfico nem garante que toda trajetória evite a borda. Avaliar manualmente a naturalidade no lago.
 
-### Próximas etapas
+### 2.3.3 — Alimentação das cinco carpas
 
-2.3.3 trata da reação ao alimento. 2.3.4 deve verificar a interação entre susto e busca de comida. Ambas aguardam autorização.
+O [seletor](../src/fish/feeding.js) considera apenas grãos que já entraram na água e estão a menos de 560 px da boca. A cada quadro, ordena os pares carpa–grão por distância, diferença de profundidade e preferência pelo alvo anterior, equivalente a 65% do comprimento da carpa. Aceita os pares na ordem, sem repetir carpa ou grão. A reserva acompanha o objeto, mesmo quando outro grão é removido. Isso reduz a disputa pelo mesmo grão, mas várias carpas ainda podem convergir para uma porção.
+
+Durante a busca, a velocidade tende a 1,27 vezes o cruzeiro a um comprimento ou mais e a 0,12 junto à boca. A profundidade acompanha temporariamente o grão. A sucção chega a 90 px/s dentro de 17% do comprimento mais o raio do grão, mantendo a tolerância de profundidade e o critério original de ingestão. O clique, a queda, a flutuação, o limite de 60 grãos e o cardume seguem as regras anteriores.
+
+O [teste de alimentação](../tools/alimentacao.py) compara com f40ba86 no Chrome. Cada frequência simulada cobre três posições e três sequências aleatórias, com uma porção de cinco grãos por cenário e até 15 segundos de observação.
+
+| Frequência | Mediana até a primeira mordida antes → agora | Grãos consumidos antes → agora |
+|---|---|---|
+| 30 Hz | 4,87 → 4,47 s | 42 → 42 de 45 |
+| 60 Hz | 4,72 → 3,18 s | 44 → 45 de 45 |
+| 120 Hz | 3,17 → 2,31 s | 43 → 45 de 45 |
+
+A contagem usa ingestões efetivas. O teste também verifica reservas exclusivas e elegíveis. O [teste de susto](../tools/susto.py) compara, separadamente, seis segundos após um impacto sem alimento com f40ba86 para cada carpa nas três frequências. As medições descrevem esses cenários e não avaliam a naturalidade visual ou o desempenho gráfico.
+
+A Etapa 2.3.4, validação conjunta de susto e alimentação, aguarda autorização.
 
 ## 2.4 — Cardume
 
