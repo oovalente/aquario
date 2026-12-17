@@ -10,7 +10,8 @@ with sync_playwright() as pw:
     browser = pw.chromium.launch(channel='chrome')
     page = browser.new_page()
     page.goto('http://127.0.0.1:8765/')
-    print(page.evaluate("""async sources => {
+    print(page.evaluate("""async ([historical,...sources]) => {
+      const previous=await import(URL.createObjectURL(new Blob([historical],{type:'text/javascript'})))
       const {createPopulation} = await import('./src/fish/population.mjs')
       const engines = await Promise.all(sources.map(code => import(URL.createObjectURL(
         new Blob([code, ';export {dJ,eJ}'], {type:'text/javascript'})))))
@@ -19,7 +20,7 @@ with sync_playwright() as pw:
       function trial(engine, fps, x, y, startSeed, verify, countFish) {
         let seed = startSeed
         Math.random = () => (seed = (1664525*seed+1013904223)>>>0)/4294967296
-        const sim = new engine.dJ(1000,700,createPopulation().slice(0,countFish))
+        const sim = new engine.dJ(1000,700,countFish===13 ? previous.createPopulation() : createPopulation())
         const pond = new engine.eJ(1000,700,1)
         const p = {inside:false,x:0,y:0,speed:0,idle:99,fed:0}
         let count=0, first=Infinity, maxTargets=0
@@ -51,7 +52,7 @@ with sync_playwright() as pw:
       }
       const results=[]
       for (const fps of [30,60,120]){
-        for (const [engine,countFish] of [[engines[0],13],[engines[1],13],[engines[1],15]]){
+        for (const [engine,countFish] of [[engines[0],13],[engines[1],13],[engines[1],49]]){
           const verify=engine===engines[1]
           const runs=[]
           for(const seed of [19,83,145]) for(const [x,y] of [[500,350],[250,200],[800,490]]){
@@ -73,5 +74,5 @@ with sync_playwright() as pw:
         }
       }
       return results
-    }""", [baseline, Path(engine).read_text(encoding='utf8')]))
+    }""", [check_output(['git','show','cc7884a:src/fish/population.mjs']).decode(), baseline, Path(engine).read_text(encoding='utf8')]))
     browser.close()

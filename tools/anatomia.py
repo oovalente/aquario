@@ -47,7 +47,8 @@ with sync_playwright() as pw:
       })
     }""")
     targets = [(120, 1, 300), (126, .95, 320), (114, .98, 290),
-               (126, 1.08, 260), (114, .95, 315)]
+               (126, 1.08, 260), (114, .95, 315),
+               (108, 1, 300), (120, .98, 290), (132, 1, 300)]
     for i, (fish, target) in enumerate(zip(results, targets, strict=True), 1):
         key, length, width, shoulder = fish
         print(key, length, round(width, 3), shoulder)

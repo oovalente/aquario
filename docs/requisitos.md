@@ -161,7 +161,7 @@ Para considerar a primeira versão concluída: atender os requisitos essenciais,
 
 ## 12. Questões a resolver durante os estudos
 
-- Definir as três carpas adicionais e a distribuição dos 35 prateados. Avaliar espaço livre, legibilidade e desempenho com os 49 peixes em telas estreitas.
+- Reavaliar espaço livre, legibilidade e desempenho com os 49 peixes em dispositivos móveis reais e nos dois temas. As três carpas adicionais reutilizam Kohaku e Sanke, e os 35 prateados compartilham um destino.
 - Calibrar a luz, as texturas e as variedades de carpas conforme as [referências definitivas](direcao-artistica.md) de Marfim e Jade profundo.
 - Quanto do motor será mantido e quanto exigirá extensão; decidir com a prova de integração, sem prometer de antemão uma reescrita completa.
 - Adaptação necessária para limitar o motor à área da demonstração, em vez de envolver todo o documento.

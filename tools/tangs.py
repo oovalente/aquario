@@ -18,7 +18,7 @@ with sync_playwright() as pw:
       const {dJ,eJ}=await import(URL.createObjectURL(new Blob(
         [code,';export {dJ,eJ}'],{type:'text/javascript'})))
       const results=[]
-      for(const fps of [30,60,120]) for(const id of ['tang-01','tang-02']){
+      for(const fps of [30,60,120]) for(const id of createPopulation().filter(f=>f.species===2).map(f=>f.id)){
         let seed=19
         Math.random=()=>(seed=(1664525*seed+1013904223)>>>0)/4294967296
         const sim=new dJ(1000,700,createPopulation()), pond=new eJ(1000,700,1)

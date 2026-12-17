@@ -20,7 +20,7 @@ with sync_playwright() as pw:
         Math.random=()=>(seed=(1664525*seed+1013904223)>>>0)/4294967296
         const sim=new dJ(1000,700,createPopulation()), pond=new eJ(1000,700,1)
         const small=sim.fish.filter(f=>f.species===1), koi=sim.fish.filter(f=>f.species===0)
-        if(small.length!==8 || koi.length!==5) throw Error('população')
+        if(small.length!==35 || koi.length!==8 || sim.fish.length!==49) throw Error('população')
         const pointer={inside:false,x:0,y:0,speed:0,idle:99,fed:99}
         let nearest=0, alignment=0, isolated=0, close=0, reacted=0, recovery=null, stable=0
         // Após 30 s, acompanhar apenas a recuperação pendente por até 60 s desde o estímulo.
@@ -47,24 +47,24 @@ with sync_playwright() as pw:
             sx+=Math.cos(f.a)
             sy+=Math.sin(f.a)
           }
-          alignment+=Math.hypot(sx,sy)/8
+          alignment+=Math.hypot(sx,sy)/small.length
           if(i>=600 && kind!=='free' && recovery===null){
             const connected=new Set([small[0]])
             for(const f of connected) for(const g of small)
               if(distance(f,g)<90) connected.add(g)
-            stable=connected.size===8 && small.every(f=>f.flee===0) ? stable+1 : 0
+            stable=connected.size===small.length && small.every(f=>f.flee===0) ? stable+1 : 0
             if(stable===30) recovery=+( (i-599)/60 ).toFixed(2)
           }
         }
         if((kind==='free') !== (reacted===0)) throw Error('reação inesperada')
-        return {nearest:nearest/14400,alignment:alignment/1800,isolated,close,reacted,recovery}
+        return {nearest:nearest/(1800*small.length),alignment:alignment/1800,isolated,close,reacted,recovery}
       }
       const out={}
       for(const kind of ['free','impact','cursor']){
         const runs=[19,83,145].map(seed=>trial(seed,kind))
         const avg=k=>runs.reduce((n,r)=>n+r[k],0)/runs.length
         out[kind]={px:+avg('nearest').toFixed(1),alignment:+avg('alignment').toFixed(3),
-          isolatedPct:+(avg('isolated')/144).toFixed(2),nearKoiPct:+(avg('close')/144).toFixed(2),
+          isolatedPct:+(avg('isolated')/(18*35)).toFixed(2),nearKoiPct:+(avg('close')/(18*35)).toFixed(2),
           reacted:runs.map(r=>r.reacted),recovery:runs.map(r=>r.recovery)}
       }
       Math.random=original

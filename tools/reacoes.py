@@ -21,7 +21,7 @@ with sync_playwright() as pw:
         Math.random = () => (seed = (1664525*seed+1013904223)>>>0)/4294967296
         const sim = new engine.dJ(1000,700,createPopulation())
         const pond = new engine.eJ(1000,700,0)
-        const f = sim.fish[index]
+        const f = sim.fish.filter(fish => fish.species === 0)[index]
         sim.fish = [f]
         Object.assign(f,{x:500,y:350,a:0,z:.5,zTarget:.5,nextZ:30,wpT:30,tx:900,ty:350})
         pond.feed(640,350,1)
@@ -98,7 +98,7 @@ with sync_playwright() as pw:
       const [old,current]=engines
       let prior=0, now=0
       const times=[]
-      for(const fps of [30,60,120]) for(let index=0;index<5;index++){
+      for(const fps of [30,60,120]) for(let index=0;index<8;index++){
         prior+=trial(old,index,fps,'bite')
         now+=trial(current,index,fps,'bite')
         times.push(trial(current,index,fps,'stay'))

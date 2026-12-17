@@ -44,7 +44,7 @@ def capture(browser, version):
     roster = page.evaluate("""async version => {
       const anterior = version === '2.2.1'
       const { createPopulation } = await import('./src/fish/population.mjs')
-      const population = createPopulation().filter(f => f.species === 0)
+      const population = createPopulation().filter(f => f.species === 0).slice(0, 5)
       const pigments = {
         '2.2.1': [], '2.2.2': [], '2.2.3': ['kohaku', 'tancho'],
         '2.2.4': ['kohaku', 'tancho', 'sanke'],

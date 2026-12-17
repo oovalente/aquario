@@ -22,7 +22,7 @@ with sync_playwright() as pw:
         Math.random = () => (seed = (1664525*seed+1013904223)>>>0)/4294967296
         const sim = new engine.dJ(1000,700,createPopulation())
         const pond = new engine.eJ(1000,700,stimulus ? 0 : 1)
-        const f = sim.fish[index]
+        const f = sim.fish.filter(fish => fish.species === 0)[index]
         if (stimulus) {
           sim.fish = [f]
           Object.assign(f,{x:500,y:350,a:0,z:.45,zTarget:.45,nextZ:99,wpT:99,tx:900,ty:350})
@@ -36,8 +36,8 @@ with sync_playwright() as pw:
           pond.update(1/fps,i/fps,pointer,impacts,wakes)
           if(stimulus) result.push(structuredClone(f))
           else {
-            const data = new Float32Array(15*16)
-            check(sim.write(data)===15,'populacao')
+            const data = new Float32Array(sim.fish.length*16)
+            check(sim.write(data)===49,'populacao')
             result.push(data)
           }
         }
@@ -57,7 +57,7 @@ with sync_playwright() as pw:
       check(peak(current,1100,0)>0.5,'cursor veloz')
       check(simulate(current,1,cursor(1100,0,1))[0].flee===0,'protecao ao alimentar')
       const splash = strength => i => i ? [] : [{x:520,y:350,strength}]
-      for (const fps of [30,60,120]) for (let index=0;index<5;index++) {
+      for (const fps of [30,60,120]) for (let index=0;index<8;index++) {
         const run = simulate(current,6*fps,splash(1.4),index,fps)
         const before = simulate(previous,6*fps,splash(1.4),index,fps)
         check(JSON.stringify(run)===JSON.stringify(before),'susto alterado')

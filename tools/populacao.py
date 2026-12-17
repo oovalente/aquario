@@ -24,17 +24,18 @@ def instrument(route):
 
 def snapshot(frame):
     result = frame.evaluate('inspectFish()')
-    assert result['count'] == 15 and result['size'] == 240
+    assert result['count'] == 49 and result['size'] == 784
     roster = {}
     for key, profile, seed, fancy, length, gpu_profile, gpu_seed, shape, gpu_length in result['rows']:
         assert (profile, fancy, length) == (gpu_profile, shape % 2, gpu_length)
         assert shape // 128 == (key == "koi-05")
-        assert shape % 128 // 16 == (int(key[-2:]) if profile == 0 else 0)
-        assert shape % 16 // 2 == (int(key[-2:]) if profile == 0 else 0)
+        model = [1,2,3,4,5,1,3,1][int(key[-2:])-1] if profile == 0 else 0
+        assert shape % 128 // 16 == model
+        assert shape % 16 // 2 == model
         assert abs(seed - gpu_seed) < 1e-6
         assert key not in roster
         roster[key] = (profile, seed, fancy, length)
-    assert sorted(k for k, v in roster.items() if v[0] == 1) == [f'cardume-{i:02}' for i in range(1,9)]
+    assert sorted(k for k, v in roster.items() if v[0] == 1) == [f'cardume-{i:02}' for i in range(1,36)]
     for i, length in enumerate([120,126,114,126,114],1):
         profile, seed, fancy, size = roster[f'koi-{i:02}']
         assert profile == 0 and size == length and fancy == (i == 5)
@@ -44,6 +45,11 @@ def snapshot(frame):
             assert (seed*13.7 % 1 < .6) == (i == 4)
     assert roster['tang-01'] == (2, .31, False, 52)
     assert roster['tang-02'] == (2, .76, False, 58)
+    for key, model, size in [(6,1,108),(7,3,120),(8,1,132)]:
+        assert roster[f'koi-{key:02}'] == (*roster[f'koi-{model:02}'][:3], size)
+    for i, size in enumerate([48,55,50,60],3):
+        profile, _, fancy, length = roster[f'tang-{i:02}']
+        assert (profile,fancy,length) == (2,False,size)
     return roster
 
 
@@ -74,4 +80,4 @@ with sync_playwright() as pw:
       return result
     }""")
     assert sorted(row[1] for row in result['rows']) == [0,1,1,1,2]
-    print('15 IDs preservados em três inícios, pausas e retomadas. Referência de cinco OK.')
+    print('49 IDs preservados em três inícios, pausas e retomadas. Referência de cinco OK.')

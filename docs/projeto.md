@@ -3,7 +3,7 @@
 > Documento trazido do planejamento no portfólio em 16/12/2026. Este repositório independente passa a ser sua fonte principal. Menções ao gerador, aos templates e às rotas do portfólio descrevem a integração de origem, não arquivos já existentes aqui. Leia [Integração com o portfólio](integracao-portfolio.md) e [Continuidade](continuidade.md).
 
 
-Etapa 2.4.1-A implementada em 17/12/2026. As etapas posteriores permanecem propostas.
+Etapa 2.4.1-D validada em 17/12/2026. As etapas posteriores permanecem propostas.
 
 Leia primeiro [Requisitos](requisitos.md) para entender os objetivos e critérios de aceitação. Este documento explica como construir a experiência e como registrar o trabalho para, ao final, escrever sua página no portfólio.
 
@@ -246,6 +246,7 @@ Parar e recriar o motor não equivale automaticamente a pausar: pode perder posi
 | D-28 | Reservar um grão por carpa e modular a aproximação pela distância da boca. | Etapa 2.3.3 em 17/12/2026. | Evitar alvos duplicados e facilitar a ingestão preservando a locomoção sem alimento. |
 | D-29 | Liberar a reserva de comida ao detectar o início da fuga. | Etapa 2.3.4 em 17/12/2026. | Evitar uma mordida no quadro do susto sem mudar a ordem do nado no motor. |
 | D-30 | Preservar o cardume de Shu Ding e limitar a Etapa 2.4 ao diagnóstico e à futura ampliação 2.4.1. | Diagnóstico concluído em 17/12/2026. | O nado atual foi aprovado. Começar com um único grupo e reavaliar a composição ao ampliar. |
+| D-31 | Reutilizar duas Kohaku e uma Sanke e manter os 35 prateados em um único cardume. | Etapas 2.4.1-B a D em 17/12/2026. | A variedade atual atende à direção artística. Reutilizar os cinco modelos evita ampliar a codificação gráfica e mantém as regras de nado. |
 
 Alternativas consideradas: Canvas 2D facilita um protótipo simples, mas exigiria outra abordagem para os efeitos visados; Three.js pode ajudar numa futura cena 3D, mas não é necessário para usar o motor atual; sprites desenhados quadro a quadro facilitam direção de arte, mas mudam o método de deformação e iluminação. Reavaliar somente com uma necessidade concreta.
 

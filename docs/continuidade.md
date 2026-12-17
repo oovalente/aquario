@@ -4,7 +4,9 @@
 
 ## Estado atual
 
-**Etapa 2.4.1-A implementada localmente em 17/12/2026.** Primeiro par de Blue Tangs com o perfil 2 original, quatro capturas renovadas e 15 indivíduos. O [estudo](carpas-e-cardumes.md#blue-tangs) registra seis ensaios do par e as diferenças na alimentação e no reagrupamento. O teste histórico de alimentação segue com 13 peixes e os 15 são medidos separadamente. Passaram população, susto, reações conjuntas, imersão, regressão e reprodução do gerador. Motor intacto. Aguardar autorização para 2.4.1-B, três novas carpas.
+**Etapas 2.4.1-B, C e D concluídas localmente em 17/12/2026.** O [estudo](carpas-e-cardumes.md#populacao-final) registra 18 e 49 indivíduos, capturas, testes e limites. Duas Kohaku e uma Sanke reutilizam os modelos atuais. Oito carpas, seis Blue Tangs e 35 prateados em um cardume. Motor preservado. Conferidos anatomia, 49 IDs, susto, alimentação, reação conjunta, Blue Tangs, cardume, imersão, regressão e gerador. Consumo em 15 s caiu de 126 para 119 de 135 grãos em relação à população de 15. Observar densidade e fluidez em celular real. Aguardar autorização para a Etapa 2.5.
+
+**Etapa 2.4.1-A enviada em 9c23fa1.** Primeiro par de Blue Tangs com o perfil 2 original, quatro capturas renovadas e 15 indivíduos. O [estudo](carpas-e-cardumes.md#blue-tangs) registra seis ensaios do par e as diferenças na alimentação e no reagrupamento. O teste histórico de alimentação segue com 13 peixes e os 15 são medidos separadamente. Passaram população, susto, reações conjuntas, imersão, regressão e reprodução do gerador. Motor intacto.
 
 **Etapa 2.4-A enviada em cc7884a.** O [diagnóstico e planejamento](carpas-e-cardumes.md#diagnostico-cardume) registra nove simulações, cadência em duas janelas e o plano 2.4.1-A a D. Os oito prateados se reagruparam nos seis ensaios com estímulo, em 2,63 a 22,02 s. Passaram a verificação do gerador e o teste de população. Preservamos o motor e os 13 indivíduos. Sem refinamentos 2.4-B a F.
 
