@@ -1,0 +1,44 @@
+[
+  {
+    "id": "koi-01",
+    "variety": "Kohaku",
+    "seed": 0.04,
+    "length": 120,
+    "fancy": false,
+    "anatomy": 1,
+    "pigment": "kohaku"
+  },
+  {
+    "id": "koi-02",
+    "variety": "Tancho",
+    "seed": 0.108,
+    "length": 126,
+    "fancy": false,
+    "anatomy": 2,
+    "pigment": "tancho"
+  },
+  {
+    "id": "koi-03",
+    "variety": "Sanke",
+    "seed": 0.12,
+    "length": 114,
+    "fancy": false,
+    "anatomy": 3
+  },
+  {
+    "id": "koi-04",
+    "variety": "Ogon dourada",
+    "seed": 0.542,
+    "length": 126,
+    "fancy": false,
+    "anatomy": 4
+  },
+  {
+    "id": "koi-05",
+    "variety": "Butterfly platinada",
+    "seed": 0.132,
+    "length": 114,
+    "fancy": true,
+    "anatomy": 5
+  }
+]

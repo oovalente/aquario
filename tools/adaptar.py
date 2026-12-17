@@ -34,6 +34,7 @@ populate(J){
       fish.seed = spec.seed;
       fish.fancy = spec.fancy;
       fish.anatomy = spec.anatomy ?? 0;
+      fish.pigment = spec.pigment === "kohaku" ? 1 : spec.pigment === "tancho" ? 2 : 0;
       fish.cruise *= spec.length / fish.L;
       fish.L = spec.length;
       fish.v = fish.cruise;
@@ -46,11 +47,11 @@ populate(J){
   }
   if(this.fish=[],J<=0)return;''')
 prefix = replace_once(prefix, 'E=Z.seed*100', 'E=(Z.motionSeed??Z.seed)*100')
-# O quarto componente de iC transporta perfil e bit Butterfly sem mudar o passo.
+# O quarto componente de iC transporta pigmento, perfil e bit Butterfly sem mudar o passo.
 prefix = replace_once(prefix, 'J[Y++]=K.fancy?1:0',
-                      'J[Y++]=2*(K.anatomy??0)+(K.fancy?1:0)')
+                      'J[Y++]=16*(K.pigment??0)+2*(K.anatomy??0)+(K.fancy?1:0)')
 prefix = replace_once(prefix, 'iC; // seed, amp, thrust, -',
-                      'iC; // seed, amp, thrust, 2 * anatomy + fancy')
+                      'iC; // seed, amp, thrust, 16 * pigment + 2 * anatomy + fancy')
 prefix = replace_once(prefix, '};\n// bf: butterfly',
                       '  float shoulder, taperEnd, fan;\n};\n// bf: butterfly')
 for marker, params in [('0.76, 1.42);', '0.3, 0.82, 0.36'),
@@ -70,7 +71,15 @@ for direction, attr in [('out', 'iC'), ('in', 'vC')]:
     anchor = f'float bf = {attr}.w;\n  Sp sp = species(id, bf);'
     assign = 'vBaseLength = iA.w;\n  ' if direction == 'out' else ''
     prefix = replace_once(prefix, anchor, assign +
-                          f'float bf = mod({attr}.w, 2.0);\n  Sp sp = anatomy(id, {attr}.w, vBaseLength);')
+                          f'float bf = mod({attr}.w, 2.0);\n  Sp sp = anatomy(id, mod({attr}.w, 16.0), vBaseLength);')
+# As marcas explícitas substituem apenas a cobertura original de vermelho.
+pigment = (root.parents[1] / 'src/fish/pigment.glsl').read_text(encoding='utf8')
+anchor = '    if (v < 0.75) {\n      // kohaku'
+prefix = replace_once(prefix, anchor, pigment.rstrip() + ' else ' + anchor.lstrip())
+anchor = '    if (v < 0.75) {\n      float cover'
+prefix = replace_once(prefix, anchor, anchor.replace('v <', 'pigment == 0.0 && v <'))
+prefix = replace_once(prefix, 'float v = fract(seed * 7.31);',
+                      'float v = vC.w >= 16.0 ? 0.0 : fract(seed * 7.31);')
 body = replace_once(body, 'z=J.fish??', 'z=J.population?.length??J.fish??')
 body = replace_once(body, 'Z=new dJ(q,Q,z)', 'Z=new dJ(q,Q,J.population??z)')
 # Manter o par de texturas anterior até copiar altura e velocidade na GPU.

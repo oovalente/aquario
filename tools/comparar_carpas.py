@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 
-BASE = Path('docs/evidencias/carpas-2.2.2')
+EVIDENCE = Path('docs/evidencias')
 FUNDOS = {'branco': '#ffffff', 'jade': '#103f38'}
 POSES = {'reta': 0, 'curva': 1.0}
 
@@ -32,23 +32,26 @@ def instrument(route):
     """ + marker))
 
 
-def capture(browser, anterior=False):
+def capture(browser, version):
     page = browser.new_page(viewport=dict(width=180, height=230), device_scale_factor=1)
     page.route('**/adaptado/underwater.js', instrument)
     page.goto('http://127.0.0.1:8765/cena.html')
-    roster = page.evaluate("""async anterior => {
+    roster = page.evaluate("""async version => {
+      const anterior = version === '2.2.1'
       const { createPopulation } = await import('./src/fish/population.mjs')
       const population = createPopulation().filter(f => f.species === 0)
+      if (version !== '2.2.3') for (const fish of population) delete fish.pigment
       if (anterior) for (const fish of population) delete fish.anatomy
       const engine = motor.start({mode:'overlay', population, fish:population.length,
         maxDpr:1, interactive:false, plants:0, bubbles:0})
       engine.pause()
-      return population.map(({id,variety,seed,length,fancy,anatomy}) => {
+      return population.map(({id,variety,seed,length,fancy,anatomy,pigment}) => {
         const profile = {id,variety,seed,length,fancy}
         if (!anterior) profile.anatomy = anatomy
+        if (pigment) profile.pigment = pigment
         return profile
       })
-    }""", anterior)
+    }""", version)
     if [f['id'] for f in roster] != [f'koi-{i:02}' for i in range(1, 6)]:
         raise ValueError('Elenco inesperado')
     files = {'perfis.json': (json.dumps(roster, ensure_ascii=False, indent=2)+'\n').encode()}
@@ -67,14 +70,22 @@ def capture(browser, anterior=False):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser()
     parser.add_argument('--saida', type=Path, help='Gravar em diretório novo')
-    parser.add_argument('--anterior', action='store_true', help='Reproduzir a anatomia da Etapa 2.2.1')
+    history = parser.add_mutually_exclusive_group()
+    history.add_argument('--anatomia', action='store_true', help='Reproduzir a Etapa 2.2.2')
+    history.add_argument('--anterior', action='store_true', help='Reproduzir a anatomia da Etapa 2.2.1')
     args = parser.parse_args()
-    if args.anterior:
-        BASE = BASE.with_name('carpas-2.2.1')
+    version = '2.2.1' if args.anterior else '2.2.2' if args.anatomia else '2.2.3'
+    base = EVIDENCE / ('carpas-' + version)
     with sync_playwright() as pw:
         chrome = pw.chromium.launch(channel='chrome')
         print('Chrome', chrome.version)
-        files = capture(chrome, args.anterior)
+        files = capture(chrome, version)
+    if version == '2.2.3':
+        # Reutilizar os 12 PNGs anteriores sem duplicar as evidências.
+        for name in list(files):
+            if name.startswith(('koi-03-', 'koi-04-', 'koi-05-')):
+                if files.pop(name) != (EVIDENCE / 'carpas-2.2.2' / name).read_bytes():
+                    raise SystemExit('Mudança fora das duas carpas: ' + name)
     if args.saida:
         args.saida.mkdir(parents=True, exist_ok=False)
         for name, data in files.items():
@@ -82,7 +93,7 @@ if __name__ == '__main__':
     else:
         changes = []
         for name, data in files.items():
-            expected = (BASE / name).read_bytes()
+            expected = (base / name).read_bytes()
             if name.endswith('.json'):
                 expected = expected.replace(b'\r\n', b'\n')
             if expected != data:

@@ -4,7 +4,9 @@
 
 ## Estado atual
 
-**Planejamento atualizado em 17/12/2026.** A [Etapa 2.4.1](carpas-e-cardumes.md#blue-tangs) prevê testar dois Blue Tangs e chegar a 8 carpas, 6 Blue Tangs e 35 pequenos prateados (49 peixes). Apenas a documentação mudou. A população ativa continua com 5 carpas e 8 prateados. Faltam definir as três carpas adicionais e a divisão do cardume. A próxima implementação continua sendo a Etapa 2.2.3, mediante autorização.
+**Etapa 2.2.3 implementada localmente em 17/12/2026.** O [comparador](http://127.0.0.1:8765/comparacao.html) mostra as quatro manchas da Kohaku e a coroa da Tancho. As imagens de repouso foram renovadas. Conferimos as três séries de capturas, a anatomia na GPU, a população, a imersão, a regeneração do motor e as duas opções do comparador em quatro larguras. Aguardar autorização para a Etapa 2.2.4 (Sanke).
+
+**Planejamento atualizado em 17/12/2026.** A [Etapa 2.4.1](carpas-e-cardumes.md#blue-tangs) prevê testar dois Blue Tangs e chegar a 8 carpas, 6 Blue Tangs e 35 pequenos prateados (49 peixes). Apenas a documentação mudou. A população ativa continua com 5 carpas e 8 prateados. Faltam definir as três carpas adicionais e a divisão do cardume. A ampliação permanece planejada para a Etapa 2.4.1.
 
 **Etapa 2.2.2 enviada à branch codex/carpas-e-cardumes no commit 29cf923.** A [comparação](http://127.0.0.1:8765/comparacao.html) reúne cinco pranchas e duas séries de 20 capturas. A referência da Etapa 2.2.1 foi enviada no commit 620ba0c. As [medidas](carpas-e-cardumes.md#referencias) seguem as fichas. As imagens de repouso foram renovadas.
 
@@ -51,7 +53,7 @@ O vídeo foi examinado visualmente por amostragem. Não foi analisado o áudio. 
 
 ## Próximo passo
 
-Revisar a experiência imersiva em telas e dispositivos reais. Aguardar autorização para a Etapa 2.2.3 antes de calibrar a pigmentação da Kohaku e da Tancho. Permanecem em aberto toque e rolagem em celular, outro motor de navegador, sessões prolongadas e medição de memória gráfica.
+Revisar a experiência imersiva em telas e dispositivos reais. Revisar a pigmentação em movimento antes de seguir para a Sanke. Permanecem em aberto toque e rolagem em celular, outro motor de navegador, sessões prolongadas e medição de memória gráfica.
 
 A execução e os testes estão no [README](../README.md).
 

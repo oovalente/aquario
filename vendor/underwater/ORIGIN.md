@@ -25,3 +25,7 @@ O gerador acrescenta uma opção de população explícita à inicialização e 
 ## Etapa 2.2.2 — Anatomia
 
 O gerador incorpora [anatomy.glsl](../../src/fish/anatomy.glsl), de autoria do Aquário, ao código compartilhado pelos shaders de vértices e fragmentos. Estende Sp com posição dos ombros, fim do afunilamento e abertura peitoral. O campo iC.w recebe duas vezes o índice anatômico mais o indicador de nadadeiras longas. O perfil zero usa a forma de referência. As funções originais de pigmentação e nado permanecem sem alterações.
+
+## Etapa 2.2.3 — Pigmentação
+
+O gerador insere [pigment.glsl](../../src/fish/pigment.glsl), de autoria do Aquário, no cálculo de cor das carpas. O atributo iC.w soma 16 vezes o índice do pigmento ao valor anterior. Os quatro bits inferiores conservam anatomia e nadadeiras. O índice zero usa a pigmentação original, 1 seleciona Kohaku e 2 seleciona Tancho. O modelo de escamas, a iluminação e o movimento continuam a cargo do motor.

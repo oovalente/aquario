@@ -1,6 +1,6 @@
 # Etapa 2 — Carpas e cardumes
 
-A população e a referência visual até a Etapa 2.2.2 estão disponíveis. As etapas seguintes permanecem propostas. Avaliar [RF-03, RF-04 e RF-13](requisitos.md#6-requisitos-funcionais) com a luz atual do laboratório. A [direção artística](direcao-artistica.md) orienta as silhuetas e proporções.
+A população e a referência visual até a Etapa 2.2.3 estão disponíveis. As etapas seguintes permanecem propostas. Avaliar [RF-03, RF-04 e RF-13](requisitos.md#6-requisitos-funcionais) com a luz atual do laboratório. A [direção artística](direcao-artistica.md) orienta as silhuetas e proporções.
 
 ## 2.1 — População
 
@@ -48,7 +48,16 @@ Os [perfis anatômicos](../src/fish/anatomy.glsl) usam a meia largura de referê
 
 O [teste de anatomia](../tools/anatomia.py) executou a função de largura na GPU em 861 pontos por peixe. Os valores da tabela representam a largura máxima do tronco sem nadadeiras, antes da perspectiva. Em movimento a projeção varia. O desenho e a sombra usam a mesma forma. A pigmentação acompanha o contorno novo com as mesmas sementes e funções de cor.
 
-A [segunda série](evidencias/carpas-2.2.2/perfis.json) mantém as poses da primeira. No Chrome local, `python tools/comparar_carpas.py` reproduziu as 20 capturas atuais. Com `--anterior`, os perfis individuais são desligados e as 20 capturas antigas foram reproduzidas. As 45 imagens do comparador abriram em 390, 768, 1120 e 1440 px. O fundo jade continua provisório. A baixa visibilidade das nadadeiras claras sobre branco e a distribuição das manchas ficam para a calibração de aparência.
+A [segunda série](evidencias/carpas-2.2.2/perfis.json) mantém as poses da primeira. No Chrome local, `python tools/comparar_carpas.py --anatomia` reproduziu as 20 capturas da Etapa 2.2.2. Com `--anterior`, os perfis individuais são desligados e as 20 capturas antigas foram reproduzidas. As 45 imagens do comparador abriram em 390, 768, 1120 e 1440 px. O fundo jade continua provisório. A baixa visibilidade das nadadeiras claras sobre branco e a distribuição das manchas ficam para a calibração de aparência.
+
+### 2.2.3 — Pigmentação da Kohaku e da Tancho
+
+O [desenho das marcas](../src/fish/pigment.glsl) usa coordenadas do corpo para que o padrão acompanhe a curva. A [população](../src/fish/population.mjs) seleciona o pigmento por indivíduo sem trocar sementes, anatomia ou nado.
+
+- Kohaku recebeu quatro ilhas assimétricas de vermelhão sobre branco quente. A irregularidade acompanha as escamas e o vermelho termina antes da raiz da cauda.
+- Tancho recebeu uma coroa de raio uniforme entre os olhos. O branco perolado ganha sombra fria nos flancos para destacar o contorno sobre branco.
+
+O comparador abre na série de pigmentação, com as duas pranchas e 16 capturas de antes e depois. A opção Anatomia conserva a comparação anterior. Com o servidor ativo, `python tools/comparar_carpas.py` verifica as [oito imagens novas](evidencias/carpas-2.2.3/perfis.json) e compara as outras 12 diretamente com a série 2.2.2. No Chrome local, as 12 foram idênticas. Nas oito imagens novas, a contagem de regiões conectadas com vermelho mais de 60 níveis acima do verde e do azul resultou em quatro por pose da Kohaku e uma por pose da Tancho, nos dois fundos. Essa leitura cobre apenas as poses fixas.
 
 ### Alvos para as próximas subetapas
 
