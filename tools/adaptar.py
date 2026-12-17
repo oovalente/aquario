@@ -179,6 +179,31 @@ for marker in ('d=(O)=>{let H=clock()', 'p=(O)=>{if(!X)', 'GJ=(O)=>{if(!X',
     body = replace_once(body, marker, marker.replace('{', '{if(pausedAt!==null)return;', 1))
 anchor = 'let o={mode:V,'
 body = replace_once(body, anchor, anchor + controls)
+# Reacao local das carpas identificadas. Preservar o caminho original do cardume.
+fright = (fish_dir / 'fright.js').read_text(encoding='utf-8-sig')
+prefix = replace_once(prefix, 'class dJ', fright + '\nclass dJ')
+anchor = 'let a=0,r=0,L=0,N='
+prefix = replace_once(prefix, anchor, '''
+if (Z.species === 0 && Z.id) {
+  if (K.length || Y.inside || Z.escape)
+    [d,x] = steerKoi(Z,U.fleeRadius,Y,K,R,X,p,J,d,x);
+} else {
+''' + anchor)
+anchor = 'Z.modeT-=J;let n=0,GJ='
+prefix = replace_once(prefix, anchor, '}' + anchor)
+prefix = replace_once(prefix, 'Z.startleDir*1.3*', 'Z.startleDir*(Z.escapeTurn??1.3)*')
+prefix = replace_once(prefix, 'K.startleDir*2*j',
+                      'K.startleDir*2*j*Math.min(1,(K.escapeTurn??1.3)/1.3)')
+prefix = replace_once(prefix, 'Z.turn=Z.startleDir*U.maxTurn*2',
+                      'Z.turn=Z.startleDir*U.maxTurn*2*Math.min(1,(Z.escapeTurn??1.3)/1.3)')
+prefix = replace_once(prefix, 'this.schoolZ:Z.zTarget)-Z.z)*J*(c?0.9:0.3)',
+                      'this.schoolZ:(Z.escape?.depth??Z.zTarget))-Z.z)*J*(Z.escape?2.2:c?0.9:0.3)')
+# Descartar o salto de coordenadas na entrada do ponteiro.
+anchor = 'if(i.speed=i.speed*0.7+'
+body = replace_once(body, anchor,
+                    'i.koiSpeed=i.inside&&i.idle<0.25?(i.koiSpeed??0)*0.7+Math.min(w,6000)*0.3:0;' + anchor)
+anchor = 'i.speed*=Math.pow(0.02,H)'
+body = replace_once(body, anchor, anchor + ',i.koiSpeed=(i.koiSpeed??0)*Math.pow(0.02,H)')
 target = root / 'adaptado/underwater.js'
 generated = (prefix + 'function uQ(J={}){' + clock + body).encode()
 if args.check:

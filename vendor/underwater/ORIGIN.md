@@ -45,3 +45,7 @@ O gerador incorpora [veil.glsl](../../src/fish/veil.glsl) e [platinum.glsl](../.
 ## Etapa 2.2.7 — Harmonização
 
 O gerador incorpora [harmony.glsl](../../src/fish/harmony.glsl), de autoria do Aquário, ao acabamento das carpas com pigmento explícito. A ferramenta de captura desativa o ajuste somente na resposta de teste das séries antigas. O original permanece intacto.
+
+## Etapa 2.3.2 — Susto
+
+O gerador incorpora [fright.js](../../src/fish/fright.js), de autoria do Aquário, às carpas identificadas. Adapta a leitura da velocidade do ponteiro, a virada, a flexão e a profundidade. Mantém a recuperação de velocidade e o intervalo entre arrancadas de Shu Ding. O original permanece intacto.

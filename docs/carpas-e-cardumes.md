@@ -116,11 +116,25 @@ O [shader](../vendor/underwater/original/underwater.js#L581) escolhe o padrão p
 
 Comparar a mesma pigmentação com nadadeiras comuns e longas. Depois variar comprimento, largura, abertura da cauda e amplitude da coluna separadamente. Conferir silhuetas e sombras em curvas. A cauda longa ultrapassa o comprimento de referência, o que exige conferir margens e distâncias entre animais.
 
-## 2.3 — Nado individual
+## 2.3 — Susto e alimentação
 
-Reutilizar exploração, impulso, deslizamento, repouso, fuga e alimentação. Variar energia pelos intervalos de impulso, sensibilidade pelo raio e recuperação do susto e curiosidade pela tendência a parar e observar. Aproximação deliberada do cursor exigiria uma regra adicional.
+O nado espontâneo foi aprovado. As sugestões anteriores de variar ritmo e personalidade ficam fora desta etapa.
 
-Comparar repouso, onda próxima, alimentação e onda durante a busca. A fuga forte deve interromper a busca, respeitar as bordas e terminar. Reavaliar se ainda há alimento antes de retomar. Trocar os pontos de partida para verificar se as diferenças acompanham o indivíduo.
+### 2.3.1 — Diagnóstico
+
+A proximidade do cursor parado bastava para disparar fuga. A reação podia trocar o destino de exploração e alterava diretamente a profundidade desejada. O motor já reduz a fuga gradualmente e limita a repetição da arrancada.
+
+### 2.3.2 — Susto das cinco carpas
+
+O [ajuste](../src/fish/fright.js) considera o estímulo local mais forte. Ignora o salto inicial do ponteiro e reduz sua influência até zero após um segundo parado. Abaixo de 0,32 de intensidade há apenas desvio. Acima ou no limiar, quando disponível, a arrancada orienta a carpa para longe do estímulo com preferência pelo interior perto das bordas. A virada e a flexão dependem do rumo atual. Por 0,75 s a fuga acrescenta uma direção que perde força e um alvo temporário de profundidade. O destino normal continua disponível. A proteção de cinco segundos contra o cursor após alimentar permanece.
+
+O [teste](../tools/susto.py) compara o motor adaptado com f34ad3c no Chrome. Com a mesma sequência aleatória, os 16 valores de desenho por peixe coincidiram nos 3.600 quadros a 60 Hz simulados, sem estímulos externos. A cerca de 32 px da primeira carpa, o valor interno de fuga após um quadro passou de 0,71 para 0 com cursor parado, de 0,81 para 0 a 80 px/s e de 1,49 para 1,09 a 1.100 px/s.
+
+Para cada carpa isolada a 30, 60 e 120 Hz simulados, verificamos intensidade, mergulho, afastamento, recuperação, direção inicial no canto superior esquerdo e impactos repetidos. Isso não mede desempenho gráfico nem garante que toda trajetória evite a borda. Avaliar manualmente a naturalidade no lago.
+
+### Próximas etapas
+
+2.3.3 trata da reação ao alimento. 2.3.4 deve verificar a interação entre susto e busca de comida. Ambas aguardam autorização.
 
 ## 2.4 — Cardume
 
