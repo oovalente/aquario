@@ -1,10 +1,10 @@
 # Etapa 2 — Carpas e cardumes
 
-A população e a referência visual até a Etapa 2.2.7 estão disponíveis. As etapas seguintes permanecem propostas. Avaliar [RF-03, RF-04 e RF-13](requisitos.md#6-requisitos-funcionais) com a luz atual do laboratório. A [direção artística](direcao-artistica.md) orienta as silhuetas e proporções.
+A população ativa chegou a 15 indivíduos na Etapa 2.4.1-A. As etapas seguintes permanecem propostas. Avaliar [RF-03, RF-04 e RF-13](requisitos.md#6-requisitos-funcionais) com a luz atual do laboratório. A [direção artística](direcao-artistica.md) orienta as silhuetas e proporções.
 
 ## 2.1 — População
 
-![Captura da aplicação com cinco carpas e oito peixes pequenos](../assets/populacao.png)
+![População atual com cinco carpas, dois Blue Tangs e oito prateados](../assets/populacao.png)
 
 Em 16/12/2026, o laboratório passou a usar [13 indivíduos](../src/fish/population.mjs). A base da Kohaku é 120 px CSS. As demais usam as proporções de comprimento das fichas. Os peixes pequenos medem de 26 a 33 px. As sementes selecionam variantes existentes. A cobertura de vermelho da Kohaku e a leitura das nadadeiras claras ainda precisam de avaliação artística.
 
@@ -189,14 +189,23 @@ Plano de 17/12/2026 para a V1, com **8 carpas, 6 Blue Tangs e 35 pequenos pratea
 
 | Cenário de comparação | Carpas | Blue Tangs | Prateados | Total |
 | --- | ---: | ---: | ---: | ---: |
-| Referência atual | 5 | 0 | 8 | 13 |
+| Referência 2.4-A | 5 | 0 | 8 | 13 |
 | Primeiro teste com o par | 5 | 2 | 8 | 15 |
 | Com as três novas carpas | 8 | 2 | 8 | 18 |
 | População da V1 | 8 | 6 | 35 | 49 |
 
-Planejamento futuro, ainda sem implementação.
+### 2.4.1-A — Primeiro par em cena
 
-- **2.4.1-A** — Introduzir o primeiro par de Blue Tangs. Observar contraste, cruzamentos e reação a ondas.
+A [população](../src/fish/population.mjs) acrescenta tang-01 (52 px, posição 16% × 43%) e tang-02 (58 px, 71% × 68%) depois dos 13 indivíduos existentes. O perfil 2 de Shu Ding já oferece corpo azul, cauda amarela, destinos individuais e fuga. A captura do laboratório mostra o par em lados opostos. Não alteramos o motor nem criamos uma regra de nado em dupla.
+
+O [teste do par](../tools/tangs.py) aplica um impacto ao lado de cada Blue Tang aos 5 s em simulações de 30 s com 15 peixes, semente 19, 1000 × 700, a 30, 60 e 120 Hz. Nos seis ensaios houve deslocamento, fuga imediata, recuperação até o fim e proximidade em projeção com carpas. Essa medida não avalia colisões em profundidade. O teste de população confirmou 15 IDs e 240 valores de desenho em três ciclos com pausa, retomada e redimensionamento. A referência numérica de cinco peixes continua disponível.
+
+Comparação com 2.4-A no Chrome 159.0.8154.59, com o mesmo protocolo de nove simulações. No nado livre, a distância média ao vizinho passou de 28,4 para 30,6 px e o alinhamento de 0,945 para 0,916. Todos os grupos voltaram a se reunir. A recuperação após impacto levou 6,15 / 2,63 / 10,90 s e após cursor rápido 6,13 / 2,63 / 29,23 s. Na primeira sequência, dois prateados reagiram ao impacto e um ao cursor. Nas demais, os oito reagiram. Nas duas janelas a média dos intervalos foi 16,67 ms e o percentil 95 foi 16,80 ms.
+
+O [teste de alimentação](../tools/alimentacao.py) mantém a comparação histórica dos motores com os 13 indivíduos iniciais e mede a população atual separadamente. A comparação histórica falhou ao ser aplicada diretamente aos 15. Com a mesma versão do motor, em até 15 s por cenário a 30, 60 e 120 Hz, o consumo passou de 42/45, 45/45 e 45/45 para 41/45, 40/45 e 45/45. As medianas até a primeira ingestão com o par foram 4,37 / 4,17 / 4,27 s. Somente as carpas reservaram grãos, sem duplicação. A população maior muda também a sequência de sorteios. Não é possível atribuir a diferença somente aos encontros com os Blue Tangs. Acompanhar alimentação e reagrupamento nas próximas comparações.
+
+### Planejamento futuro
+
 - **2.4.1-B** — Definir fichas, marcas e proporções das três novas carpas antes de adicioná-las. Preservar as cinco atuais.
 - **2.4.1-C** — Completar seis Blue Tangs e 35 prateados em um único cardume com o comportamento original. Avaliar visualmente se há motivo para dividir o grupo.
 - **2.4.1-D** — Validar composição, interações, desempenho e os 49 identificadores após pausa, retomada, reinício e redimensionamento. Repetir nos dois temas na Etapa 3.

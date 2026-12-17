@@ -4,7 +4,9 @@
 
 ## Estado atual
 
-**Etapa 2.4-A concluída localmente em 17/12/2026.** O [diagnóstico e planejamento](carpas-e-cardumes.md#diagnostico-cardume) registra nove simulações, cadência em duas janelas e o plano 2.4.1-A a D. Os oito prateados se reagruparam nos seis ensaios com estímulo, em 2,63 a 22,02 s. Passaram a verificação do gerador e o teste de população. Preservamos o motor e os 13 indivíduos. Sem refinamentos 2.4-B a F. Aguardar autorização para a Etapa 2.4.1-A, primeiro par de Blue Tangs.
+**Etapa 2.4.1-A implementada localmente em 17/12/2026.** Primeiro par de Blue Tangs com o perfil 2 original, quatro capturas renovadas e 15 indivíduos. O [estudo](carpas-e-cardumes.md#blue-tangs) registra seis ensaios do par e as diferenças na alimentação e no reagrupamento. O teste histórico de alimentação segue com 13 peixes e os 15 são medidos separadamente. Passaram população, susto, reações conjuntas, imersão, regressão e reprodução do gerador. Motor intacto. Aguardar autorização para 2.4.1-B, três novas carpas.
+
+**Etapa 2.4-A enviada em cc7884a.** O [diagnóstico e planejamento](carpas-e-cardumes.md#diagnostico-cardume) registra nove simulações, cadência em duas janelas e o plano 2.4.1-A a D. Os oito prateados se reagruparam nos seis ensaios com estímulo, em 2,63 a 22,02 s. Passaram a verificação do gerador e o teste de população. Preservamos o motor e os 13 indivíduos. Sem refinamentos 2.4-B a F.
 
 **Etapa 2.3.4 enviada em ce9c170.** Corrigimos a mordida simultânea ao susto ao liberar a reserva antes da virada. O [estudo](carpas-e-cardumes.md) registra 60 cenários individuais e três coletivos. Passaram os testes conjuntos, de susto, alimentação, imersão, população, regressão e reprodução do gerador. Nado espontâneo preservado nos 3.600 quadros comparados. Pendente avaliação visual da transição.
 

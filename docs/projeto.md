@@ -3,7 +3,7 @@
 > Documento trazido do planejamento no portfólio em 16/12/2026. Este repositório independente passa a ser sua fonte principal. Menções ao gerador, aos templates e às rotas do portfólio descrevem a integração de origem, não arquivos já existentes aqui. Leia [Integração com o portfólio](integracao-portfolio.md) e [Continuidade](continuidade.md).
 
 
-Diagnóstico 2.4-A concluído em 17/12/2026. As etapas posteriores permanecem propostas.
+Etapa 2.4.1-A implementada em 17/12/2026. As etapas posteriores permanecem propostas.
 
 Leia primeiro [Requisitos](requisitos.md) para entender os objetivos e critérios de aceitação. Este documento explica como construir a experiência e como registrar o trabalho para, ao final, escrever sua página no portfólio.
 

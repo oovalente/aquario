@@ -24,7 +24,7 @@ def instrument(route):
 
 def snapshot(frame):
     result = frame.evaluate('inspectFish()')
-    assert result['count'] == 13 and result['size'] == 208
+    assert result['count'] == 15 and result['size'] == 240
     roster = {}
     for key, profile, seed, fancy, length, gpu_profile, gpu_seed, shape, gpu_length in result['rows']:
         assert (profile, fancy, length) == (gpu_profile, shape % 2, gpu_length)
@@ -42,6 +42,8 @@ def snapshot(frame):
         assert low <= seed*7.31 % 1 < high
         if i >= 4:
             assert (seed*13.7 % 1 < .6) == (i == 4)
+    assert roster['tang-01'] == (2, .31, False, 52)
+    assert roster['tang-02'] == (2, .76, False, 58)
     return roster
 
 
@@ -72,4 +74,4 @@ with sync_playwright() as pw:
       return result
     }""")
     assert sorted(row[1] for row in result['rows']) == [0,1,1,1,2]
-    print('13 IDs preservados em três inícios, pausas e retomadas. Referência de cinco OK.')
+    print('15 IDs preservados em três inícios, pausas e retomadas. Referência de cinco OK.')

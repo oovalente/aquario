@@ -7,6 +7,12 @@ const koi = [
   { id: 'koi-05', anatomy: 5, veil: true, pigment: 'platinum', variety: 'Butterfly platinada', seed: 0.132, length: 114, x: .23, y: .63, angle: -.35, fancy: true },
 ]
 
+// Perfil 2 do motor de Shu Ding. Cada Blue Tang escolhe o próprio destino.
+const tangs = [
+  { id: 'tang-01', seed: .31, length: 52, x: .16, y: .43, angle: -.42 },
+  { id: 'tang-02', seed: .76, length: 58, x: .71, y: .68, angle: 3.55 },
+]
+
 // O shader existente usa a semente para escolher a pigmentação.
 // O agrupamento inicial compartilha o mesmo rumo e o destino coletivo do motor.
 export function createPopulation() {
@@ -20,5 +26,6 @@ export function createPopulation() {
     angle: 2.85,
     fancy: false,
   }))
-  return [...koi.map(fish => ({ species: 0, fancy: false, ...fish })), ...school]
+  return [...koi.map(fish => ({ species: 0, fancy: false, ...fish })), ...school,
+    ...tangs.map(fish => ({ species: 2, fancy: false, ...fish }))]
 }

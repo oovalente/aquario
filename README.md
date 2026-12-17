@@ -2,6 +2,8 @@
 
 Experiência web de um ambiente aquático visto de cima, inspirada no trabalho de [Shu Ding](https://shud.in/): peixes com nado orgânico, água interativa, iluminação e sombras.
 
+**Etapa 2.4.1-A — Primeiro par de Blue Tangs.** Os dois novos peixes usam o perfil original de Shu Ding. Consulte os [testes com 15 indivíduos](docs/carpas-e-cardumes.md#blue-tangs).
+
 **Etapa 2.4-A — Diagnóstico do cardume.** Mantivemos as cinco carpas e os oito prateados com o comportamento coletivo de Shu Ding. Consulte os [resultados e o plano de ampliação](docs/carpas-e-cardumes.md#diagnostico-cardume).
 
 **Etapa 2.3.4 — Susto durante a alimentação.** A carpa libera o grão no quadro em que começa a fuga. O teste conjunto usa a revisão local `bbc663d` como referência.
@@ -12,7 +14,7 @@ Experiência web de um ambiente aquático visto de cima, inspirada no trabalho d
 
 **Etapa 2.2.7 — Harmonização das cinco carpas.** O [comparador](http://127.0.0.1:8765/comparacao.html) abre no conjunto, permite trocar a pose e o fundo, ocultar nomes e preserva as comparações de pigmentação e anatomia anteriores. Consulte o [método de captura](docs/carpas-e-cardumes.md#referencias).
 
-**Experiência imersiva.** Cinco carpas e oito peixes pequenos. Consulte o [registro da população](docs/carpas-e-cardumes.md), a [prova de integração](docs/evidencias/etapa-01.md) e a [procedência do motor](vendor/underwater/ORIGIN.md).
+**Experiência imersiva.** Cinco carpas, dois Blue Tangs e oito prateados. Consulte o [registro da população](docs/carpas-e-cardumes.md), a [prova de integração](docs/evidencias/etapa-01.md) e a [procedência do motor](vendor/underwater/ORIGIN.md).
 
 **População planejada para a V1** — 8 carpas, 6 Blue Tangs e 35 pequenos prateados (49 peixes). A [Etapa 2.4.1](docs/carpas-e-cardumes.md#blue-tangs) prevê testar primeiro dois dos seis Blue Tangs.
 
@@ -45,7 +47,7 @@ A página usa módulos JavaScript, instruções em HTML e uma cena WebGL2 em ifr
 
 Abra este repositório como projeto no Codex e envie:
 
-> Leia AGENTS.md e os documentos indicados aqui. Retome por docs/continuidade.md. Não avance à Etapa 2.4.1 sem pedido explícito.
+> Leia AGENTS.md e os documentos indicados aqui. Retome por docs/continuidade.md. Não avance à Etapa 2.4.1-B sem pedido explícito.
 
 A conversa anterior não precisa estar disponível: as decisões relevantes devem permanecer nos arquivos. Ao terminar cada etapa futura, atualizar o documento de continuidade com o que foi feito, como foi verificado e o próximo passo.
 
@@ -61,7 +63,7 @@ Abra [o Aquário](http://127.0.0.1:8765/). A cena ocupa a janela e começa em re
 
 O [laboratório](http://127.0.0.1:8765/laboratorio.html) conserva os controles da prova técnica e o gesto de manter pressionado. Use Ctrl+C no terminal para encerrar o servidor. A cena requer WebGL2. O navegador usa os arquivos locais sem build.
 
-Para repetir os testes em outro terminal, use Chrome e Playwright para Python (versão testada 1.66.0). Cada medição grava um novo diretório em `resultados-locais/`, ignorado pelo Git. A página usa capturas da cena em três proporções. O laboratório mantém a [captura da população](assets/populacao.png). O script medir.py conserva a referência de cinco peixes da Etapa 1.
+Para repetir os testes em outro terminal, use Chrome e Playwright para Python (versão testada 1.66.0). Cada medição grava um novo diretório em `resultados-locais/`, ignorado pelo Git. A página usa capturas da cena em três proporções. O laboratório mantém a [captura da população](assets/populacao.png). Para renovar as quatro capturas de repouso, use `python tools/tangs.py --capturar`. O script medir.py conserva a referência de cinco peixes da Etapa 1.
 
 ```powershell
 python tools/anatomia.py
@@ -78,6 +80,7 @@ python tools/susto.py
 python tools/alimentacao.py
 python tools/reacoes.py
 python tools/cardume.py
+python tools/tangs.py
 python tools/populacao.py
 python tools/verificar.py
 python tools/regressao.py

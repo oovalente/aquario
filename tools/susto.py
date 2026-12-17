@@ -36,8 +36,8 @@ with sync_playwright() as pw:
           pond.update(1/fps,i/fps,pointer,impacts,wakes)
           if(stimulus) result.push(structuredClone(f))
           else {
-            const data = new Float32Array(13*16)
-            check(sim.write(data)===13,'populacao')
+            const data = new Float32Array(15*16)
+            check(sim.write(data)===15,'populacao')
             result.push(data)
           }
         }

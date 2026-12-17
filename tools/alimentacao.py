@@ -16,10 +16,10 @@ with sync_playwright() as pw:
         new Blob([code, ';export {dJ,eJ}'], {type:'text/javascript'})))))
       const check = (ok, msg) => { if (!ok) throw Error(msg) }
       const originalRandom = Math.random
-      function trial(engine, fps, x, y, startSeed, verify=false) {
+      function trial(engine, fps, x, y, startSeed, verify, countFish) {
         let seed = startSeed
         Math.random = () => (seed = (1664525*seed+1013904223)>>>0)/4294967296
-        const sim = new engine.dJ(1000,700,createPopulation())
+        const sim = new engine.dJ(1000,700,createPopulation().slice(0,countFish))
         const pond = new engine.eJ(1000,700,1)
         const p = {inside:false,x:0,y:0,speed:0,idle:99,fed:0}
         let count=0, first=Infinity, maxTargets=0
@@ -51,11 +51,11 @@ with sync_playwright() as pw:
       }
       const results=[]
       for (const fps of [30,60,120]){
-        for (const engine of engines){
+        for (const [engine,countFish] of [[engines[0],13],[engines[1],13],[engines[1],15]]){
           const verify=engine===engines[1]
           const runs=[]
           for(const seed of [19,83,145]) for(const [x,y] of [[500,350],[250,200],[800,490]]){
-            runs.push(trial(engine,fps,x,y,seed,verify))
+            runs.push(trial(engine,fps,x,y,seed,verify,countFish))
           }
           const eaten=runs.reduce((n,r)=>n+r.count,0)
           const times=runs.map(r=>r.first).sort((a,b)=>a-b)
@@ -63,12 +63,13 @@ with sync_playwright() as pw:
             check(runs.every(r=>r.maxTargets>=2),'distribuição')
             check(runs.every(r=>r.count>0),'sem consumo')
           }
-          if(verify){
+          // A comparação histórica pressupõe os mesmos 13 indivíduos e sorteios.
+          if(verify && countFish===13){
             const before = results.at(-1)
             check(eaten>=before.eaten,'queda no consumo')
             check(times[4]<before.median,'demora na primeira mordida')
           }
-          results.push({fps,verify,eaten,median:times[4]})
+          results.push({fps,countFish,verify,eaten,median:times[4]})
         }
       }
       return results
