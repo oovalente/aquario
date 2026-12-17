@@ -43,18 +43,21 @@ def capture(browser, version):
       const pigments = {
         '2.2.1': [], '2.2.2': [], '2.2.3': ['kohaku', 'tancho'],
         '2.2.4': ['kohaku', 'tancho', 'sanke'],
+        '2.2.5': ['kohaku', 'tancho', 'sanke', 'ogon'],
       }
       for (const fish of population) {
+        if (version !== '2.2.6') delete fish.veil
         if (pigments[version] && !pigments[version].includes(fish.pigment)) delete fish.pigment
       }
       if (anterior) for (const fish of population) delete fish.anatomy
       const engine = motor.start({mode:'overlay', population, fish:population.length,
         maxDpr:1, interactive:false, plants:0, bubbles:0})
       engine.pause()
-      return population.map(({id,variety,seed,length,fancy,anatomy,pigment}) => {
+      return population.map(({id,variety,seed,length,fancy,anatomy,pigment,veil}) => {
         const profile = {id,variety,seed,length,fancy}
         if (!anterior) profile.anatomy = anatomy
         if (pigment) profile.pigment = pigment
+        if (veil) profile.veil = veil
         return profile
       })
     }""", version)
@@ -81,8 +84,9 @@ if __name__ == '__main__':
     history.add_argument('--anatomia', dest='version', action='store_const', const='2.2.2')
     history.add_argument('--kohaku-tancho', dest='version', action='store_const', const='2.2.3')
     history.add_argument('--sanke', dest='version', action='store_const', const='2.2.4')
+    history.add_argument('--ogon', dest='version', action='store_const', const='2.2.5')
     args = parser.parse_args()
-    version = args.version or '2.2.5'
+    version = args.version or '2.2.6'
     base = EVIDENCE / ('carpas-' + version)
     with sync_playwright() as pw:
         chrome = pw.chromium.launch(channel='chrome')
@@ -90,6 +94,7 @@ if __name__ == '__main__':
         files = capture(chrome, version)
     # Conferir os indivíduos inalterados contra a última série que os registrou.
     references = {
+        '2.2.6': {'koi-01': '2.2.3', 'koi-02': '2.2.3', 'koi-03': '2.2.4', 'koi-04': '2.2.5'},
         '2.2.5': {'koi-01': '2.2.3', 'koi-02': '2.2.3', 'koi-03': '2.2.4', 'koi-05': '2.2.2'},
         '2.2.3': {'koi-03': '2.2.2', 'koi-04': '2.2.2', 'koi-05': '2.2.2'},
         '2.2.4': {'koi-01': '2.2.3', 'koi-02': '2.2.3', 'koi-04': '2.2.2', 'koi-05': '2.2.2'},

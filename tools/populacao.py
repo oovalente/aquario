@@ -28,7 +28,8 @@ def snapshot(frame):
     roster = {}
     for key, profile, seed, fancy, length, gpu_profile, gpu_seed, shape, gpu_length in result['rows']:
         assert (profile, fancy, length) == (gpu_profile, shape % 2, gpu_length)
-        assert shape // 16 == {"koi-01": 1, "koi-02": 2, "koi-03": 3, "koi-04": 4}.get(key, 0)
+        assert shape // 128 == (key == "koi-05")
+        assert shape % 128 // 16 == (int(key[-2:]) if profile == 0 else 0)
         assert shape % 16 // 2 == (int(key[-2:]) if profile == 0 else 0)
         assert abs(seed - gpu_seed) < 1e-6
         assert key not in roster

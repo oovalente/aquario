@@ -1,6 +1,6 @@
 # Etapa 2 — Carpas e cardumes
 
-A população e a referência visual até a Etapa 2.2.5 estão disponíveis. As etapas seguintes permanecem propostas. Avaliar [RF-03, RF-04 e RF-13](requisitos.md#6-requisitos-funcionais) com a luz atual do laboratório. A [direção artística](direcao-artistica.md) orienta as silhuetas e proporções.
+A população e a referência visual até a Etapa 2.2.6 estão disponíveis. As etapas seguintes permanecem propostas. Avaliar [RF-03, RF-04 e RF-13](requisitos.md#6-requisitos-funcionais) com a luz atual do laboratório. A [direção artística](direcao-artistica.md) orienta as silhuetas e proporções.
 
 ## 2.1 — População
 
@@ -71,11 +71,19 @@ No Chrome local, a primeira série em curva diferiu das seguintes em um nível d
 
 A [prancha](conceitos/carpas/koi-04-ogon-dourada.png) orientou o [material individual](../src/fish/ogon.glsl). A cor varia do ouro luminoso no dorso ao âmbar nos flancos. A borda da escama é mais escura e rugosa que o centro. Os parâmetros de reflexão metálica (0,48), rugosidade (0,32 a 0,41), inclinação das escamas (0,73) e brilho da película (0,78) são escolhas artísticas iniciais. A cauda e as nadadeiras recebem dourado e conservam a transparência do motor. A luz global permanece igual.
 
-O comparador abre na Ogon. A referência da Etapa 2.2.2 permaneceu igual até a 2.2.4. A [série atual](evidencias/carpas-2.2.5/perfis.json) registra quatro PNGs e os cinco perfis. Rode `python tools/comparar_carpas.py` para conferir também as 16 imagens das outras carpas.
+A opção Ogon preserva a comparação dourada. A referência da Etapa 2.2.2 permaneceu igual até a 2.2.4. A [série atual](evidencias/carpas-2.2.5/perfis.json) registra quatro PNGs e os cinco perfis. Rode `python tools/comparar_carpas.py --ogon` para conferir também as 16 imagens das outras carpas.
 
 Na pose reta sobre branco, a diferença média absoluta de luminosidade entre pixels horizontais vizinhos passou de 10,2 para 21,3 na região central das escamas. Usamos x de 82 a 97 contra x+1 e y de 69 a 96, com 0,299 R + 0,587 G + 0,114 B em escala de 0 a 255. É um indicador local de contraste nessa pose. A apreciação dos reflexos em movimento ainda depende de revisão visual.
 
 As quatro imagens da Ogon coincidiram byte a byte em capturas repetidas no Chrome. Houve divergência intermitente na Sanke em curva em ambas as séries, como no estudo anterior. As verificações finais passaram sem alterar a tolerância ou substituir evidências antigas.
+
+### 2.2.6 — Butterfly platinada
+
+A [prancha](conceitos/carpas/koi-05-butterfly-platinada.png) orientou o alongamento das peitorais e pélvicas, a cauda arredondada e os raios translúcidos. Mantivemos o comprimento base de 114 px e a extensão nominal de 161,88 px. O [véu](../src/fish/veil.glsl) varia a largura, o contorno e a transparência de cada dobra em coordenadas locais. A fase varia da raiz à ponta. A abertura responde à posição das peitorais e à inclinação do corpo. A sombra usa a mesma cobertura. A [platina](../src/fish/platinum.glsl) combina dorso branco frio, flancos cinza-azulados e bordas de escama mais escuras.
+
+O comparador abre na Butterfly. A imagem anterior permaneceu igual da 2.2.2 à 2.2.5. A [nova série](evidencias/carpas-2.2.6/perfis.json) contém quatro capturas em branco e jade de teste. O comando `python tools/comparar_carpas.py` confere também as outras 16 contra suas referências. Na preparação, a Sanke variou novamente um nível de verde no pixel (110, 76) em curva. As verificações finais das séries 2.2.5 e 2.2.6 passaram sem mudar a tolerância.
+
+No Chrome, observamos oito fases em curva intermediária (0,55) com a oscilação principal da coluna desligada e avanço de π/4 nas fases das nadadeiras e do corpo. Os oito quadros foram distintos. Ao chegar a 2π, a ponta e a sombra ainda diferiam do quadro inicial. A deformação original da cauda usa também 0,8 vezes a fase do corpo. As dobras são uma aproximação procedural da prancha. Em branco, as pontas ficam mais sutis que no jade.
 
 ### Alvos para as próximas subetapas
 

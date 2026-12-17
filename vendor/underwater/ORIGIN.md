@@ -37,3 +37,7 @@ O Aquário acrescenta o índice de pigmentação 3 em pigment.glsl e no gerador.
 ## Etapa 2.2.5 — Ogon dourada
 
 O índice 4 seleciona o material [ogon.glsl](../../src/fish/ogon.glsl) do Aquário. O gerador acrescenta o tom dourado das nadadeiras e o material usa as bordas, o relevo e o modelo de iluminação de Shu Ding. O perfil platinado continua no caminho de referência.
+
+## Etapa 2.2.6 — Butterfly platinada
+
+O gerador incorpora [veil.glsl](../../src/fish/veil.glsl) e [platinum.glsl](../../src/fish/platinum.glsl), de autoria do Aquário. O bit 128 de iC.w ativa a nova cobertura das nadadeiras longas. Os bits 4 a 6 selecionam o pigmento, com índice 5 para platina. A malha recebe espaço lateral para as peitorais. A membrana e sua sombra compartilham o contorno. O motor original fornece a coluna, as fases do movimento e a iluminação.

@@ -34,7 +34,8 @@ populate(J){
       fish.seed = spec.seed;
       fish.fancy = spec.fancy;
       fish.anatomy = spec.anatomy ?? 0;
-      fish.pigment = ({kohaku: 1, tancho: 2, sanke: 3, ogon: 4})[spec.pigment] ?? 0;
+      fish.veil = spec.veil && spec.fancy;
+      fish.pigment = ({kohaku: 1, tancho: 2, sanke: 3, ogon: 4, platinum: 5})[spec.pigment] ?? 0;
       fish.cruise *= spec.length / fish.L;
       fish.L = spec.length;
       fish.v = fish.cruise;
@@ -49,9 +50,9 @@ populate(J){
 prefix = replace_once(prefix, 'E=Z.seed*100', 'E=(Z.motionSeed??Z.seed)*100')
 # O quarto componente de iC transporta pigmento, perfil e bit Butterfly sem mudar o passo.
 prefix = replace_once(prefix, 'J[Y++]=K.fancy?1:0',
-                      'J[Y++]=16*(K.pigment??0)+2*(K.anatomy??0)+(K.fancy?1:0)')
+                      'J[Y++]=(K.veil?128:0)+16*(K.pigment??0)+2*(K.anatomy??0)+(K.fancy?1:0)')
 prefix = replace_once(prefix, 'iC; // seed, amp, thrust, -',
-                      'iC; // seed, amp, thrust, 16 * pigment + 2 * anatomy + fancy')
+                      'iC; // seed, amp, thrust, 128 * veil + 16 * pigment + 2 * anatomy + fancy')
 prefix = replace_once(prefix, '};\n// bf: butterfly',
                       '  float shoulder, taperEnd, fan;\n};\n// bf: butterfly')
 for marker, params in [('0.76, 1.42);', '0.3, 0.82, 0.36'),
@@ -81,14 +82,41 @@ prefix = replace_once(prefix, anchor, pigment.rstrip() + ' else ' + anchor.lstri
 anchor = '    if (v < 0.75) {\n      float cover'
 prefix = replace_once(prefix, anchor, anchor.replace('v <', 'pigment == 0.0 && v <'))
 prefix = replace_once(prefix, 'float v = fract(seed * 7.31);',
-                      'float pigment = floor(vC.w / 16.0);\n'
-                      '    float v = pigment == 4.0 ? 1.0 : (pigment > 0.0 ? 0.0 : fract(seed * 7.31));')
+                      'float pigment = floor(mod(vC.w, 128.0) / 16.0);\n'
+                      '    float v = pigment >= 4.0 ? 1.0 : (pigment > 0.0 ? 0.0 : fract(seed * 7.31));')
 # Perfil dourado separado da variante platinada do motor.
 gold = (root.parents[1] / 'src/fish/ogon.glsl').read_text(encoding='utf8')
 anchor = '    } else if (v >= 0.93) {'
 prefix = replace_once(prefix, anchor, '    } else if (pigment == 4.0) {\n' + gold + anchor)
 prefix = replace_once(prefix, '    finCol = white;',
                       '    finCol = pigment == 4.0 ? vec3(0.98, 0.68, 0.17) : white;')
+# Véu e acabamento platinado são independentes. O bit 128 ativa a nova membrana.
+fish_dir = root.parents[1] / 'src/fish'
+platinum = (fish_dir / 'platinum.glsl').read_text(encoding='utf8')
+anchor = '    } else if (v >= 0.93) {'
+prefix = replace_once(prefix, anchor, '    } else if (pigment == 5.0) {\n' + platinum + anchor)
+anchor = '    finOp = bf > 0.5 ? 0.7 : 0.82;'
+prefix = replace_once(prefix, anchor, anchor + """
+    if (pigment == 5.0) {
+      finCol = vec3(0.63, 0.69, 0.78);
+      finOp = 0.92;
+    }""")
+anchor = '// A fin as a fan from its root:'
+prefix = replace_once(prefix, anchor, (fish_dir / 'veil.glsl').read_text(encoding='utf8') + anchor)
+anchor = '  float E = extent(s, sp, id);'
+prefix = replace_once(prefix, anchor, anchor + """
+  if (iC.w >= 128.0) E = max(E, 0.48 * smoothstep(0.14, 0.24, s) *
+    (1.0 - smoothstep(0.69, 0.86, s)));""")
+anchor = '  float ray = max(pecRay, tail * tailRay);'
+prefix = replace_once(prefix, anchor, anchor + '''
+  if (vC.w >= 128.0) finCol = mix(finCol, vec3(0.98, 0.99, 1.0), 0.68 * ray);''')
+anchor = '  float fins = max(tail, pecs);'
+prefix = replace_once(prefix, anchor, """
+  if (vC.w >= 128.0) {
+    drawVeil(s, y, tx, sp.tailSpan, ph, finPh, spread, roll,
+             tail, tailRay, pecs, pecRay, pecAlong);
+  }
+""" + anchor)
 body = replace_once(body, 'z=J.fish??', 'z=J.population?.length??J.fish??')
 body = replace_once(body, 'Z=new dJ(q,Q,z)', 'Z=new dJ(q,Q,J.population??z)')
 # Manter o par de texturas anterior até copiar altura e velocidade na GPU.

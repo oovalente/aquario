@@ -4,7 +4,7 @@ const koi = [
   { id: 'koi-02', anatomy: 2, pigment: 'tancho', variety: 'Tancho', seed: 0.108, length: 126, x: .73, y: .17, angle: 2.8 },
   { id: 'koi-03', anatomy: 3, pigment: 'sanke', variety: 'Sanke', seed: 0.120, length: 114, x: .82, y: .57, angle: 2.2 },
   { id: 'koi-04', anatomy: 4, pigment: 'ogon', variety: 'Ogon dourada', seed: 0.542, length: 126, x: .56, y: .82, angle: 3.3 },
-  { id: 'koi-05', anatomy: 5, variety: 'Butterfly platinada', seed: 0.132, length: 114, x: .23, y: .63, angle: -.35, fancy: true },
+  { id: 'koi-05', anatomy: 5, veil: true, pigment: 'platinum', variety: 'Butterfly platinada', seed: 0.132, length: 114, x: .23, y: .63, angle: -.35, fancy: true },
 ]
 
 // O shader existente usa a semente para escolher a pigmentação.

@@ -2,7 +2,7 @@
 
 Experiência web de um ambiente aquático visto de cima, inspirada no trabalho de [Shu Ding](https://shud.in/): peixes com nado orgânico, água interativa, iluminação e sombras.
 
-**Etapa 2.2.5 — Acabamento metálico da Ogon dourada.** O [comparador](http://127.0.0.1:8765/comparacao.html) abre na Ogon e preserva as comparações de pigmentação e anatomia anteriores. Consulte o [método de captura](docs/carpas-e-cardumes.md#referencias).
+**Etapa 2.2.6 — Véus e acabamento da Butterfly platinada.** O [comparador](http://127.0.0.1:8765/comparacao.html) abre na Butterfly e preserva as comparações de pigmentação e anatomia anteriores. Consulte o [método de captura](docs/carpas-e-cardumes.md#referencias).
 
 **Experiência imersiva.** Cinco carpas e oito peixes pequenos. Consulte o [registro da população](docs/carpas-e-cardumes.md), a [prova de integração](docs/evidencias/etapa-01.md) e a [procedência do motor](vendor/underwater/ORIGIN.md).
 
@@ -37,7 +37,7 @@ A página usa módulos JavaScript, instruções em HTML e uma cena WebGL2 em ifr
 
 Abra este repositório como projeto no Codex e envie:
 
-> Leia AGENTS.md e os documentos indicados aqui. Retome por docs/continuidade.md. Não avance à Etapa 2.2.6 sem pedido explícito.
+> Leia AGENTS.md e os documentos indicados aqui. Retome por docs/continuidade.md. Não avance à Etapa 2.2.7 sem pedido explícito.
 
 A conversa anterior não precisa estar disponível: as decisões relevantes devem permanecer nos arquivos. Ao terminar cada etapa futura, atualizar o documento de continuidade com o que foi feito, como foi verificado e o próximo passo.
 
@@ -61,6 +61,7 @@ python tools/comparar_carpas.py --anterior
 python tools/comparar_carpas.py --anatomia
 python tools/comparar_carpas.py --kohaku-tancho
 python tools/comparar_carpas.py --sanke
+python tools/comparar_carpas.py --ogon
 python tools/comparar_carpas.py
 python tools/imersao.py
 python tools/populacao.py

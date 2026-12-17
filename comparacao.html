@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Carpas · Ogon dourada 2.2.5</title>
+<title>Carpas · Butterfly platinada 2.2.6</title>
 <style>
   * { box-sizing:border-box }
   body { margin:0 auto; padding:32px 18px; max-width:1240px; color:#173e39; background:#f5f5f1; font:16px/1.5 system-ui }
@@ -30,11 +30,12 @@
   @media(max-width:680px) { .grade { grid-template-columns:repeat(2,minmax(0,180px)) } }
 </style>
 <main>
-  <small>AQUÁRIO &nbsp; / &nbsp; ESTUDO 2.2.5</small>
+  <small>AQUÁRIO &nbsp; / &nbsp; ESTUDO 2.2.6</small>
   <h1>As cinco carpas</h1>
   <p>Compare cada carpa com a prancha e com sua aparência anterior. As capturas mantêm a mesma pose e escala. O branco substitui o Marfim da prancha e o jade é um teste de contraste.</p>
   <label>Comparação
     <select id="etapa">
+      <option value="platinum">Butterfly · 2.2.5 → 2.2.6</option>
       <option value="ogon">Ogon dourada · 2.2.4 → 2.2.5</option>
       <option value="sanke">Sanke · 2.2.3 → 2.2.4</option>
       <option value="pigmento">Kohaku e Tancho · 2.2.2 → 2.2.3</option>
@@ -48,7 +49,7 @@
 </main>
 <dialog aria-label="Ampliação"><button aria-label="Fechar"><img alt=""></button></dialog>
 <script type="module">
-  const base = 'docs/evidencias/carpas-2.2.5/'
+  const base = 'docs/evidencias/carpas-2.2.6/'
   const notes = [
     'Kohaku · largura de referência preservada, cauda com bifurcação mais suave.',
     'Tancho · largura de 95%, ombros mais recuados e peitorais finas.',
@@ -62,8 +63,9 @@
   const etapa = document.querySelector('#etapa')
   function render() {
     const color = etapa.value !== 'anatomia'
-    // Sanke e Ogon usam como ponto de partida os PNGs idênticos da série de anatomia.
+    // Sanke, Ogon e Butterfly usam como ponto de partida os PNGs idênticos da série de anatomia.
     const versions = {
+      platinum: ['2.2.2', '2.2.6'],
       ogon: ['2.2.2', '2.2.5'],
       sanke: ['2.2.2', '2.2.4'],
       pigmento: ['2.2.2', '2.2.3'],
@@ -72,9 +74,10 @@
     document.querySelector('nav').replaceChildren()
     document.querySelector('#perfis').replaceChildren()
     for (const {id, variety, length, seed, anatomy, pigment} of profiles) {
-      if (['ogon', 'sanke'].includes(etapa.value) && pigment !== etapa.value) continue
+      if (color && etapa.value !== 'pigmento' && pigment !== etapa.value) continue
       if (etapa.value === 'pigmento' && !['kohaku', 'tancho'].includes(pigment)) continue
       const note = color ? {
+        platinum: 'Peitorais alongadas, dobras translúcidas e reflexos prateados frios. A imagem anterior permaneceu igual da Etapa 2.2.2 à 2.2.5.',
         ogon: 'Dorso luminoso, bordas âmbar nas escamas e nadadeiras douradas translúcidas. A imagem anterior permaneceu igual da Etapa 2.2.2 à 2.2.4.',
         sanke: 'Focinho claro, grandes manchas vermelhas e pequenos acentos pretos sobre o dorso. A imagem anterior é a mesma das etapas 2.2.2 e 2.2.3.',
         kohaku: 'Quatro ilhas de vermelhão, faixas brancas e raiz da cauda clara.',
