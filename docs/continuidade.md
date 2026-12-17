@@ -4,7 +4,9 @@
 
 ## Estado atual
 
-**Etapas 2.4.1-B, C e D concluídas localmente em 17/12/2026.** O [estudo](carpas-e-cardumes.md#populacao-final) registra 18 e 49 indivíduos, capturas, testes e limites. Duas Kohaku e uma Sanke reutilizam os modelos atuais. Oito carpas, seis Blue Tangs e 35 prateados em um cardume. Motor preservado. Conferidos anatomia, 49 IDs, susto, alimentação, reação conjunta, Blue Tangs, cardume, imersão, regressão e gerador. Consumo em 15 s caiu de 126 para 119 de 135 grãos em relação à população de 15. Observar densidade e fluidez em celular real. Aguardar autorização para a Etapa 2.5.
+**Etapa 2.5-A executada em 17/12/2026 sobre e464cd3.** [Relatório técnico](evidencias/etapa-2.5-a.md). Regressões aprovadas. Com 49 peixes, as duas janelas no Chrome atingiram 60 FPS na medição de 30 s. Em 100 ciclos, um documento e 33 ouvintes por coleta. Até 30 s houve 132 ingestões e três expirações na referência. Nas bordas, 17 de 60 grãos saíram da simulação. Faltam medições em celular real. Aplicação e motor preservados. Aguardar autorização para a Etapa 2.5-B.
+
+**Etapas 2.4.1-B, C e D enviadas em e464cd3.** O [estudo](carpas-e-cardumes.md#populacao-final) registra 18 e 49 indivíduos, capturas, testes e limites. Duas Kohaku e uma Sanke reutilizam os modelos atuais. Oito carpas, seis Blue Tangs e 35 prateados em um cardume. Motor preservado. Conferidos anatomia, 49 IDs, susto, alimentação, reação conjunta, Blue Tangs, cardume, imersão, regressão e gerador. Consumo em 15 s caiu de 126 para 119 de 135 grãos em relação à população de 15. Observar densidade e fluidez em celular real.
 
 **Etapa 2.4.1-A enviada em 9c23fa1.** Primeiro par de Blue Tangs com o perfil 2 original, quatro capturas renovadas e 15 indivíduos. O [estudo](carpas-e-cardumes.md#blue-tangs) registra seis ensaios do par e as diferenças na alimentação e no reagrupamento. O teste histórico de alimentação segue com 13 peixes e os 15 são medidos separadamente. Passaram população, susto, reações conjuntas, imersão, regressão e reprodução do gerador. Motor intacto.
 

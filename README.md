@@ -2,6 +2,8 @@
 
 Experiência web de um ambiente aquático visto de cima, inspirada no trabalho de [Shu Ding](https://shud.in/): peixes com nado orgânico, água interativa, iluminação e sombras.
 
+**Etapa 2.5-A — Validação técnica.** [Resultados de estabilidade, alimentação e desempenho](docs/evidencias/etapa-2.5-a.md). Para medir as quatro populações, rode medir_populacoes.py isoladamente. O teste lê também as revisões locais cc7884a e 9c23fa1.
+
 **Etapas 2.4.1-B a D — População de 49 peixes.** Duas Kohaku e uma Sanke reutilizam as formas e pinturas existentes. Consulte a [validação com 49 indivíduos](docs/carpas-e-cardumes.md#populacao-final).
 
 **Etapa 2.4.1-A — Primeiro par de Blue Tangs.** Os dois novos peixes usam o perfil original de Shu Ding. Consulte os [testes com 15 indivíduos](docs/carpas-e-cardumes.md#blue-tangs).
@@ -49,7 +51,7 @@ A página usa módulos JavaScript, instruções em HTML e uma cena WebGL2 em ifr
 
 Abra este repositório como projeto no Codex e envie:
 
-> Leia AGENTS.md e os documentos indicados aqui. Retome por docs/continuidade.md. Não avance à Etapa 2.5 sem pedido explícito.
+> Leia AGENTS.md e os documentos indicados aqui. Retome por docs/continuidade.md. Não avance à Etapa 2.5-B sem pedido explícito.
 
 A conversa anterior não precisa estar disponível: as decisões relevantes devem permanecer nos arquivos. Ao terminar cada etapa futura, atualizar o documento de continuidade com o que foi feito, como foi verificado e o próximo passo.
 
@@ -80,6 +82,7 @@ python tools/comparar_carpas.py
 python tools/imersao.py
 python tools/susto.py
 python tools/alimentacao.py
+python tools/destino_alimento.py
 python tools/reacoes.py
 python tools/cardume.py
 python tools/tangs.py
@@ -89,6 +92,7 @@ python tools/regressao.py
 python tools/gestos.py
 python tools/abas.py
 python -O tools/adaptar.py --check
+python tools/medir_populacoes.py
 python tools/medir.py original
 python tools/medir.py adaptado
 ```
