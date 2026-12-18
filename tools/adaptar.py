@@ -249,6 +249,17 @@ anchor = '  vec3 c = mix(finLin + finGlow, lit, body);'
 prefix = replace_once(prefix, anchor, lighting + '\n' + anchor)
 anchor = 'Q.uniform1f(F.u.uShadow,0)'
 prefix = replace_once(prefix, anchor, anchor + ',Q.uniform1f(F.u.uLakeLight,W.clearWater)')
+# Selecionar a composição uma única vez, ao compilar a cena.
+jade = (root.parents[1] / 'src/water/jade.glsl').read_text(encoding='utf8')
+prefix = replace_once(prefix, 'LQ=(J)=>', 'LQ=(J,jade)=>')
+prefix = replace_once(prefix, 'LQ(this.overlay)', 'LQ(this.overlay,this.params.jade)')
+anchor = '${J?`\n  // Overlay mode:'
+prefix = replace_once(prefix, anchor, '${J&&jade?`\n' + jade + '`:J?`\n  // Overlay mode:')
+body = replace_once(body, 'let $={...SQ};', 'let $={...SQ,jade:J.jade===true};')
+silver = (fish_dir / 'jade.glsl').read_text(encoding='utf8')
+prefix = replace_once(prefix, 'NQ=`#version', 'NQ=(jade)=>`#version')
+prefix = replace_once(prefix, 'fish:VJ(J,IQ,NQ)', 'fish:VJ(J,IQ,NQ(this.params.jade))')
+prefix = replace_once(prefix, lighting, lighting.rstrip()[:-1] + '${jade?`' + silver + '`:""}}\n')
 target = root / 'adaptado/underwater.js'
 generated = (prefix + 'function uQ(J={}){' + clock + body).encode()
 if args.check:

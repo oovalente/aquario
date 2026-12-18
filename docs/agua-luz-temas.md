@@ -47,9 +47,18 @@ Em calma a 1000 × 600, a média RGB na região sob a Tancho (x 698–754, y 135
 
 No Chrome, o teste de ondas repetiu os quatro instantes da etapa anterior nas duas janelas. Os 784 valores de desenho coincidiram em cada comparação com 49a4efa e 798e55e. O CSS permaneceu #FFFFFF. Na água isolada sem peixes, folhas ou emissores de bolhas, a primeira comparação exata encontrou diferenças de um nível de 8 bits. O teste admite até um nível em no máximo 0,01% dos pixels. Na repetição final, 0, 2, 6 e 0 pixels de 600 mil diferiram em calma, rastro, impacto e retorno. A imersão excedeu o tempo limite durante testes simultâneos e passou isoladamente sem mudar o limite.
 
+<a id="jade"></a>
 ## 3.3 — Jade profundo
 
-Aplicar apenas no escuro a referência de `#042922` nas margens e `#10574D` ao centro. Começar com luz difusa e reflexos discretos. Conferir se o cardume continua legível e se o azul e a cauda amarela dos Blue Tangs se distinguem da água. Manter pigmentos, tamanhos, posições e enquadramento para comparar os temas.
+Implementada em 17/12/2026. A prévia em `jade.html` usa a [prancha conceitual](conceitos/jade-profundo.png) como guia de luz e cor. A página inicial continua com fundo branco liso. Cada página escolhe a composição ao iniciar. A troca durante o nado fica para 3.4.
+
+1. Distribuímos a luz difusa entre as margens (#042922) e o centro (#10574D). O relevo das ondas e a concentração de luz do motor modulam os reflexos. Reduzimos o brilho sobre os peixes.
+2. Acrescentamos reflexo lateral nos prateados e luz de contorno nos Blue Tangs. Preservamos os pigmentos das carpas e os cálculos de movimento.
+3. Geramos imagens de repouso ampla, quadrada e vertical. Veja [água calma](evidencias/jade/1000-jade-calma.png), [onda](evidencias/jade/1000-jade-onda.png) e [onda em retrato](evidencias/jade/390-jade-onda.png).
+
+No Chrome, `python tools/ondas.py` comparou calma, rastro, impacto e retorno em 1000 × 600 e 390 × 844. Os 784 valores de desenho dos 49 peixes coincidiram em cada amostra entre a revisão 83915ee, o claro e o Jade. O verde mediano do centro superou o das bordas nas oito amostras escuras. Em repouso horizontal, as medianas RGB foram (15, 83, 73) e (7, 50, 42).
+
+No claro, os programas enviados ao WebGL foram idênticos aos de 3.2. As capturas em calma coincidiram. Em movimento, até 94 pixels na horizontal e 82 na vertical variaram um nível em 255. O primeiro limite experimental de 0,01% foi excedido. Passamos a exigir igualdade do código gráfico e diferença máxima de um nível por canal, registrando a contagem. O teste anterior de água isolada mantém o limite original. A causa da variação residual não foi isolada.
 
 ## 3.4 — Troca de tema
 

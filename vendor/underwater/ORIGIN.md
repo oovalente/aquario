@@ -65,3 +65,7 @@ O gerador incorpora [clear.glsl](../../src/water/clear.glsl), de autoria do Aqu�
 ## Etapa 3.2 — Iluminação
 
 O gerador incorpora [lighting.glsl](../../src/fish/lighting.glsl), de autoria do Aquário, ao desenho dos peixes. O ajuste de penumbra em [clear.glsl](../../src/water/clear.glsl) usa a sombra existente. Preservados o original, as regras de movimento e a simulação da superfície.
+
+## Etapa 3.3 — Jade profundo
+
+O gerador do Aquário seleciona na criação da cena a composição de água de `src/water/jade.glsl` e a iluminação complementar de `src/fish/jade.glsl`. Ambas usam os dados de superfície, peixes e sombras do motor de Shu Ding. A simulação e a cópia original permanecem intactas.

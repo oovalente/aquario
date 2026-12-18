@@ -17,12 +17,13 @@ def probe(route):
 
 with sync_playwright() as pw:
     browser = pw.chromium.launch(channel='chrome')
-    for touch in (False, True):
+    for path, touch in [('',False),('',True),('jade.html',False),('jade.html',True)]:
         page = browser.new_page(viewport=dict(width=834, height=901),
                                 has_touch=touch, reduced_motion='reduce')
         page.set_default_timeout(15000)
         page.route('**/adaptado/underwater.js', probe)
-        page.goto('http://127.0.0.1:8765/')
+        page.goto('http://127.0.0.1:8765/' + path)
+        assert page.evaluate('document.querySelector("img").naturalWidth > 0')
         assert not page.locator('button,h1,iframe').count()
         assert page.evaluate('document.documentElement.scrollHeight === innerHeight')
         if touch:
@@ -31,6 +32,8 @@ with sync_playwright() as pw:
             page.keyboard.press('w')
         page.wait_for_function("document.querySelector('#estado').textContent==='Em execução'")
         frame = page.frames[1]
+        background = frame.evaluate('getComputedStyle(document.body).backgroundColor')
+        assert background == ('rgb(4, 41, 34)' if path else 'rgb(255, 255, 255)')
         assert frame.evaluate('portions.length') == 0
         for w, h in [(390, 844), (1120, 640)]:
             page.set_viewport_size(dict(width=w, height=h))
@@ -64,5 +67,5 @@ with sync_playwright() as pw:
         page.keyboard.press('w')
         page.keyboard.press('w')
         assert not page.locator('iframe').count()
-        print('OK', 'toque' if touch else 'mouse')
+        print('OK', path or 'index.html', 'toque' if touch else 'mouse')
         page.close()

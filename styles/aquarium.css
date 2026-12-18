@@ -1,4 +1,7 @@
 body { margin:0; background:#fff; overflow:hidden }
+body:has([data-lago="jade"]) { background:#042922 }
+[data-lago="jade"] img { object-fit:cover }
+[data-lago="jade"] ~ #instrucoes { color:#e6f6ed; text-shadow:0 1px 4px #001a14,0 0 3px #001a14 }
 #lago, img, iframe { position:fixed; inset:0; width:100%; height:100%; border:0 }
 img { object-fit:contain; user-select:none; pointer-events:none }
 #atalhos, #estado { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }

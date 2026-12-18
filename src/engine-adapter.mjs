@@ -16,7 +16,9 @@ export function mount(container, interactive, population, ready, fail, bindInput
         ids.add(fish.id)
       }
       bindInput?.(win)
-      engine = win.motor.start({ mode: 'overlay', clearWater: 1, fish: population.length, population, maxDpr: 1, interactive })
+      const jade = container.dataset.lago === 'jade'
+      if (jade) win.document.body.style.background = '#042922'
+      engine = win.motor.start({ mode: 'overlay', clearWater: 1, jade, fish: population.length, population, maxDpr: 1, interactive })
       const canvas = frame.contentDocument.querySelector('canvas')
       canvas.addEventListener('webglcontextlost', fail, { once:true })
       new win.MutationObserver(() => {

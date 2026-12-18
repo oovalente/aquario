@@ -2,6 +2,8 @@
 
 Experiência web de um ambiente aquático visto de cima, inspirada no trabalho de [Shu Ding](https://shud.in/): peixes com nado orgânico, água interativa, iluminação e sombras.
 
+**Etapa 3.3 — [Jade profundo](docs/agua-luz-temas.md#jade).** Abra [a prévia escura](http://127.0.0.1:8765/jade.html) com o servidor local ativo. W inicia ou encerra. A página inicial continua branca. Para gerar as três imagens de repouso do Jade, execute `python tools/tangs.py --capturar --jade`. A comparação em `python tools/ondas.py` também requer o commit local `83915ee`.
+
 **Etapa 3.2 — [Luz e sombras](docs/agua-luz-temas.md#luz).** O lago usa luz lateral nos flancos e preserva a sombra projetada sobre o branco. A cena de repouso também foi atualizada.
 
 **Etapas 3.1-B e C — [Contraste das ondas e efeitos de luz](docs/agua-luz-temas.md).** A água usa o relevo simulado para revelar cristas, cáusticas e cintilações. O modo claro mantém o fundo branco liso `#FFFFFF`, com água incolor.
@@ -55,7 +57,7 @@ A página usa módulos JavaScript, instruções em HTML e uma cena WebGL2 em ifr
 
 Abra este repositório como projeto no Codex e envie:
 
-> Leia AGENTS.md e os documentos indicados aqui. Retome por docs/continuidade.md. Não avance à Etapa 3.3 sem pedido explícito.
+> Leia AGENTS.md e os documentos indicados aqui. Retome por docs/continuidade.md. Não avance à Etapa 3.4 sem pedido explícito.
 
 A conversa anterior não precisa estar disponível: as decisões relevantes devem permanecer nos arquivos. Ao terminar cada etapa futura, atualizar o documento de continuidade com o que foi feito, como foi verificado e o próximo passo.
 

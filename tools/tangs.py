@@ -6,6 +6,7 @@ from playwright.sync_api import sync_playwright
 
 parser = ArgumentParser(description=__doc__)
 parser.add_argument('--capturar', action='store_true')
+parser.add_argument('--jade', action='store_true', help='Usar a prévia Jade nas capturas')
 args = parser.parse_args()
 with sync_playwright() as pw:
     browser = pw.chromium.launch(channel='chrome')
@@ -42,15 +43,19 @@ with sync_playwright() as pw:
     if args.capturar:
         for name,w,h in [('lago-amplo',1440,900),('lago-quadrado',834,901),
                          ('lago-retrato',450,900),('populacao',900,468)]:
+            if args.jade:
+                if name == 'populacao':
+                    continue
+                name = name.replace('lago-', 'jade-')
             page.set_viewport_size(dict(width=w,height=h))
             page.reload()
-            page.evaluate("""async () => {
+            page.evaluate("""async jade => {
               const {createPopulation}=await import('./src/fish/population.mjs')
               let seed=19
               Math.random=()=>(seed=(1664525*seed+1013904223)>>>0)/4294967296
-              const scene=motor.start({mode:'overlay',clearWater:1,population:createPopulation(),maxDpr:1})
+              const scene=motor.start({mode:'overlay',clearWater:1,jade,population:createPopulation(),maxDpr:1})
               await new Promise(requestAnimationFrame)
               scene.pause()
-            }""")
+            }""",args.jade)
             page.screenshot(path=f'assets/{name}.png')
     browser.close()

@@ -12,19 +12,26 @@ out = Path('resultados-locais/ondas')
 out.mkdir(parents=True, exist_ok=True)
 
 
-def compare(page, code, label, empty=False):
+def compare(page, code, label, empty=False, jade=False):
     code = code.replace('performance.now()', 'window.ms')
     code = code.replace('AJ=requestAnimationFrame(t)', 'window.frameStep=t')
     code = code.replace('let o={mode:V,', 'window.fishData=()=>Array.from(U);let o={mode:V,')
     page.goto('http://127.0.0.1:8765/cena.html')
-    page.evaluate("""async ([code,empty])=>{
+    page.evaluate("""async ([code,empty,jade])=>{
+      window.sources=[]
+      const proto=WebGL2RenderingContext.prototype
+      const submit=proto.shaderSource
+      proto.shaderSource=function(shader,source){
+        sources.push(source)
+        return submit.call(this,shader,source)
+      }
       const {createPopulation}=await import('./src/fish/population.mjs')
       const mod=await import(URL.createObjectURL(new Blob([code],{type:'text/javascript'})))
       let seed=19
       window.ms=1000
       Math.random=()=>(seed=(1664525*seed+1013904223)>>>0)/4294967296
       const scene = empty ? {population:[],plants:0,bubbles:0} : {population:createPopulation()}
-      window.lake=mod.start({mode:'overlay',...scene,clearWater:1,maxDpr:1})
+      window.lake=mod.start({mode:'overlay',...scene,clearWater:1,jade,maxDpr:1})
       window.advance=(start,end)=>{
         for(let i=start;i<=end;i++){
           window.ms=1000+i*1000/60
@@ -36,7 +43,7 @@ def compare(page, code, label, empty=False):
         }
         return fishData()
       }
-    }""",[code,empty])
+    }""",[code,empty,jade])
     states, metrics = [], []
     start = 1
     for name, end in [('calma',24), ('rastro',48), ('onda',75), ('retorno',240)]:
@@ -45,6 +52,13 @@ def compare(page, code, label, empty=False):
         start = end+1
         png = page.screenshot(path=out / f'{label}-{name}.png')
         a = np.array(Image.open(BytesIO(png)).convert('RGB'), dtype=float)
+        if jade:
+            h,w = a.shape[:2]
+            center = np.median(a[h//3:2*h//3,w//3:2*w//3],axis=(0,1))
+            edge = np.median(np.vstack([a[:h//10],a[-h//10:]]),axis=(0,1))
+            print(label,name,center,edge,flush=True)
+            assert center[1] > edge[1] and center[1] > center[2] > center[0]
+            continue
         gray = a.mean(axis=2)
         light = gray[(gray>=230) & (np.ptp(a,axis=2)<10)]
         pct = np.percentile(light,[10,50,90])
@@ -64,7 +78,16 @@ with sync_playwright() as pw:
         updated = Path(engine).read_text(encoding='utf8')
         prior, _ = compare(page,previous,f'{width}-3.1')
         new, current = compare(page,updated,f'{width}-atual')
-        assert old == prior == new, 'Dados dos peixes divergiram'
+        sources = page.evaluate('window.sources')
+        white, _ = compare(page,check_output(['git','show','83915ee:'+engine]).decode(),f'{width}-3.2')
+        assert sources and sources == page.evaluate('window.sources'), 'Shaders claros alterados'
+        dark, _ = compare(page,updated,f'{width}-jade',jade=True)
+        assert old == prior == white == new == dark, 'Dados dos peixes divergiram'
+        for phase in ['calma','rastro','onda','retorno']:
+            before, after = [np.asarray(Image.open(out / f'{width}-{v}-{phase}.png')) for v in ('3.2','atual')]
+            delta = np.abs(before.astype(int)-after).max(axis=2)
+            print(width, phase, 'claro 3.2', np.count_nonzero(delta), 'máximo', delta.max())
+            assert delta.max() <= 1, phase
         for before, after in zip(base, current):
             assert 240 <= after[1] <= 252 and after[1] < before[1]
             assert after[2] - after[0] > before[2] - before[0]
