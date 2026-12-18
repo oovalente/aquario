@@ -2,6 +2,8 @@
 
 Experiência web de um ambiente aquático visto de cima, inspirada no trabalho de [Shu Ding](https://shud.in/): peixes com nado orgânico, água interativa, iluminação e sombras.
 
+**Etapa 3.2 — [Luz e sombras](docs/agua-luz-temas.md#luz).** O lago usa luz lateral nos flancos e preserva a sombra projetada sobre o branco. A cena de repouso também foi atualizada.
+
 **Etapas 3.1-B e C — [Contraste das ondas e efeitos de luz](docs/agua-luz-temas.md).** A água usa o relevo simulado para revelar cristas, cáusticas e cintilações. O modo claro mantém o fundo branco liso `#FFFFFF`, com água incolor.
 
 **Etapa 2.5-A — Validação técnica.** [Resultados de estabilidade, alimentação e desempenho](docs/evidencias/etapa-2.5-a.md). Para medir as quatro populações, rode medir_populacoes.py isoladamente. O teste lê também as revisões locais cc7884a e 9c23fa1.
@@ -53,7 +55,7 @@ A página usa módulos JavaScript, instruções em HTML e uma cena WebGL2 em ifr
 
 Abra este repositório como projeto no Codex e envie:
 
-> Leia AGENTS.md e os documentos indicados aqui. Retome por docs/continuidade.md. Não avance à Etapa 3.2 sem pedido explícito.
+> Leia AGENTS.md e os documentos indicados aqui. Retome por docs/continuidade.md. Não avance à Etapa 3.3 sem pedido explícito.
 
 A conversa anterior não precisa estar disponível: as decisões relevantes devem permanecer nos arquivos. Ao terminar cada etapa futura, atualizar o documento de continuidade com o que foi feito, como foi verificado e o próximo passo.
 
@@ -100,7 +102,7 @@ python tools/medir.py original
 python tools/medir.py adaptado
 ```
 
-O teste de ondas requer NumPy, Pillow e a revisão local `798e55e`. As comparações ficam em `resultados-locais/ondas/`.
+O teste de ondas requer NumPy, Pillow e as revisões locais `798e55e` e `49a4efa`. As comparações ficam em `resultados-locais/ondas/`.
 
 O teste de abas abre uma janela do Chrome no Windows com perfil temporário e servidor próprio em porta local livre. Aguarde as duas trocas automáticas sem interagir. O teste de estabilidade executa 50 ciclos. Para medir desempenho, rode cada medição separadamente.
 

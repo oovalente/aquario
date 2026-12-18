@@ -14,7 +14,7 @@ O [acabamento da água](../src/water/clear.glsl) é ativado por clearWater na ce
 
 ### 3.1-C — Cáusticas e cintilação
 
-A luz concentrada pelas ondas, os reflexos de sol e as partículas já calculados pelo motor reduzem localmente a atenuação. O cálculo reutiliza a passagem de composição existente. A refração, o relógio, os parâmetros físicos e a lógica dos peixes permanecem iguais. A calibração de sombras e materiais da Etapa 3.2 aguarda autorização.
+A luz concentrada pelas ondas, os reflexos de sol e as partículas já calculados pelo motor reduzem localmente a atenuação. O cálculo reutiliza a passagem de composição existente. A refração, o relógio, os parâmetros físicos e a lógica dos peixes permanecem iguais.
 
 ### Verificação
 
@@ -31,9 +31,21 @@ A amostra usa média RGB de pelo menos 230 e diferença entre canais inferior a 
 
 Com 49 peixes, Chrome 159 em Windows 11, Intel Iris Xe e DPR 1, medimos 30 s após 3 s de aquecimento. Em 1000 × 700 houve 60 FPS e máximo de 17,2 ms. Em 390 × 844 houve 59,23 FPS, 13 intervalos acima de 25 ms e quatro acima de 50 ms, com máximo de 84,4 ms. P95 de 16,9 ms nos dois formatos. Uma amostra em retrato no desktop não identifica a causa dos picos nem valida hardware móvel.
 
+<a id="luz"></a>
+
 ## 3.2 — Luz e sombras
 
-Usar a iluminação lateral e as sombras existentes. Observar a Tancho e os véus da Butterfly sobre o branco, as escamas da Ogon sob os reflexos e os prateados em curva. A sombra deve acompanhar o corpo e a profundidade. As linhas de luz concentradas pela superfície, chamadas cáusticas, devem acompanhar a onda sem criar manchas fixas. No claro, conferir áreas livres longe das sombras antes e depois da dissipação.
+O [ajuste de iluminação](../src/fish/lighting.glsl) usa a direção refratada do sol e a orientação do corpo para sombrear os flancos. A compressão dos reflexos intensos preserva a proporção entre os canais de cor. Os raios e as raízes das nadadeiras das carpas recebem sombra sem aumentar a opacidade do véu. O [acabamento sobre branco](../src/water/clear.glsl) limita a luminosidade na área coberta pela sombra calculada pelo motor. A distância, a direção e a difusão continuam dependendo do motor original. O ajuste é habilitado apenas no lago com clearWater.
+
+| Captura | Etapa 3.1-C | Etapa 3.2 |
+|---|---|---|
+| Calma | [Antes](evidencias/luz/1000-3.1-calma.png) | [Depois](evidencias/luz/1000-atual-calma.png) |
+| Onda | [Antes](evidencias/luz/1000-3.1-onda.png) | [Depois](evidencias/luz/1000-atual-onda.png) |
+| Retrato | [Antes](evidencias/luz/390-3.1-onda.png) | [Depois](evidencias/luz/390-atual-onda.png) |
+
+Em calma a 1000 × 600, a média RGB na região sob a Tancho (x 698–754, y 135–160) passou de 238,9 para 227,5. Sob a Butterfly (x 218–274, y 382–409) passou de 221,3 para 212,9. São amostras locais da composição, incluindo a água.
+
+No Chrome, o teste de ondas repetiu os quatro instantes da etapa anterior nas duas janelas. Os 784 valores de desenho coincidiram em cada comparação com 49a4efa e 798e55e. O CSS permaneceu #FFFFFF. Na água isolada sem peixes, folhas ou emissores de bolhas, a primeira comparação exata encontrou diferenças de um nível de 8 bits. O teste admite até um nível em no máximo 0,01% dos pixels. Na repetição final, 0, 2, 6 e 0 pixels de 600 mil diferiram em calma, rastro, impacto e retorno. A imersão excedeu o tempo limite durante testes simultâneos e passou isoladamente sem mudar o limite.
 
 ## 3.3 — Jade profundo
 

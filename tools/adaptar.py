@@ -241,6 +241,14 @@ anchor = 'Q.uniform1f(A.uRipples,W.ripples)'
 prefix = replace_once(prefix, anchor, anchor + ',Q.uniform1f(A.uClearWater,W.clearWater)')
 prefix = replace_once(prefix, 'SQ={depth:', 'SQ={clearWater:0,depth:')
 
+# O comparador histórico e a referência numérica não ativam o acabamento do lago.
+lighting = (fish_dir / 'lighting.glsl').read_text(encoding='utf8')
+anchor = 'uniform float uShadowFloor; // px'
+prefix = replace_once(prefix, anchor, 'uniform float uLakeLight;\n' + anchor)
+anchor = '  vec3 c = mix(finLin + finGlow, lit, body);'
+prefix = replace_once(prefix, anchor, lighting + '\n' + anchor)
+anchor = 'Q.uniform1f(F.u.uShadow,0)'
+prefix = replace_once(prefix, anchor, anchor + ',Q.uniform1f(F.u.uLakeLight,W.clearWater)')
 target = root / 'adaptado/underwater.js'
 generated = (prefix + 'function uQ(J={}){' + clock + body).encode()
 if args.check:

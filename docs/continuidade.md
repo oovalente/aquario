@@ -4,7 +4,9 @@
 
 ## Estado atual
 
-**Etapas 3.1-B e C implementadas localmente em 17/12/2026.** [Contraste das ondas, iluminação e evidências](agua-luz-temas.md). Fundo CSS branco liso preservado. Oito pares de capturas com dados de desenho idênticos para os 49 peixes. Passaram imersão, regressão, susto, reações conjuntas, população, Blue Tangs e gerador. Média de 60 FPS em paisagem e 59,23 FPS em retrato no desktop. Houve picos em retrato. Avaliar a aparência em movimento e acompanhar a fluidez em celular real. Aguardar autorização para 3.2.
+**Etapa 3.2 implementada localmente em 17/12/2026.** [Acabamento e evidências](agua-luz-temas.md#luz). Ajustamos luz lateral, brilho das escamas, nadadeiras e sombras projetadas. Fundo branco preservado. Passaram o gerador, ondas, população, susto, reações, Blue Tangs, comparador, regressão e imersão em execução isolada. Mantidos os 49 peixes e as regras de nado. Revisar a aparência em movimento antes da próxima etapa.
+
+**Etapas 3.1-B e C enviadas em 49a4efa.** [Contraste das ondas, iluminação e evidências](agua-luz-temas.md). Fundo CSS branco liso preservado. Oito pares de capturas com dados de desenho idênticos para os 49 peixes. Passaram imersão, regressão, susto, reações conjuntas, população, Blue Tangs e gerador. Média de 60 FPS em paisagem e 59,23 FPS em retrato no desktop. Houve picos em retrato. Avaliar a aparência em movimento e acompanhar a fluidez em celular real.
 
 **Etapa 2 encerrada em 17/12/2026.** Validação técnica em a92750b e validação visual realizada pelo usuário. O [encerramento](carpas-e-cardumes.md) mantém os 49 peixes, o comportamento e a experiência imersiva. Confirmado fundo branco liso #FFFFFF sob água incolor. O planejamento inicial foi publicado em 798e55e.
 
@@ -79,7 +81,7 @@ O vídeo foi examinado visualmente por amostragem. Não foi analisado o áudio. 
 
 ## Próximo passo
 
-Aguardar autorização para iniciar 3.2. Manter como pendências de validação o comportamento dos grãos nas bordas e a experiência imersiva em telas e dispositivos reais. Revisar a leitura dos véus sobre branco, inclusive perto das bordas. Permanecem em aberto toque e rolagem em celular, outro motor de navegador, sessões prolongadas e medição de memória gráfica.
+Aguardar autorização para iniciar 3.3. Manter como pendências de validação o comportamento dos grãos nas bordas e a experiência imersiva em telas e dispositivos reais. Revisar a leitura dos véus sobre branco, inclusive perto das bordas. Permanecem em aberto toque e rolagem em celular, outro motor de navegador, sessões prolongadas e medição de memória gráfica.
 
 A execução e os testes estão no [README](../README.md).
 

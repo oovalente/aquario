@@ -16,6 +16,8 @@
 
     // Conservar a sombra original e reservar o branco para as cristas.
     vec3 shadow = min(vec3(1.0), vec3(m) + addS + reflection);
+    // Manter a penumbra onde o reflexo clarearia toda a sombra projetada.
+    shadow = min(shadow, vec3(1.0 - 0.22 * sh));
     float opacity = relief * clamp(shade - caustic - sparkle, 0.0, 0.095);
     vec3 water = shadow * (1.0 - opacity * vec3(1.0, 0.99, 0.93));
     m = min(water.r, min(water.g, water.b));
