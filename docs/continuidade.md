@@ -4,7 +4,9 @@
 
 ## Estado atual
 
-**Etapa 3.4 implementada localmente em 17/12/2026.** [Troca de tema e evidências](agua-luz-temas.md#troca). T ou o nome no rodapé alterna entre Branco liso e Jade profundo em repouso, no nado e na pausa. Passaram gerador, imersão, ondas e regressão no Chrome. Nas amostras com alimento e impacto, os 49 peixes e grãos coincidiram com 9954d1f. Toque emulado, sem validação em dispositivo físico. Etapa 3.5 não iniciada.
+**Etapa 3.5 validada localmente em 17/12/2026.** [Relatório, capturas e tempos brutos](evidencias/etapa-3-5/README.md). Ambos os temas atingiram 60 FPS no desktop. A troca preservou os 49 peixes, ondas, alimento e pausa, inclusive com retorno de aba oculta. As regressões passaram após isolar no teste de imersão o realce de toque do navegador. Aplicação e motor intactos. Faltam validação visual pelo usuário, celular real e outro motor de navegador. Etapa 4 não iniciada.
+
+**Etapa 3.4 enviada em 527fd85.** [Troca de tema e evidências](agua-luz-temas.md#troca). T ou o nome no rodapé alterna entre Branco liso e Jade profundo em repouso, no nado e na pausa. Passaram gerador, imersão, ondas e regressão no Chrome. Nas amostras com alimento e impacto, os 49 peixes e grãos coincidiram com 9954d1f. Toque emulado, sem validação em dispositivo físico.
 
 **Etapa 3.3 enviada em 9954d1f.** [Jade profundo e capturas](agua-luz-temas.md#jade) em `jade.html`, com luz difusa, reflexos, leitura dos cardumes e três imagens estáticas. O início permanece branco. Passaram gerador, ondas, Blue Tangs, imersão nas duas páginas, regressão e população. Dados de desenho dos 49 peixes iguais nas amostras. Diferença residual de até um nível de cor no claro em movimento. Falta avaliação visual pelo usuário e em aparelho real.
 
@@ -85,7 +87,7 @@ O vídeo foi examinado visualmente por amostragem. Não foi analisado o áudio. 
 
 ## Próximo passo
 
-Aguardar autorização para iniciar 3.5. Manter como pendências de validação o comportamento dos grãos nas bordas e a experiência imersiva em telas e dispositivos reais. Revisar a leitura dos véus sobre branco, inclusive perto das bordas. Permanecem em aberto toque e rolagem em celular, outro motor de navegador, sessões prolongadas e medição de memória gráfica.
+Avaliar as capturas e medir em celular físico. Aguardar autorização para iniciar a Etapa 4. Manter como pendências de validação o comportamento dos grãos nas bordas e a experiência imersiva em telas e dispositivos reais. Revisar a leitura dos véus sobre branco, inclusive perto das bordas. Permanecem em aberto toque e rolagem em celular, outro motor de navegador, sessões prolongadas e medição de memória gráfica.
 
 A execução e os testes estão no [README](../README.md).
 

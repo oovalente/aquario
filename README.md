@@ -2,6 +2,8 @@
 
 Experiência web de um ambiente aquático visto de cima, inspirada no trabalho de [Shu Ding](https://shud.in/): peixes com nado orgânico, água interativa, iluminação e sombras.
 
+**Etapa 3.5 — [Validação de água, iluminação e temas](docs/evidencias/etapa-3-5/README.md).** Os ensaios locais de 30 s com 49 peixes atingiram 60 FPS nos dois temas. A meta em celular físico permanece aberta.
+
 **Etapa 3.4 — [Troca de tema](docs/agua-luz-temas.md#troca).** Use **T** ou selecione o nome do tema no rodapé. Funciona em repouso, em movimento e durante a pausa. A página inicial abre no branco e `jade.html` abre no Jade. Encerrar com W mantém a escolha até recarregar a página.
 
 **Etapa 3.3 — [Jade profundo](docs/agua-luz-temas.md#jade).** Abra [a prévia escura](http://127.0.0.1:8765/jade.html) com o servidor local ativo. W inicia ou encerra. A página inicial continua branca. Para gerar as três imagens de repouso do Jade, execute `python tools/tangs.py --capturar --jade`. A comparação em `python tools/ondas.py` também requer o commit local `83915ee`.
@@ -59,7 +61,7 @@ A página usa módulos JavaScript, instruções em HTML e uma cena WebGL2 em ifr
 
 Abra este repositório como projeto no Codex e envie:
 
-> Leia AGENTS.md e os documentos indicados aqui. Retome por docs/continuidade.md. Não avance à Etapa 3.5 sem pedido explícito.
+> Leia AGENTS.md e os documentos indicados aqui. Retome por docs/continuidade.md. Não avance à Etapa 4 sem pedido explícito.
 
 A conversa anterior não precisa estar disponível: as decisões relevantes devem permanecer nos arquivos. Ao terminar cada etapa futura, atualizar o documento de continuidade com o que foi feito, como foi verificado e o próximo passo.
 
@@ -100,6 +102,9 @@ python tools/verificar.py
 python tools/regressao.py
 python tools/gestos.py
 python tools/abas.py
+python tools/abas.py --temas
+python tools/validar_temas.py
+python tools/medir_populacoes.py --temas
 python -O tools/adaptar.py --check
 python tools/medir_populacoes.py
 python tools/medir.py original

@@ -31,6 +31,8 @@ with sync_playwright() as pw:
         page.set_default_timeout(15000)
         page.route('**/adaptado/underwater.js', probe)
         page.goto('http://127.0.0.1:8765/' + path)
+        # O Chrome compõe o realce do último toque sobre o iframe mesmo após ocultar o botão.
+        page.add_style_tag(content='#instrucoes * { -webkit-tap-highlight-color: transparent }')
         assert page.evaluate('document.querySelector("img").naturalWidth > 0')
         assert not page.locator('button:not(#tema),h1,iframe').count()
         assert page.locator('#tema').is_visible()

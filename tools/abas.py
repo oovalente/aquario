@@ -3,6 +3,7 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from threading import Event
+import argparse
 import json
 import os
 import subprocess
@@ -11,18 +12,28 @@ import time
 script = b"""
 <script type="module">
 const wait = ms => new Promise(resolve => setTimeout(resolve,ms))
+const themes = THEMES
 const events = []
 const state = () => document.querySelector('#estado').textContent
 const click = id => document.getElementById(id).click()
 document.addEventListener('visibilitychange', () => {
-  queueMicrotask(() => events.push([document.visibilityState,state()]))
+  queueMicrotask(() => {
+    if (themes && document.hidden) click('tema')
+    const event = [document.visibilityState,state()]
+    if (themes) {
+      const doc = document.querySelector('iframe').contentDocument
+      event.push(getComputedStyle(doc.body).backgroundColor)
+    }
+    events.push(event)
+  })
 })
 window.addEventListener('load', async () => {
-  click('iniciar')
-  while (document.getElementById('onda').disabled) await wait(100)
+  click(themes ? 'alternar' : 'iniciar')
+  while (themes ? !state().startsWith('Em execu') : document.getElementById('onda').disabled) await wait(100)
   for (const manual of [false,true]) {
-    click('comida')
-    if (manual) click('pausar')
+    if (themes) window.dispatchEvent(new KeyboardEvent('keydown',{key:'Enter'}))
+    else click('comida')
+    if (manual) click(themes ? 'pausa' : 'pausar')
     const other = window.open('/segunda','_blank')
     while (other && !other.closed) await wait(200)
     await wait(500)
@@ -32,6 +43,10 @@ window.addEventListener('load', async () => {
 })
 </script>
 """
+parser = argparse.ArgumentParser()
+parser.add_argument('--temas', action='store_true')
+themes = parser.parse_args().temas
+script = script.replace(b'THEMES', b'true' if themes else b'false')
 done = Event()
 events = []
 
@@ -39,7 +54,7 @@ events = []
 class Handler(SimpleHTTPRequestHandler):
     def do_GET(self):
         if self.path == '/':
-            body = Path('laboratorio.html').read_bytes().replace(b'</html>', script + b'</html>')
+            body = Path('index.html' if themes else 'laboratorio.html').read_bytes().replace(b'</html>', script + b'</html>')
         elif self.path == '/segunda':
             body = b'<title>Teste de visibilidade</title><script>setTimeout(()=>window.close(),2500)</script>'
         else:
@@ -72,8 +87,12 @@ with TemporaryDirectory(ignore_cleanup_errors=True) as profile, ThreadingHTTPSer
         while not done.is_set() and time.monotonic() < end:
             server.handle_request()
         print(events)
-        assert events == [['hidden','Suspenso'],['visible','Em execução'],
+        expected = [['hidden','Suspenso'],['visible','Em execução'],
                           ['hidden','Pausado'],['visible','Pausado']]
+        if themes:
+            for i, event in enumerate(expected):
+                event.append('rgb(4, 41, 34)' if i < 2 else 'rgb(255, 255, 255)')
+        assert events == expected
     finally:
         proc.terminate()
         proc.wait(timeout=10)

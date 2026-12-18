@@ -3,7 +3,7 @@
 > Documento trazido do planejamento no portfólio em 16/12/2026. Este repositório independente passa a ser sua fonte principal. Menções ao gerador, aos templates e às rotas do portfólio descrevem a integração de origem, não arquivos já existentes aqui. Leia [Integração com o portfólio](integracao-portfolio.md) e [Continuidade](continuidade.md).
 
 
-Etapa 2 encerrada em 17/12/2026. A [Etapa 3](agua-luz-temas.md) avançou até 3.4. As duas páginas permitem trocar o tema na mesma cena.
+Etapa 2 encerrada em 17/12/2026. A [Etapa 3](agua-luz-temas.md) avançou até a [validação local de 3.5](evidencias/etapa-3-5/README.md). As duas páginas permitem trocar o tema na mesma cena.
 
 Leia primeiro [Requisitos](requisitos.md) para entender os objetivos e critérios de aceitação. Este documento explica como construir a experiência e como registrar o trabalho para, ao final, escrever sua página no portfólio.
 

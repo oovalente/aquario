@@ -75,6 +75,10 @@ Compare o mesmo instante pausado em [Branco liso](evidencias/troca/claro.png) e 
 
 ## 3.5 — Validação
 
+[Relatório, capturas e medições de 17/12/2026](evidencias/etapa-3-5/README.md). Os dois temas atingiram a meta local de 60 FPS. A troca conservou o estado dos peixes, a comida e a textura de simulação da água. O desempenho em celular real e a avaliação visual pelo usuário permanecem pendentes.
+
+### Critérios de verificação
+
 - Comparar a mesma cena congelada nos dois temas. Conferir 49 IDs e igualdade de posições, velocidades, fases, comida, ondas e pausa antes e após a troca. Voltar ao branco sem resíduo verde.
 - Testar troca em movimento, após alimentação, durante uma onda, em pausa e com a aba suspensa. Conferir reinício, redimensionamento e indisponibilidade de WebGL2.
 - Repetir as regressões da Etapa 2 e medir cada tema por 30 s após aquecimento. Registrar dispositivo, navegador, resolução, DPR, média e percentil 95. Metas de 60 FPS no desktop e pelo menos 30 FPS em celular real. Registrar o que permanecer sem medição.
