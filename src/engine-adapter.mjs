@@ -32,6 +32,10 @@ export function mount(container, interactive, population, ready, fail, bindInput
   }
   container.append(frame)
   return {
+    setJade(jade) {
+      engine.setJade(jade)
+      frame.contentDocument.body.style.background = jade ? '#042922' : ''
+    },
     pause: () => engine.pause(),
     resume: () => engine.resume(),
     feed: (x = frame.clientWidth / 2, y = frame.clientHeight / 2) => engine.feed(x, y),

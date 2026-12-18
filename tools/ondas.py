@@ -12,12 +12,14 @@ out = Path('resultados-locais/ondas')
 out.mkdir(parents=True, exist_ok=True)
 
 
-def compare(page, code, label, empty=False, jade=False):
+def compare(page, code, label, empty=False, jade=False, feeding=False, swap=False):
     code = code.replace('performance.now()', 'window.ms')
     code = code.replace('AJ=requestAnimationFrame(t)', 'window.frameStep=t')
     code = code.replace('let o={mode:V,', 'window.fishData=()=>Array.from(U);let o={mode:V,')
+    if feeding:
+        code = code.replace('let o={mode:V,', 'window.pelletData=()=>Array.from(I);let o={mode:V,')
     page.goto('http://127.0.0.1:8765/cena.html')
-    page.evaluate("""async ([code,empty,jade])=>{
+    page.evaluate("""async ([code,empty,jade,feeding,swap])=>{
       window.sources=[]
       const proto=WebGL2RenderingContext.prototype
       const submit=proto.shaderSource
@@ -38,18 +40,23 @@ def compare(page, code, label, empty=False, jade=False):
           if(i>=25 && i<=48) dispatchEvent(new PointerEvent('pointermove',{
             clientX:(820-(i-25)*18)*innerWidth/1000,
             clientY:(245+(i-25)*9)*innerHeight/600}))
+          if(feeding && i===16) lake.feed(innerWidth*.42,innerHeight*.46)
+          if(swap && [18,43,50,90].includes(i)) lake.setJade(i===18 || i===50)
           if(i===49) lake.splash(.365*innerWidth,.525*innerHeight)
           frameStep()
         }
         return fishData()
       }
-    }""",[code,empty,jade])
+    }""",[code,empty,jade,feeding,swap])
     states, metrics = [], []
     start = 1
     for name, end in [('calma',24), ('rastro',48), ('onda',75), ('retorno',240)]:
         states.append(page.evaluate('([a,b])=>advance(a,b)',[start,end]))
         assert len(states[-1]) == (16 if empty else 784)
         start = end+1
+        if feeding:
+            states.append(page.evaluate('window.pelletData()'))
+            continue
         png = page.screenshot(path=out / f'{label}-{name}.png')
         a = np.array(Image.open(BytesIO(png)).convert('RGB'), dtype=float)
         if jade:
@@ -80,7 +87,9 @@ with sync_playwright() as pw:
         new, current = compare(page,updated,f'{width}-atual')
         sources = page.evaluate('window.sources')
         white, _ = compare(page,check_output(['git','show','83915ee:'+engine]).decode(),f'{width}-3.2')
-        assert sources and sources == page.evaluate('window.sources'), 'Shaders claros alterados'
+        # O novo motor prepara também os dois programas do outro tema.
+        baseline = page.evaluate('window.sources')
+        assert baseline and all(shader in sources for shader in baseline), 'Shaders claros alterados'
         dark, _ = compare(page,updated,f'{width}-jade',jade=True)
         assert old == prior == white == new == dark, 'Dados dos peixes divergiram'
         for phase in ['calma','rastro','onda','retorno']:
@@ -101,5 +110,10 @@ with sync_playwright() as pw:
                 delta = np.abs(images[0].astype(int) - images[1]).max(axis=2)
                 print(phase, 'água isolada', np.count_nonzero(delta), 'máximo', delta.max())
                 assert delta.max() <= 1 and np.count_nonzero(delta) <= delta.size / 10000, phase
+        reference = check_output(['git','show','9954d1f:'+engine]).decode()
+        steady, _ = compare(page,reference,'fixo',feeding=True)
+        switched, _ = compare(page,updated,'alternado',feeding=True,swap=True)
+        assert any(steady[1]) and steady == switched, 'Divergência na troca durante nado e alimentação'
+        print(width, 'trocas com alimentação e impacto OK', flush=True)
         page.close()
     browser.close()

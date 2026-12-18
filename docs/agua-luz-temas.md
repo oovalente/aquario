@@ -60,9 +60,18 @@ No Chrome, `python tools/ondas.py` comparou calma, rastro, impacto e retorno em 
 
 No claro, os programas enviados ao WebGL foram idênticos aos de 3.2. As capturas em calma coincidiram. Em movimento, até 94 pixels na horizontal e 82 na vertical variaram um nível em 255. O primeiro limite experimental de 0,01% foi excedido. Passamos a exigir igualdade do código gráfico e diferença máxima de um nível por canal, registrando a contagem. O teste anterior de água isolada mantém o limite original. A causa da variação residual não foi isolada.
 
+<a id="troca"></a>
 ## 3.4 — Troca de tema
 
-Separar a escolha de cores e luz do ciclo de vida da cena. Atualizar parâmetros de desenho no mesmo contexto WebGL2. Quando pausado, redesenhar a aparência sem avançar o relógio. Durante o nado, conservar trajetórias, ondas, grãos, reservas e recuperação do susto. Não recriar o lago. Fornecer alternativa estática para ambos os temas e respeitar movimento reduzido. Proposta para teste: tecla T e ação acessível por toque, sem painel permanente. O atalho ainda não está definido.
+Implementada em 17/12/2026. Pressione **T** ou acione o nome do tema de destino no rodapé com toque, clique ou teclado. A ação funciona nas duas páginas. Em repouso, muda a imagem responsiva sem iniciar o motor. A escolha permanece ao encerrar e reiniciar com W. Ao recarregar, vale o tema inicial da página.
+
+O controlador informa a escolha ao adaptador. O motor prepara os programas gráficos de peixes e composição dos dois temas no mesmo contexto WebGL2. Durante o nado, o próximo quadro usa o outro par de programas. Na pausa, o motor reutiliza os dados do último quadro com intervalo zero e mantém as perturbações pendentes. A troca dispensa animação de transição e preserva o repouso inicial com movimento reduzido.
+
+`python tools/imersao.py` exercita as duas páginas com teclado e toque emulado no Chrome. Nos quatro cenários, a pausa conservou o contexto, o relógio, os dados de desenho dos peixes e grãos e os impactos pendentes. Na volta ao tema inicial, a diferença máxima nas capturas foi de um nível por canal em 255.
+
+Em `python tools/ondas.py`, comparamos 240 quadros de simulação com a revisão 9954d1f, com alimento no quadro 16, impacto no 49 e trocas nos quadros 18, 43, 50 e 90. Os dados de desenho dos 49 peixes e dos grãos coincidiram nos quadros 24, 48, 75 e 240 em 1000 × 600 e 390 × 844. O teste não mede a duração da troca em hardware físico.
+
+Compare o mesmo instante pausado em [Branco liso](evidencias/troca/claro.png) e [Jade profundo](evidencias/troca/jade.png), após agitar a água e clicar no nome do tema.
 
 ## 3.5 — Validação
 

@@ -4,7 +4,9 @@
 
 ## Estado atual
 
-**Etapa 3.3 implementada localmente em 17/12/2026.** [Jade profundo e capturas](agua-luz-temas.md#jade) em `jade.html`, com luz difusa, reflexos, leitura dos cardumes e três imagens estáticas. O início permanece branco. Passaram gerador, ondas, Blue Tangs, imersão nas duas páginas, regressão e população. Dados de desenho dos 49 peixes iguais nas amostras. Diferença residual de até um nível de cor no claro em movimento. Falta avaliação visual pelo usuário e em aparelho real. A troca de tema da 3.4 segue pendente.
+**Etapa 3.4 implementada localmente em 17/12/2026.** [Troca de tema e evidências](agua-luz-temas.md#troca). T ou o nome no rodapé alterna entre Branco liso e Jade profundo em repouso, no nado e na pausa. Passaram gerador, imersão, ondas e regressão no Chrome. Nas amostras com alimento e impacto, os 49 peixes e grãos coincidiram com 9954d1f. Toque emulado, sem validação em dispositivo físico. Etapa 3.5 não iniciada.
+
+**Etapa 3.3 enviada em 9954d1f.** [Jade profundo e capturas](agua-luz-temas.md#jade) em `jade.html`, com luz difusa, reflexos, leitura dos cardumes e três imagens estáticas. O início permanece branco. Passaram gerador, ondas, Blue Tangs, imersão nas duas páginas, regressão e população. Dados de desenho dos 49 peixes iguais nas amostras. Diferença residual de até um nível de cor no claro em movimento. Falta avaliação visual pelo usuário e em aparelho real.
 
 **Etapa 3.2 enviada em 83915ee.** [Acabamento e evidências](agua-luz-temas.md#luz). Ajustamos luz lateral, brilho das escamas, nadadeiras e sombras projetadas. Fundo branco preservado. Passaram o gerador, ondas, população, susto, reações, Blue Tangs, comparador, regressão e imersão em execução isolada. Mantidos os 49 peixes e as regras de nado. Revisar a aparência em movimento antes da próxima etapa.
 
@@ -83,7 +85,7 @@ O vídeo foi examinado visualmente por amostragem. Não foi analisado o áudio. 
 
 ## Próximo passo
 
-Aguardar autorização para iniciar 3.4. Manter como pendências de validação o comportamento dos grãos nas bordas e a experiência imersiva em telas e dispositivos reais. Revisar a leitura dos véus sobre branco, inclusive perto das bordas. Permanecem em aberto toque e rolagem em celular, outro motor de navegador, sessões prolongadas e medição de memória gráfica.
+Aguardar autorização para iniciar 3.5. Manter como pendências de validação o comportamento dos grãos nas bordas e a experiência imersiva em telas e dispositivos reais. Revisar a leitura dos véus sobre branco, inclusive perto das bordas. Permanecem em aberto toque e rolagem em celular, outro motor de navegador, sessões prolongadas e medição de memória gráfica.
 
 A execução e os testes estão no [README](../README.md).
 

@@ -8,6 +8,9 @@ const scene = createScene(byId('lago'), render, bindInput)
 function render(next) {
   state = next
   const { active, ready, manual, status, message } = next
+  const jade = byId('lago').dataset.lago === 'jade'
+  byId('tema').textContent = (touch.matches ? '' : 'T · ') + (jade ? 'Claro' : 'Jade profundo')
+  document.title = jade ? 'Aquário · Jade profundo' : 'Aquário'
   byId('estado').textContent = status
   byId('aviso').textContent = message || (active && !ready ? status : '')
   const action = active ? 'encerrar' : 'iniciar'
@@ -25,10 +28,12 @@ function toggle() {
 function keydown(event) {
   if (event.ctrlKey || event.metaKey || event.altKey || event.isComposing) return
   const key = event.key.toLowerCase()
-  if (key !== 'w' && (!state.ready || ![' ', 'enter', 'a'].includes(key))) return
+  if (event.target === byId('tema') && [' ', 'enter'].includes(key)) return
+  if (key !== 't' && key !== 'w' && (!state.ready || ![' ', 'enter', 'a'].includes(key))) return
   event.preventDefault()
   event.stopImmediatePropagation()
   if (event.repeat) return
+  if (key === 't') scene.toggleTheme()
   if (key === 'w') toggle()
   if (key === ' ') scene.togglePause()
   if (key === 'enter') scene.feed()
@@ -57,5 +62,9 @@ function bindInput(win) {
 window.addEventListener('keydown', keydown)
 touch.addEventListener('change', () => render(state))
 byId('lago').addEventListener('click', () => { if (!state.active && touch.matches) scene.start() })
+byId('tema').onclick = event => {
+  scene.toggleTheme()
+  if (event.detail) event.currentTarget.blur()
+}
 byId('alternar').onclick = toggle
 byId('pausa').onclick = scene.togglePause

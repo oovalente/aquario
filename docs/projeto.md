@@ -3,7 +3,7 @@
 > Documento trazido do planejamento no portfólio em 16/12/2026. Este repositório independente passa a ser sua fonte principal. Menções ao gerador, aos templates e às rotas do portfólio descrevem a integração de origem, não arquivos já existentes aqui. Leia [Integração com o portfólio](integracao-portfolio.md) e [Continuidade](continuidade.md).
 
 
-Etapa 2 encerrada em 17/12/2026. A [Etapa 3](agua-luz-temas.md) avançou até 3.3. A prévia Jade usa uma página separada para avaliar a luz sem alterar os controles nem a página inicial clara.
+Etapa 2 encerrada em 17/12/2026. A [Etapa 3](agua-luz-temas.md) avançou até 3.4. As duas páginas permitem trocar o tema na mesma cena.
 
 Leia primeiro [Requisitos](requisitos.md) para entender os objetivos e critérios de aceitação. Este documento explica como construir a experiência e como registrar o trabalho para, ao final, escrever sua página no portfólio.
 
@@ -248,6 +248,7 @@ Parar e recriar o motor não equivale automaticamente a pausar: pode perder posi
 | D-30 | Preservar o cardume de Shu Ding e limitar a Etapa 2.4 ao diagnóstico e à futura ampliação 2.4.1. | Diagnóstico concluído em 17/12/2026. | O nado atual foi aprovado. Começar com um único grupo e reavaliar a composição ao ampliar. |
 | D-31 | Reutilizar duas Kohaku e uma Sanke e manter os 35 prateados em um único cardume. | Etapas 2.4.1-B a D em 17/12/2026. | A variedade atual atende à direção artística. Reutilizar os cinco modelos evita ampliar a codificação gráfica e mantém as regras de nado. |
 | D-32 | Confirmar D-17 e usar Branco liso como nome do modo claro. | 17/12/2026, encerramento da Etapa 2. | O usuário confirmou a base uniforme #FFFFFF. Marfim permanece como referência histórica de composição. |
+| D-33 | Usar T e o nome do tema no rodapé para alternar entre Branco liso e Jade profundo. | Etapa 3.4 em 17/12/2026. | Manter os dois conjuntos de programas gráficos no mesmo contexto permite trocar a luz sem recriar a população nem retomar uma pausa. |
 
 Alternativas consideradas: Canvas 2D facilita um protótipo simples, mas exigiria outra abordagem para os efeitos visados; Three.js pode ajudar numa futura cena 3D, mas não é necessário para usar o motor atual; sprites desenhados quadro a quadro facilitam direção de arte, mas mudam o método de deformação e iluminação. Reavaliar somente com uma necessidade concreta.
 

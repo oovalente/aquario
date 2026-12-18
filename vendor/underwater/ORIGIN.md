@@ -69,3 +69,7 @@ O gerador incorpora [lighting.glsl](../../src/fish/lighting.glsl), de autoria do
 ## Etapa 3.3 — Jade profundo
 
 O gerador do Aquário seleciona na criação da cena a composição de água de `src/water/jade.glsl` e a iluminação complementar de `src/fish/jade.glsl`. Ambas usam os dados de superfície, peixes e sombras do motor de Shu Ding. A simulação e a cópia original permanecem intactas.
+
+## Etapa 3.4 — Troca de tema
+
+`tools/adaptar.py` acrescenta `setJade` à cena adaptada. O motor guarda os dois pares de programas gráficos em `progs`, incluindo ambos na limpeza original. Para redesenhar na pausa, reutiliza os dados e contagens do quadro anterior com intervalo zero e suspende o consumo de perturbações. A cópia original não foi alterada.

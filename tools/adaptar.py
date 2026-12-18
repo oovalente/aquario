@@ -260,6 +260,30 @@ silver = (fish_dir / 'jade.glsl').read_text(encoding='utf8')
 prefix = replace_once(prefix, 'NQ=`#version', 'NQ=(jade)=>`#version')
 prefix = replace_once(prefix, 'fish:VJ(J,IQ,NQ)', 'fish:VJ(J,IQ,NQ(this.params.jade))')
 prefix = replace_once(prefix, lighting, lighting.rstrip()[:-1] + '${jade?`' + silver + '`:""}}\n')
+# Os programas alternativos pertencem ao mesmo conjunto liberado por destroy().
+anchor = 'this.progs={simStep:'
+prefix = replace_once(prefix, anchor, """this.progs={
+  otherFish:VJ(J,IQ,NQ(!this.params.jade)),
+  otherComposite:VJ(J,HJ,LQ(this.overlay,!this.params.jade)),
+  simStep:""")
+prefix = replace_once(prefix, 'while(this.drops.length)', 'while(!redraw && this.drops.length)')
+prefix = replace_once(prefix, 'render(J,$,Y,K,V,G,M=0,j,R=0,X,q=0){',
+                      'render(J,$,Y,K,V,G,M=0,j,R=0,X,q=0,redraw=false){')
+body = replace_once(body, 'XJ=null,qJ=null,$J=', 'lastCounts=null,XJ=null,qJ=null,$J=')
+anchor = 'j.render(FJ,TJ,PJ,U,O,F,H,T,B,I,v)'
+body = replace_once(body, anchor, 'lastCounts=[O,H,B,v],'+anchor)
+body = replace_once(body, 'let o={mode:V,', """let o={mode:V,
+setJade(value) {
+  if (!jJ || j.params.jade === value) return;
+  const programs = j.progs;
+  [programs.fish, programs.otherFish] = [programs.otherFish, programs.fish];
+  [programs.composite, programs.otherComposite] = [programs.otherComposite, programs.composite];
+  j.params.jade = value;
+  if (pausedAt !== null && lastCounts) {
+    const [fish,bubbles,plants,pellets] = lastCounts;
+    j.render(FJ,TJ,0,U,fish,F,bubbles,T,plants,I,pellets,true);
+  }
+},""")
 target = root / 'adaptado/underwater.js'
 generated = (prefix + 'function uQ(J={}){' + clock + body).encode()
 if args.check:

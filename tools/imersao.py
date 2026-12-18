@@ -1,10 +1,18 @@
 """Verifica o lago imersivo no Chrome com servidor local em 8765."""
+from io import BytesIO
+from PIL import Image, ImageChops
 from playwright.sync_api import sync_playwright
 
 
 def probe(route):
     response = route.fetch()
     code = response.text().replace('let o={mode:V,', '''
+    const canvas = M, gl = j.gl
+    window.snapshot = () => ({
+      same: canvas === document.querySelector('canvas') && gl === j.gl,
+      time: FJ, water: TJ, accumulated: j.simAcc, drops: j.drops.slice(),
+      fish: Array.from(U), pellets: Array.from(I), impacts: ZJ.slice()
+    })
     window.portions = []
     window.impacts = 0
     const push = ZJ.push.bind(ZJ)
@@ -24,7 +32,18 @@ with sync_playwright() as pw:
         page.route('**/adaptado/underwater.js', probe)
         page.goto('http://127.0.0.1:8765/' + path)
         assert page.evaluate('document.querySelector("img").naturalWidth > 0')
-        assert not page.locator('button,h1,iframe').count()
+        assert not page.locator('button:not(#tema),h1,iframe').count()
+        assert page.locator('#tema').is_visible()
+        def switch():
+            if touch:
+                page.tap('#tema')
+            else:
+                page.keyboard.press('t')
+        original = page.evaluate('document.querySelector("img").currentSrc')
+        switch()
+        page.wait_for_function('src => document.querySelector("img").currentSrc !== src && document.querySelector("img").naturalWidth > 0', arg=original)
+        assert len(page.frames) == 1
+        switch()
         assert page.evaluate('document.documentElement.scrollHeight === innerHeight')
         if touch:
             page.touchscreen.tap(200, 200)
@@ -49,13 +68,33 @@ with sync_playwright() as pw:
                 page.mouse.up()
             assert frame.evaluate('window.impacts') == 0
             assert frame.evaluate('portions') == [[145, 311, 5]], frame.evaluate('portions')
+        switch()
+        assert frame.evaluate('snapshot().same && portions.length === 1')
+        assert page.inner_text('#estado') == 'Em execução'
+        page.keyboard.press('a')
+        page.keyboard.press('Enter')
+        frame.evaluate('new Promise(resolve=>requestAnimationFrame(()=>resolve(true)))')
         if touch:
             page.tap('#pausa')
         else:
             page.keyboard.press('Space')
         assert page.inner_text('#estado') == 'Pausado'
+        frozen = frame.evaluate('snapshot()')
+        assert frozen['same'] and any(frozen['pellets'])
+        canvas = frame.locator('canvas').first
+        before = canvas.screenshot()
+        switch()
+        assert frame.evaluate('snapshot()') == frozen
+        assert page.inner_text('#estado') == 'Pausado'
+        assert before != canvas.screenshot()
+        switch()
+        assert frame.evaluate('snapshot()') == frozen
+        returned = canvas.screenshot()
+        diff = ImageChops.difference(Image.open(BytesIO(before)), Image.open(BytesIO(returned)))
+        print(diff.getextrema(),diff.getbbox())
+        assert all(high <= 1 for low,high in diff.getextrema())
         page.mouse.click(100, 100)
-        assert frame.evaluate('portions.length') == 1
+        assert frame.evaluate('portions.length') == 2
         page.keyboard.press('Space')
         page.keyboard.press('Enter')
         assert frame.evaluate('portions.at(-1)') == [560, 320, 5]

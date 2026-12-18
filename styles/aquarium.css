@@ -19,3 +19,9 @@ img { object-fit:contain; user-select:none; pointer-events:none }
 @media (any-pointer:coarse) {
   #alternar, #pausa { pointer-events:auto; touch-action:manipulation }
 }
+#tema {
+  pointer-events:auto; touch-action:manipulation; cursor:pointer;
+  color:inherit; font:inherit; letter-spacing:inherit; text-shadow:inherit;
+  padding:13px 0; background:none; border:0;
+}
+#tema:focus-visible { outline:2px solid currentColor; outline-offset:2px }
