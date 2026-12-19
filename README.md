@@ -2,6 +2,8 @@
 
 Experiência web de um ambiente aquático visto de cima, inspirada no trabalho de [Shu Ding](https://shud.in/): peixes com nado orgânico, água interativa, iluminação e sombras.
 
+**Etapa 4 em planejamento.** Veja as [quatro pranchas editoriais](docs/direcao-artistica.md#página-editorial-e-aquário-ativo) e o [plano de sobreposição](docs/interacoes-controles.md#plano). A página editorial ainda não foi implementada.
+
 **Etapa 4.1 — [Diagnóstico das interações](docs/interacoes-controles.md).** Revisão dos controles, alimentação nas bordas, foco e alvos de toque. Sem mudanças na experiência.
 
 **Etapa 3.5 — [Validação de água, iluminação e temas](docs/evidencias/etapa-3-5/README.md).** Os ensaios locais de 30 s com 49 peixes atingiram 60 FPS nos dois temas. A meta em celular físico permanece aberta.

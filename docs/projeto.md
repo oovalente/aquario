@@ -199,7 +199,7 @@ Estados previstos: `estático`, `carregando`, `executando`, `pausado` e `erro`. 
 
 | Evento | Resposta esperada |
 | --- | --- |
-| Abrir com movimento normal | Carregar somente na experiência e iniciar quando a cena estiver disponível e visível. |
+| Abrir com movimento normal | Exibir a página editorial em repouso e aguardar ativação explícita. |
 | Abrir com movimento reduzido | Manter composição estática; oferecer ativação explícita. |
 | Pausar manualmente | Congelar simulação e desenho contínuo, preservando a cena. |
 | Ocultar aba ou sair da área visível | Suspender atividade sem apagar a escolha de pausa. |
@@ -249,6 +249,7 @@ Parar e recriar o motor não equivale automaticamente a pausar: pode perder posi
 | D-31 | Reutilizar duas Kohaku e uma Sanke e manter os 35 prateados em um único cardume. | Etapas 2.4.1-B a D em 17/12/2026. | A variedade atual atende à direção artística. Reutilizar os cinco modelos evita ampliar a codificação gráfica e mantém as regras de nado. |
 | D-32 | Confirmar D-17 e usar Branco liso como nome do modo claro. | 17/12/2026, encerramento da Etapa 2. | O usuário confirmou a base uniforme #FFFFFF. Marfim permanece como referência histórica de composição. |
 | D-33 | Usar T e o nome do tema no rodapé para alternar entre Branco liso e Jade profundo. | Etapa 3.4 em 17/12/2026. | Manter os dois conjuntos de programas gráficos no mesmo contexto permite trocar a luz sem recriar a população nem retomar uma pausa. |
+| D-34 | Abrir com página editorial e ativar o lago sobre o conteúdo com W. T e o único botão no alto à direita substituem o controle de tema no rodapé de D-33. | Planejamento de 19/12/2026, [Etapa 4](interacoes-controles.md#plano). | Preservar a identidade do portfólio e a descoberta da página submersa. Manter navegação, seleção e troca de tema independentes da animação. Refração do HTML é opcional. |
 
 Alternativas consideradas: Canvas 2D facilita um protótipo simples, mas exigiria outra abordagem para os efeitos visados; Three.js pode ajudar numa futura cena 3D, mas não é necessário para usar o motor atual; sprites desenhados quadro a quadro facilitam direção de arte, mas mudam o método de deformação e iluminação. Reavaliar somente com uma necessidade concreta.
 

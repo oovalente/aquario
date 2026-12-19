@@ -78,7 +78,7 @@ Ficam fora da primeira versão: contas, backend, banco de dados, sincronização
 | RF-03 | Animar o nado de forma orgânica. | Peixes alternam impulso e deslizamento; corpo e cauda acompanham curvas; não giram rigidamente no próprio eixo nem atravessam limites por erro. |
 | RF-04 | Manter comportamentos individuais. | Peixes podem explorar, desacelerar, buscar comida e reagir a perturbações, com retorno à exploração. |
 | RF-05 | Produzir ondulações interativas. | Arrastar na área da cena gera um rastro contínuo; toque ou clique gera uma perturbação localizada, sem acionar links adjacentes. |
-| RF-06 | Oferecer alimentação. | Um botão “Alimentar” deposita uma pequena porção em área válida. Carpas próximas buscam alimento e depois voltam a explorar. Partículas são consumidas ou expiram. |
+| RF-06 | Oferecer alimentação. | Clique ou toque em área livre deposita cinco grãos em área válida. Enter alimenta no centro. Selecionar texto, navegar e trocar o tema não soltam comida. Carpas próximas buscam alimento e depois voltam a explorar. Partículas são consumidas ou expiram. |
 | RF-07 | Limitar partículas e interações acumuladas. | Acionamentos repetidos não criam crescimento ilimitado de comida, ondas ou objetos. |
 | RF-08 | Permitir pausar e continuar. | A pausa congela simulação e efeitos; o controle mostra o estado atual. Continuar não causa saltos por tempo acumulado. |
 | RF-09 | Permitir reiniciar. | A composição retorna ao estado inicial sem duplicar eventos, canvas ou ciclos de animação. A pausa manual é preservada. |
@@ -87,6 +87,7 @@ Ficam fora da primeira versão: contas, backend, banco de dados, sincronização
 | RF-12 | Respeitar visibilidade e preferência de movimento. | Aba oculta ou cena fora da tela suspende o trabalho contínuo. O retorno só retoma se a pessoa não pausou. Movimento reduzido inicia com cena estática e permite ativação explícita. |
 | RF-13 | Exibir 8 carpas, 6 Blue Tangs e 35 pequenos prateados. | Conferir os 49 indivíduos ao iniciar, reiniciar e trocar de tema. É possível acompanhar cada carpa pelo padrão e pelo ritmo de nado e distinguir os seis Blue Tangs pelo corpo azul e cauda amarela. Os prateados mantêm distância entre si, mudam de direção em grupo, se dispersam com uma perturbação próxima e voltam a se agrupar. |
 | RF-14 | Alternar Branco liso e Jade profundo por controle acessível. | No claro, a água é incolor sobre branco liso (`#FFFFFF`), sem textura mineral, gradiente ou tom jade. No escuro, o jade mantém o cardume visível. A troca preserva indivíduos, trajetórias, comida, ondas e pausa. Ao trocar com a cena pausada, os peixes ficam nas mesmas posições. |
+| RF-15 | Sobrepor o lago à página editorial após ativação explícita. | Abrir sem animais ou animação. W ativa peixes, sombras e água sobre o conteúdo e encerra mantendo tema e posição de leitura. O único botão visível é o de tema. A página permanece navegável e o texto selecionável. |
 
 ## 7. Requisitos de interação e acessibilidade
 
@@ -127,7 +128,7 @@ Testar nas versões disponíveis no momento da validação de Chrome/Edge e Fire
 | Capacidade disponível | Comportamento esperado |
 | --- | --- |
 | WebGL2 e recursos necessários | Cena interativa com qualidade compatível com o dispositivo. |
-| WebGL2 indisponível, contexto recusado ou falha de shader | Imagem estática, descrição e controles de navegação preservados. |
+| WebGL2 indisponível, contexto recusado ou falha de shader | Página editorial estática, descrição e navegação preservadas. |
 | Movimento reduzido | Composição estática inicial; ativação somente por escolha explícita. |
 | HTML-in-Canvas indisponível | Experiência essencial continua funcionando; refração de HTML fica indisponível. |
 | JavaScript indisponível | Apresentação textual, imagem e links permanecem no HTML. |
@@ -142,7 +143,7 @@ HTML-in-Canvas será detectado por capacidade na execução, se a fase experimen
 | 1 — Prova de integração | Motor isolado, revisão e autoria registradas | Medir custo inicial, repetir início e encerramento, identificar adaptações para pausa, população, alimentação e temas. |
 | 2 — Movimento | Carpas, Blue Tangs e cardume prateado em vista superior | Verificar curvas, limites, identificação individual e reagrupamento com uma perturbação de teste. |
 | 3 — Água, luz e temas | Uma simulação com duas aparências | Comparar ondas, sombras e padrões de luz nos dois modos. Trocar o tema em movimento e em pausa sem reiniciar o mundo. |
-| 4 — Interação | Alimentar, agitar água, pausar, continuar, reiniciar e mudar o tema | Exercitar os controles por mouse, toque e teclado. Verificar que a página continua navegável. |
+| 4 — Interação | [Página editorial e sobreposição](interacoes-controles.md#plano), alimentação, ondas, pausa, reinício e tema | Exercitar os controles por mouse, toque e teclado. Verificar que a página continua navegável. |
 | 5 — Validação da V1 | Desktop, celular, alternativas estáticas e navegação | Verificar requisitos essenciais, movimento reduzido e falhas gráficas. Medir os dois temas e registrar limitações. |
 | 6 — Case | Evidências, texto e links | Toda afirmação de resultado tem suporte registrado. |
 | 7 — Pesquisa opcional | Refração de HTML e efeito ampliado | Sem bloquear a conclusão da primeira versão. |

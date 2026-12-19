@@ -4,7 +4,28 @@ Em 16/12/2026, foi escolhido um lago ornamental visto de cima, minimalista e nat
 
 Na Etapa 2.1, o fundo do lago claro passou a branco puro (#fff), sem textura marfim. A prancha Marfim continua como referência de composição.
 
-## Referências conceituais definitivas
+## Página editorial e Aquário ativo
+
+Direção definida em 19/12/2026 para a [Etapa 4](interacoes-controles.md#plano). As quatro imagens são estudos gerados com IA. Representam a experiência desejada. A aplicação atual ainda abre com a imagem estática do lago.
+
+| Estado | Branco monocromático | Jade profundo |
+| --- | --- | --- |
+| Página em repouso | [![Página branca, marca V, título Aquário e guia de atalhos](conceitos/editorial-branco-repouso.png)](conceitos/editorial-branco-repouso.png) | [![Página jade com texto claro e ícone de sol](conceitos/editorial-jade-repouso.png)](conceitos/editorial-jade-repouso.png) |
+| Aquário ativo | [![Carpas sobre o parágrafo e o tutorial sob água incolor](conceitos/editorial-branco-ativo.png)](conceitos/editorial-branco-ativo.png) | [![Mesma composição sob água jade com reflexos e sombras](conceitos/editorial-jade-ativo.png)](conceitos/editorial-jade-ativo.png) |
+
+### Página em repouso
+
+Ao abrir, mostrar apenas a página editorial. Usar a identidade do Design System 3.0 do portfólio Valentim como ponto de partida. À esquerda, alinhar a marca V recortada, um filete vertical de 1 px e uma coluna curta com título, apresentação em primeira pessoa, crédito a Shu Ding, link de retorno ao portfólio e guia de atalhos. Preservar espaço livre à direita. Usar Space Grotesk para o título, Inter para leitura e IBM Plex Mono para comandos. Marca, fontes e redação das imagens são aproximações.
+
+No claro, usar fundo branco puro e interface em preto e escala de cinza. No escuro, fundo jade uniforme com texto claro. No alto à direita, mostrar apenas o botão de tema, com lua ou sol e nome acessível. O tutorial faz parte do texto. Sem barra fixa de ações, peixes, folhas, ondas ou sombras em repouso.
+
+### A página como fundo do lago
+
+W ativa a água sobre toda a janela sem deslocar o conteúdo. Do fundo para a superfície, a ordem visual é página editorial, sombras projetadas, peixes e plantas, luz e ondulações. Peixes coloridos podem encobrir palavras momentaneamente, inclusive sobre o título e os atalhos. Evitar zonas de desvio e transparência artificial dos animais sobre a coluna. Manter o HTML selecionável e o link e o tema utilizáveis.
+
+A refração suave das letras é uma intenção artística sujeita à prova de viabilidade. A experiência essencial deve funcionar com texto estável sob a água. As imagens exageram o porte das carpas e as sombras. Preservar os 49 peixes e a calibração da Etapa 3 como referência inicial. Encerrar com W restaura a leitura sem perder tema ou posição. Trocar o tema em repouso mantém a página parada.
+
+## Referências anteriores do lago
 
 As duas imagens foram geradas durante o planejamento para orientar a futura implementação. Elas mostram o mesmo enquadramento e a mesma disposição dos animais para facilitar a comparação de luz e cor. A [captura atual](../assets/populacao.png) registra os 49 peixes no fundo branco.
 
@@ -20,7 +41,7 @@ O jade profundo ocupa toda a água, com margens mais escuras e luz difusa no cen
 
 ![As mesmas carpas e o cardume sobre jade profundo, com sombras densas e linhas de luz esverdeadas nas ondulações.](conceitos/jade-profundo.png)
 
-Na futura troca de tema, preservar a posição e o movimento de cada animal enquanto mudam a luz e as cores do ambiente.
+Na troca de tema, preservar a posição e o movimento de cada animal enquanto mudam a luz e as cores do ambiente.
 
 ## Composição
 

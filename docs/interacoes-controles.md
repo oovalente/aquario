@@ -31,9 +31,29 @@ Quando o foco está no controle de tema, Enter e Espaço ativam esse controle. O
 
 Com o [servidor local](../README.md) na porta 8765, executar `python tools/imersao.py` e `python tools/destino_alimento.py`. Passaram as duas entradas com mouse e toque emulado, incluindo redimensionamento, pausa e troca de tema. O segundo script acompanha os grãos até consumo, expiração ou saída. Os testes adicionais de foco, tamanho, cancelamento, clique sob o rodapé e contagem inicial foram sondagens temporárias no navegador. Para repetir, medir os elementos com `getBoundingClientRect()`, consultar `document.elementFromPoint` e observar as chamadas a `D.feed` como em imersao.py. Para a contagem inicial, inspecionar `pond.pellets` logo após `pond.feed` no ensaio de destino.
 
-### Sequência proposta, ainda sem implementação
+<a id="plano"></a>
+## Planejamento revisado em 19/12/2026
 
-- **4.2** — Alimentação e gestos. Priorizar distribuição nas bordas e impedir porções acidentais ao usar o rodapé. Conferir cantos e preservar a porção de cinco grãos.
-- **4.3** — Atalhos e experiência imersiva. Definir reinício e instruções discretas. Manter W para encerrar.
-- **4.4** — Toque e acessibilidade. Resolver foco, dimensões e equivalência de ações sem painel permanente.
-- **4.5** — Repetir os cenários nos dois temas e registrar limitações antes da validação da V1.
+A [composição editorial](direcao-artistica.md#página-editorial-e-aquário-ativo) substitui a proposta de manter as instruções no rodapé. O diagnóstico acima descreve a versão existente. As etapas seguintes estão planejadas, ainda sem implementação.
+
+### 4.2 — Composição editorial e identidade visual
+
+Preparar a página nos dois temas com marca, título, texto, link, atalhos e um único botão visível para trocar o tema. Validar enquadramento, legibilidade e ausência de animação ou imagem do lago na abertura. Mudar a paleta sem iniciar a cena.
+
+### 4.3 — Sobreposição do Aquário
+
+- **4.3.1 — Peixes e sombras.** Com W, cobrir toda a página mantendo a posição de leitura. Verificar passagens sobre letras e marca. Estudar como revelar o HTML sob a composição opaca atual do Jade. Encerrar deve devolver a mesma página.
+- **4.3.2 — Água e iluminação.** Estender ondas, reflexos e cáusticas à área editorial. Conferir a neutralidade do branco, o contraste no Jade e a continuidade do nado e da pausa ao trocar de tema.
+- **4.3.3 — Estudo da refração.** Avaliar captura do HTML, suporte, alinhamento, custo e seleção de texto. HTML-in-Canvas continua experimental. Garantir sobreposição com HTML estável quando a refração estiver indisponível.
+
+### 4.4 — Atalhos, gestos e alimentação
+
+Preservar W, Espaço, A, Enter e T. Alimentar com cinco grãos por clique ou toque em área livre. Permitir ondas sobre a coluna sem alimentar durante seleção, arraste, navegação ou troca de tema. Revisar distribuição nas margens e cantos. Distinguir encerramento de reinício com pausa preservada (RF-09). R e H continuam sugestões sem decisão.
+
+### 4.5 — Responsividade e acessibilidade
+
+Definir como iniciar, pausar e encerrar sem teclado físico, respeitando a proposta de botão único. Validar descoberta dos comandos, foco, leitura assistiva, contraste, áreas de toque, zoom de 200%, rolagem, movimento reduzido e retorno à página editorial se WebGL2 falhar. Nenhum gesto móvel novo foi escolhido.
+
+### 4.6 — Validação conjunta
+
+Comparar os quatro estados com as pranchas em telas largas e estreitas. Repetir as regressões de população, ondas, alimentação, pausa e temas. Testar seleção, links, cliques acidentais, encerramento e restauração da posição de leitura. Registrar desempenho e limitações antes da validação da V1.

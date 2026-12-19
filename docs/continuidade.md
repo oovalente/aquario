@@ -4,6 +4,8 @@
 
 ## Estado atual
 
+**Planejamento editorial de 19/12/2026.** Salvas [quatro imagens conceituais](direcao-artistica.md#página-editorial-e-aquário-ativo) em Branco e Jade, em repouso e com o lago sobre o conteúdo. PNGs conferidos com os originais, todos em 1774 × 887. A [sequência revisada](interacoes-controles.md#plano) começa pela página editorial em 4.2. A sobreposição entra em 4.3 e a alimentação nas bordas passa para 4.4. A ativação sem teclado físico segue em aberto. Aplicação e motor inalterados.
+
 **Etapa 4.1 diagnosticada em 19/12/2026.** [Controles, evidências e pendências](interacoes-controles.md). Passaram imersão e destino do alimento. As sondagens confirmaram alimentação acidental sob o rodapé, 21 de 60 grãos inicialmente fora nas bordas, alvos estreitos e ausência de reinício com pausa preservada. Somente documentação atualizada.
 
 **Etapa 3.5 validada localmente em 17/12/2026.** [Relatório, capturas e tempos brutos](evidencias/etapa-3-5/README.md). Ambos os temas atingiram 60 FPS no desktop. A troca preservou os 49 peixes, ondas, alimento e pausa, inclusive com retorno de aba oculta. As regressões passaram após isolar no teste de imersão o realce de toque do navegador. Aplicação e motor intactos. Faltam validação visual pelo usuário, celular real e outro motor de navegador.
@@ -82,7 +84,7 @@ O vídeo foi examinado visualmente por amostragem. Não foi analisado o áudio. 
 | Motor de referência | Original preservado e adaptação local testada no Chrome. |
 | Tecnologia | HTML/CSS, módulos JavaScript e WebGL2 propostos; sem framework escolhido. |
 | Backend | Fora do escopo inicial. |
-| HTML-in-Canvas | Experimental, posterior à cena independente. |
+| HTML-in-Canvas | Estudo opcional em 4.3.3, sem bloquear a V1. |
 | Identidade visual | Lago ornamental minimalista e naturalista com carpas e pequenos cardumes. A [direção artística](direcao-artistica.md) reúne os conceitos definitivos de Branco liso (água incolor) e Jade profundo. A cena tem 49 peixes. A calibração gráfica permanece aberta. |
 | Publicação e URL da demo | Não definidas. Criar o repositório não publica uma aplicação. |
 | Portfólio | Case existente continua conceitual; publicação editorial futura. |
