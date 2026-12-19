@@ -7,8 +7,8 @@
 <main>
   <div id="lago" data-lago="jade"></div>
   <article id="editorial" aria-labelledby="titulo">
-    <svg class="marca" role="img" aria-label="Valentim" viewBox="0 0 400 400">
-      <path fill="currentColor" fill-rule="evenodd" d="M0 0H400V400H0ZM80 107H146L200 223L254 107H320V173L254 293H146L80 173Z"/>
+    <svg class="marca" role="img" aria-label="Valentim" viewBox="0 0 240 186">
+      <path fill="currentColor" d="M0 0H66L120 116L174 0H240V66L174 186H66L0 66Z"/>
     </svg>
     <header>
       <h1 id="titulo">Aquário</h1>
@@ -22,9 +22,6 @@
         <dt><kbd>W</kbd></dt><dd>Iniciar ou encerrar</dd>
         <dt><kbd>Espaço</kbd></dt><dd>Pausar ou continuar</dd>
         <dt>Clique</dt><dd>Alimentar os peixes</dd>
-        <dt>Arraste</dt><dd>Criar ondas</dd>
-        <dt><kbd>A</kbd></dt><dd>Agitar a água</dd>
-        <dt><kbd>T</kbd></dt><dd>Trocar de tema</dd>
       </dl>
       <p class="sr">Enter alimenta no centro do lago.</p>
     </section>
@@ -36,6 +33,7 @@
       <circle cx="12" cy="12" r="5"/>
       <path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2.2 2.2m11.6 11.6L20 20M4 20l2.2-2.2M17.8 6.2 20 4"/>
     </svg>
+    <span id="destino"></span>
   </button>
   <output id="estado" class="sr"></output>
   <div id="aviso"></div>

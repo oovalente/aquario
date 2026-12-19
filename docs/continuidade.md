@@ -4,6 +4,8 @@
 
 ## Estado atual
 
+**Refinamento editorial de 19/12/2026.** V isolado acima do título, parágrafos integrais, botão com nome do tema de destino e [guia vertical](interacoes-controles.md#refinamento) restrito a W, Espaço e Clique. A, T, Enter e arraste continuam disponíveis. Passaram os testes editorial e de sobreposição no Chrome. O guia termina em 402 px na janela de 1436 × 830 e 435 px na de 1920 × 911. Sem alterações na simulação ou na refração.
+
 **Etapa 4.3.2 implementada localmente em 19/12/2026.** [Água editorial, capturas e validação](interacoes-controles.md#agua-editorial). O relevo da simulação modula sombras, cáusticas e reflexos sobre o HTML nos dois temas. O Jade ganha luz central apenas com a cena ativa. Os dados de desenho de peixes e grãos coincidiram nas amostras com c2666ee. Passaram os testes de água, sobreposição, imersão, temas, página editorial, abas e gerador. Falta avaliação em celular real. Sem refração das letras.
 
 **Etapa 4.3.1 enviada em c2666ee em 19/12/2026.** [Capturas e validação](interacoes-controles.md#peixes). W preserva o artigo e mostra peixes e sombras sobre o HTML. Seleção, link, troca de tema e alimentação em área livre verificados no Chrome. A composição editorial usa fundo transparente e mantém o motor original intacto. Refração permanece opcional em 4.3.3.

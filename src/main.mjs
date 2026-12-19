@@ -11,6 +11,7 @@ function render(next) {
   const jade = byId('lago').dataset.lago === 'jade'
   const label = jade ? 'Ativar Branco liso' : 'Ativar Jade profundo'
   theme.setAttribute('aria-label', label)
+  byId('destino').textContent = jade ? 'Claro' : 'Jade'
   theme.title = label + ' (T)'
   document.title = jade ? 'Aquário · Jade profundo' : 'Aquário'
   byId('estado').textContent = status

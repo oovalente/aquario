@@ -15,7 +15,7 @@ Direção definida em 19/12/2026 para a [Etapa 4](interacoes-controles.md#plano)
 
 ### Página em repouso
 
-Ao abrir, mostrar apenas a página editorial. Usar a identidade do Design System 3.0 do portfólio Valentim como ponto de partida. À esquerda, alinhar a marca V recortada, um filete vertical de 1 px e uma coluna curta com título, apresentação em primeira pessoa, crédito a Shu Ding, link de retorno ao portfólio e guia de atalhos. Preservar espaço livre à direita. Usar Space Grotesk para o título, Inter para leitura e IBM Plex Mono para comandos. Marca, fontes e redação das imagens são aproximações.
+Ao abrir, mostrar apenas a página editorial. Usar a identidade do Design System 3.0 do portfólio Valentim como ponto de partida. À esquerda, alinhar a marca V recortada, um filete vertical de 1 px e uma coluna curta com título, apresentação em primeira pessoa, crédito a Shu Ding, link de retorno ao portfólio e guia de atalhos. Preservar espaço livre à direita. No refinamento de 19/12/2026, usar o V isolado acima do título, Inter 18 px seminegrito no título, Inter 16 px nos parágrafos e IBM Plex Mono nas teclas. O guia mostra W, Espaço e Clique em três linhas, com as descrições alinhadas. No claro, usar #292929 para título e marca e #494949 para texto. O botão contornado combina o ícone e o nome do tema de destino. Marca, fontes e redação das imagens são aproximações.
 
 No claro, usar fundo branco puro e interface em preto e escala de cinza. No escuro, fundo jade uniforme com texto claro. No alto à direita, mostrar apenas o botão de tema, com lua ou sol e nome acessível. O tutorial faz parte do texto. Sem barra fixa de ações, peixes, folhas, ondas ou sombras em repouso.
 

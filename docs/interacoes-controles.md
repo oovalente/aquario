@@ -48,6 +48,16 @@ Implementada em 19/12/2026. A marca, apresentação, link local e guia em HTML p
 
 Em Chrome, `python tools/editorial.py` verificou os dois temas em 1774, 1000, 390 e 320 px de largura, fontes locais, ausência de rolagem horizontal e de carregamento do lago em repouso. Na revisão 8f13a74, W ocultava o artigo. A 4.3.1 substituiu esse comportamento. Ao encerrar, a posição de leitura é mantida. Passaram imersão, troca entre abas reais e validação de temas, inclusive a alternativa editorial sem WebGL2. O teste de imersão usa W e Espaço também na emulação de toque. O antigo rodapé foi removido. O acesso ao lago sem teclado ainda precisa de definição na 4.5.
 
+<a id="refinamento"></a>
+#### Refinamento editorial de 19/12/2026
+
+O V isolado aparece acima do título. O botão indica o tema de destino. Os dois parágrafos permanecem integrais. O guia apresenta W, Espaço e Clique em linhas sucessivas. A, T, Enter e arraste continuam disponíveis. O teste editorial verifica o alinhamento vertical em seis larguras nos dois temas. O conteúdo termina em 402 px na janela de 1436 × 830 e 435 px na de 1920 × 911.
+
+| Tema | Desktop | Desktop amplo | Retrato |
+| --- | --- | --- | --- |
+| Branco | [1436](evidencias/refinamento-editorial/claro-1436.png) | [1920](evidencias/refinamento-editorial/claro-1920.png) | [390](evidencias/refinamento-editorial/claro-390.png) |
+| Jade | [1436](evidencias/refinamento-editorial/jade-1436.png) | [1920](evidencias/refinamento-editorial/jade-1920.png) | [390](evidencias/refinamento-editorial/jade-390.png) |
+
 ### 4.3 — Sobreposição do Aquário
 
 <a id="peixes"></a>
