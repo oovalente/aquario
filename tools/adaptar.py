@@ -251,11 +251,14 @@ anchor = 'Q.uniform1f(F.u.uShadow,0)'
 prefix = replace_once(prefix, anchor, anchor + ',Q.uniform1f(F.u.uLakeLight,W.clearWater)')
 # Selecionar a composição uma única vez, ao compilar a cena.
 jade = (root.parents[1] / 'src/water/jade.glsl').read_text(encoding='utf8')
-prefix = replace_once(prefix, 'LQ=(J)=>', 'LQ=(J,jade)=>')
-prefix = replace_once(prefix, 'LQ(this.overlay)', 'LQ(this.overlay,this.params.jade)')
+prefix = replace_once(prefix, 'LQ=(J)=>', 'LQ=(J,jade,editorial)=>')
+prefix = replace_once(prefix, 'LQ(this.overlay)', 'LQ(this.overlay,this.params.jade,this.params.editorial)')
 anchor = '${J?`\n  // Overlay mode:'
 prefix = replace_once(prefix, anchor, '${J&&jade?`\n' + jade + '`:J?`\n  // Overlay mode:')
-body = replace_once(body, 'let $={...SQ};', 'let $={...SQ,jade:J.jade===true};')
+body = replace_once(body, 'let $={...SQ};', 'let $={...SQ,jade:J.jade===true,editorial:J.editorial===true};')
+# 4.3.1: camada transparente somente na página editorial.
+editorial = (root.parents[1] / 'src/water/editorial.glsl').read_text(encoding='utf8')
+prefix = replace_once(prefix, '${J&&jade?`', '${J&&editorial?`' + editorial + '`:J&&jade?`')
 silver = (fish_dir / 'jade.glsl').read_text(encoding='utf8')
 prefix = replace_once(prefix, 'NQ=`#version', 'NQ=(jade)=>`#version')
 prefix = replace_once(prefix, 'fish:VJ(J,IQ,NQ)', 'fish:VJ(J,IQ,NQ(this.params.jade))')
@@ -264,7 +267,7 @@ prefix = replace_once(prefix, lighting, lighting.rstrip()[:-1] + '${jade?`' + si
 anchor = 'this.progs={simStep:'
 prefix = replace_once(prefix, anchor, """this.progs={
   otherFish:VJ(J,IQ,NQ(!this.params.jade)),
-  otherComposite:VJ(J,HJ,LQ(this.overlay,!this.params.jade)),
+  otherComposite:VJ(J,HJ,LQ(this.overlay,!this.params.jade,this.params.editorial)),
   simStep:""")
 prefix = replace_once(prefix, 'while(this.drops.length)', 'while(!redraw && this.drops.length)')
 prefix = replace_once(prefix, 'render(J,$,Y,K,V,G,M=0,j,R=0,X,q=0){',
@@ -279,7 +282,8 @@ setJade(value) {
   [programs.fish, programs.otherFish] = [programs.otherFish, programs.fish];
   [programs.composite, programs.otherComposite] = [programs.otherComposite, programs.composite];
   j.params.jade = value;
-  if (pausedAt !== null && lastCounts) {
+  // O fundo editorial muda imediatamente, inclusive se a pausa vier antes do próximo quadro.
+  if ((pausedAt !== null || j.params.editorial) && lastCounts) {
     const [fish,bubbles,plants,pellets] = lastCounts;
     j.render(FJ,TJ,0,U,fish,F,bubbles,T,plants,I,pellets,true);
   }

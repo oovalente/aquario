@@ -15,8 +15,6 @@ function render(next) {
   document.title = jade ? 'Aquário · Jade profundo' : 'Aquário'
   byId('estado').textContent = status
   byId('aviso').textContent = message || (active && !ready ? status : '')
-  // A cena atual continua em tela inteira até a integração editorial.
-  byId('editorial').inert = ready
   document.body.classList.toggle('em-cena', ready)
 }
 
@@ -41,23 +39,30 @@ function keydown(event) {
   if (key === 'a') scene.splash()
 }
 
-function bindInput(win) {
-  // O foco passa ao documento da cena depois do primeiro clique.
-  win.addEventListener('keydown', keydown, true)
+function bindInput(win, signal) {
+  // O HTML recebe os gestos reais. O motor acompanha o ponteiro em coordenadas da janela.
+  const options = { signal, passive: true }
+  const freeArea = target => !target.closest('header, section, .marca, button, a, #aviso')
   let down
-  win.addEventListener('pointerdown', event => {
-    // Substitui a alimentação contínua do motor por uma porção por clique.
-    event.stopImmediatePropagation()
-    down = state.running && event.isPrimary && event.button === 0 ? event : null
-  }, true)
-  win.addEventListener('pointermove', event => {
+  window.addEventListener('pointerdown', event => {
+    down = freeArea(event.target) && state.running && event.isPrimary && event.button === 0 ? event : null
+  }, options)
+  window.addEventListener('pointermove', event => {
     if (down && Math.hypot(event.clientX - down.clientX, event.clientY - down.clientY) > 10) down = null
-  }, true)
-  win.addEventListener('pointercancel', () => { down = null }, true)
-  win.addEventListener('click', event => {
-    if (down && event.button === 0) scene.feed(event.clientX, event.clientY)
+    if (state.running) win.dispatchEvent(new win.PointerEvent('pointermove', event))
+  }, options)
+  document.documentElement.addEventListener('pointerleave', event => {
+    // No toque, pointerleave pode anteceder o clique da mesma interação.
+    if (event.pointerType === 'mouse') down = null
+    win.document.documentElement.dispatchEvent(new win.PointerEvent('pointerleave'))
+  }, options)
+  window.addEventListener('pointercancel', () => { down = null }, options)
+  window.addEventListener('click', event => {
+    if (down && event.button === 0 && freeArea(event.target)) {
+      scene.feed(event.clientX, event.clientY)
+    }
     down = null
-  }, true)
+  }, options)
 }
 
 window.addEventListener('keydown', keydown)

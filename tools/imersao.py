@@ -50,41 +50,40 @@ with sync_playwright() as pw:
         page.wait_for_function("document.querySelector('#estado').textContent==='Em execução'")
         frame = page.frames[1]
         background = frame.evaluate('getComputedStyle(document.body).backgroundColor')
-        assert background == ('rgb(4, 41, 34)' if path else 'rgb(255, 255, 255)')
+        assert background == 'rgba(0, 0, 0, 0)'
         assert frame.evaluate('portions.length') == 0
         for w, h in [(390, 844), (1120, 640)]:
             page.set_viewport_size(dict(width=w, height=h))
             frame.wait_for_function(f'innerWidth==={w} && innerHeight==={h}')
             frame.evaluate('portions.length=0')
             if touch:
-                page.touchscreen.tap(145, 311)
+                page.touchscreen.tap(w-50, h-50)
             else:
-                page.mouse.click(145, 311, delay=700)
-                page.mouse.move(55, 100)
+                page.mouse.click(w-50, h-50, delay=700)
+                page.mouse.move(w-140, h-115)
                 page.mouse.down()
-                page.mouse.move(255, 240, steps=4)
+                page.mouse.move(w-80, h-88, steps=4)
                 page.mouse.up()
             assert frame.evaluate('window.impacts') == 0
-            assert frame.evaluate('portions') == [[145, 311, 5]], frame.evaluate('portions')
+            assert frame.evaluate('portions') == [[w-50, h-50, 5]], frame.evaluate('portions')
         switch()
         assert frame.evaluate('snapshot().same && portions.length === 1')
         assert page.inner_text('#estado') == 'Em execução'
         page.keyboard.press('a')
         page.keyboard.press('Enter')
-        frame.evaluate('new Promise(resolve=>requestAnimationFrame(()=>resolve(true)))')
+        frame.wait_for_function('portions.length === 2 && snapshot().pellets.some(Boolean)')
         page.keyboard.press('Space')
         assert page.inner_text('#estado') == 'Pausado'
         frozen = frame.evaluate('snapshot()')
         assert frozen['same'] and any(frozen['pellets'])
-        canvas = frame.locator('canvas').first
-        before = canvas.screenshot()
+        before = page.screenshot()
         switch()
         assert frame.evaluate('snapshot()') == frozen
         assert page.inner_text('#estado') == 'Pausado'
-        assert before != canvas.screenshot()
+        assert before != page.screenshot()
         switch()
         assert frame.evaluate('snapshot()') == frozen
-        returned = canvas.screenshot()
+        returned = page.screenshot()
         diff = ImageChops.difference(Image.open(BytesIO(before)), Image.open(BytesIO(returned)))
         print(diff.getextrema(),diff.getbbox())
         assert all(high <= 1 for low,high in diff.getextrema())

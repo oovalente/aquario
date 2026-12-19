@@ -73,11 +73,9 @@ dd { margin: 0 }
 :focus-visible { outline: 2px solid currentColor; outline-offset: 5px }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
 #aviso:not(:empty) { margin: 1em var(--side); font-size: 1rem }
-#lago iframe { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; visibility: hidden }
-.em-cena { overflow: hidden }
-.em-cena #editorial { visibility: hidden }
+#lago iframe { color-scheme: light; position: fixed; inset: 0; width: 100%; height: 100%; border: 0; visibility: hidden; pointer-events: none; z-index: 1 }
 .em-cena #lago iframe { visibility: visible }
-.em-cena #tema { position: fixed }
+.em-cena #tema { z-index: 2 }
 @media (max-width: 680px) {
   body { --side: 20px; --top: 24px; --inset: 0px; --mark: 44px }
   #editorial { margin: var(--top) var(--side) 40px; grid-template-columns: minmax(0, 1fr); row-gap: 32px }

@@ -33,7 +33,7 @@ def compare(page, code, label, empty=False, jade=False, feeding=False, swap=Fals
       window.ms=1000
       Math.random=()=>(seed=(1664525*seed+1013904223)>>>0)/4294967296
       const scene = empty ? {population:[],plants:0,bubbles:0} : {population:createPopulation()}
-      window.lake=mod.start({mode:'overlay',...scene,clearWater:1,jade,maxDpr:1})
+      window.lake=mod.start({mode:'overlay',...scene,clearWater:1,jade,editorial:swap,maxDpr:1})
       window.advance=(start,end)=>{
         for(let i=start;i<=end;i++){
           window.ms=1000+i*1000/60
@@ -110,7 +110,7 @@ with sync_playwright() as pw:
                 delta = np.abs(images[0].astype(int) - images[1]).max(axis=2)
                 print(phase, 'água isolada', np.count_nonzero(delta), 'máximo', delta.max())
                 assert delta.max() <= 1 and np.count_nonzero(delta) <= delta.size / 10000, phase
-        reference = check_output(['git','show','9954d1f:'+engine]).decode()
+        reference = check_output(['git','show','8f13a74:'+engine]).decode()
         steady, _ = compare(page,reference,'fixo',feeding=True)
         switched, _ = compare(page,updated,'alternado',feeding=True,swap=True)
         assert any(steady[1]) and steady == switched, 'Divergência na troca durante nado e alimentação'

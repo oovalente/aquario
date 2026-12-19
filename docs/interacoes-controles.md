@@ -34,7 +34,7 @@ Com o [servidor local](../README.md) na porta 8765, executar `python tools/imers
 <a id="plano"></a>
 ## Planejamento revisado em 19/12/2026
 
-A [composição editorial](direcao-artistica.md#página-editorial-e-aquário-ativo) substitui a proposta de manter as instruções no rodapé. O diagnóstico acima descreve a versão existente. A página em repouso foi implementada em 4.2. As etapas de 4.3 a 4.6 continuam planejadas.
+A [composição editorial](direcao-artistica.md#página-editorial-e-aquário-ativo) substitui a proposta de manter as instruções no rodapé. O diagnóstico acima descreve a versão existente. A página em repouso foi implementada em 4.2. A sobreposição começou em 4.3.1. As etapas de 4.3.2 a 4.6 continuam planejadas.
 
 <a id="editorial"></a>
 ### 4.2 — Composição editorial e identidade visual
@@ -46,11 +46,23 @@ Implementada em 19/12/2026. A marca, apresentação, link local e guia em HTML p
 | 1774 × 887 | [Desktop](evidencias/editorial/claro-1774.png) | [Desktop](evidencias/editorial/jade-1774.png) |
 | 390 × 844 | [Retrato](evidencias/editorial/claro-390.png) | [Retrato](evidencias/editorial/jade-390.png) |
 
-Em Chrome, `python tools/editorial.py` verificou os dois temas em 1774, 1000, 390 e 320 px de largura, fontes locais, ausência de rolagem horizontal e de carregamento do lago em repouso. Com W a cena existente ocupa a janela e o artigo fica oculto e inerte. Ao encerrar, a posição de leitura é mantida. Passaram imersão, troca entre abas reais e validação de temas, inclusive a alternativa editorial sem WebGL2. O teste de imersão usa W e Espaço também na emulação de toque. O antigo rodapé foi removido. O acesso ao lago sem teclado ainda precisa de definição na 4.5.
+Em Chrome, `python tools/editorial.py` verificou os dois temas em 1774, 1000, 390 e 320 px de largura, fontes locais, ausência de rolagem horizontal e de carregamento do lago em repouso. Na revisão 8f13a74, W ocultava o artigo. A 4.3.1 substituiu esse comportamento. Ao encerrar, a posição de leitura é mantida. Passaram imersão, troca entre abas reais e validação de temas, inclusive a alternativa editorial sem WebGL2. O teste de imersão usa W e Espaço também na emulação de toque. O antigo rodapé foi removido. O acesso ao lago sem teclado ainda precisa de definição na 4.5.
 
 ### 4.3 — Sobreposição do Aquário
 
-- **4.3.1 — Peixes e sombras.** Com W, cobrir toda a página mantendo a posição de leitura. Verificar passagens sobre letras e marca. Estudar como revelar o HTML sob a composição opaca atual do Jade. Encerrar deve devolver a mesma página.
+<a id="peixes"></a>
+#### 4.3.1 — Peixes e sombras sobre o conteúdo
+
+Implementada localmente em 19/12/2026. Compare o mesmo instante em [Branco liso](evidencias/sobreposicao/claro.png) e [Jade profundo](evidencias/sobreposicao/jade.png). A página fornece o fundo. O [programa gráfico editorial](../src/water/editorial.glsl) desenha os animais, plantas e grãos e usa a sombra calculada pelo motor para escurecer o que está abaixo. A intensidade é menor no branco. A água continua simulada internamente. Nesta composição intermediária, a superfície visível permanece uniforme fora dos objetos e sombras. O laboratório mantém a composição anterior.
+
+O navegador entrega cliques e seleção ao HTML. A janela repassa ao motor o movimento do ponteiro e alimenta somente fora do cabeçalho, guia, marca, link, avisos e botão. Encerrar remove os ouvintes dessa execução. O botão fica acima da camada gráfica. Ao trocar o tema, a cena redesenha o último quadro com tempo zero para evitar cores antigas se a pausa chegar imediatamente.
+
+No Chrome local, `python tools/sobreposicao.py` verificou a posição do cabeçalho, visibilidade do texto e dos animais, seleção real por arraste, coordenadas do ponteiro, acionamento do link com navegação interceptada e alimentação em área livre. Também alternou e pausou no mesmo turno. A comparação usa a mediana da diferença de pixels e a preservação dos glifos, pois a área das sombras varia com o nado. A inspeção visual das capturas complementa a medição.
+
+Passaram os testes de página editorial, imersão com mouse e toque emulado, temas, indisponibilidade de WebGL2 e suspensão por aba. O ensaio de ondas compara o desenho dos peixes e dos grãos com 8f13a74 nos quadros 24, 48, 75 e 240 de duas resoluções, incluindo alimento, impacto e quatro trocas. A avaliação em celular físico permanece pendente.
+
+#### Próximas etapas
+
 - **4.3.2 — Água e iluminação.** Estender ondas, reflexos e cáusticas à área editorial. Conferir a neutralidade do branco, o contraste no Jade e a continuidade do nado e da pausa ao trocar de tema.
 - **4.3.3 — Estudo da refração.** Avaliar captura do HTML, suporte, alinhamento, custo e seleção de texto. HTML-in-Canvas continua experimental. Garantir sobreposição com HTML estável quando a refração estiver indisponível.
 

@@ -2,7 +2,9 @@
 
 Experiência web de um ambiente aquático visto de cima, inspirada no trabalho de [Shu Ding](https://shud.in/): peixes com nado orgânico, água interativa, iluminação e sombras.
 
-**Etapa 4.2 — Página editorial implementada.** Veja as [quatro pranchas editoriais](docs/direcao-artistica.md#página-editorial-e-aquário-ativo) e o [plano de sobreposição](docs/interacoes-controles.md#plano). W abre o lago em tela inteira e volta ao texto. A sobreposição fica para 4.3.
+**Etapa 4.3.1 — [Peixes e sombras sobre o conteúdo](docs/interacoes-controles.md#peixes).** Pressione W para ativar a camada transparente. O texto continua selecionável. Clique em área livre para alimentar. Ondas luminosas e reflexos sobre a página ficam para 4.3.2.
+
+**Etapa 4.2 — Página editorial implementada.** Veja as [quatro pranchas editoriais](docs/direcao-artistica.md#página-editorial-e-aquário-ativo) e o [plano de sobreposição](docs/interacoes-controles.md#plano). A página permanece estática até a ativação.
 
 **Etapa 4.1 — [Diagnóstico das interações](docs/interacoes-controles.md).** Revisão dos controles, alimentação nas bordas, foco e alvos de toque. Sem mudanças na experiência.
 
@@ -65,7 +67,7 @@ A página usa módulos JavaScript, instruções em HTML e uma cena WebGL2 em ifr
 
 Abra este repositório como projeto no Codex e envie:
 
-> Leia AGENTS.md e os documentos indicados aqui. Retome por docs/continuidade.md. Não avance à Etapa 4.3 sem pedido explícito.
+> Leia AGENTS.md e os documentos indicados aqui. Retome por docs/continuidade.md. Não avance à Etapa 4.3.2 sem pedido explícito.
 
 A conversa anterior não precisa estar disponível: as decisões relevantes devem permanecer nos arquivos. Ao terminar cada etapa futura, atualizar o documento de continuidade com o que foi feito, como foi verificado e o próximo passo.
 
@@ -77,7 +79,7 @@ Na raiz do repositório, com Python 3, execute:
 python -m http.server 8765 --bind 127.0.0.1
 ```
 
-Abra [o Aquário](http://127.0.0.1:8765/). A página abre em repouso, com apresentação e guia de atalhos. **W** inicia ou encerra, **Espaço** pausa ou retoma, **Enter** alimenta no centro e **A** agita a água. Um clique ou toque solta cinco grãos naquele ponto. Arraste para criar rastros. Nesta versão intermediária, iniciar, pausar e encerrar requerem teclado. O acesso sem teclado será tratado na 4.5.
+Abra [o Aquário](http://127.0.0.1:8765/). A página abre em repouso, com apresentação e guia de atalhos. **W** inicia ou encerra, **Espaço** pausa ou retoma, **Enter** alimenta no centro e **A** agita a água. Um clique ou toque em área livre solta cinco grãos naquele ponto. O ponteiro continua agindo na simulação. Nesta versão intermediária, iniciar, pausar e encerrar requerem teclado. O acesso sem teclado será tratado na 4.5.
 
 O link de retorno aponta provisoriamente para [o portfólio local](http://127.0.0.1:4173/). Para servi-lo a partir da pasta do Aquário, execute em outro terminal `python -m http.server 4173 --bind 127.0.0.1 --directory ../valentim-portfolio`.
 
@@ -97,6 +99,7 @@ python tools/comparar_carpas.py --butterfly
 python tools/harmonia.py
 python tools/comparar_carpas.py
 python tools/editorial.py
+python tools/sobreposicao.py
 python tools/imersao.py
 python tools/susto.py
 python tools/alimentacao.py

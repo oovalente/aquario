@@ -3,6 +3,8 @@ export function mount(container, interactive, population, ready, fail, bindInput
   const frame = document.createElement('iframe')
   frame.title = 'Lago interativo visto de cima'
   frame.src = 'cena.html'
+  const editorial = container.hasAttribute('data-lago')
+  const inputs = new AbortController()
   let engine
   const timer = setTimeout(fail, 12000)
   frame.onload = () => {
@@ -15,10 +17,13 @@ export function mount(container, interactive, population, ready, fail, bindInput
         if (!fish.id || ids.has(fish.id)) throw new Error('Identificador de peixe inválido ou duplicado')
         ids.add(fish.id)
       }
-      bindInput?.(win)
+      bindInput?.(win, inputs.signal)
       const jade = container.dataset.lago === 'jade'
-      if (jade) win.document.body.style.background = '#042922'
-      engine = win.motor.start({ mode: 'overlay', clearWater: 1, jade, fish: population.length, population, maxDpr: 1, interactive })
+      if (editorial) {
+        frame.tabIndex = -1
+        win.document.body.style.background = 'transparent'
+      }
+      engine = win.motor.start({ mode: 'overlay', clearWater: 1, jade, editorial, fish: population.length, population, maxDpr: 1, interactive })
       const canvas = frame.contentDocument.querySelector('canvas')
       canvas.addEventListener('webglcontextlost', fail, { once:true })
       new win.MutationObserver(() => {
@@ -34,7 +39,6 @@ export function mount(container, interactive, population, ready, fail, bindInput
   return {
     setJade(jade) {
       engine.setJade(jade)
-      frame.contentDocument.body.style.background = jade ? '#042922' : ''
     },
     pause: () => engine.pause(),
     resume: () => engine.resume(),
@@ -42,6 +46,7 @@ export function mount(container, interactive, population, ready, fail, bindInput
     splash: () => engine.splash(frame.clientWidth / 2, frame.clientHeight / 2),
     stop() {
       clearTimeout(timer)
+      inputs.abort()
       frame.onload = null
       // A transição do motor pode adiar a destruição do contexto.
       try {

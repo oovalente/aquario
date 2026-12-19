@@ -73,3 +73,7 @@ O gerador do Aquário seleciona na criação da cena a composição de água de 
 ## Etapa 3.4 — Troca de tema
 
 `tools/adaptar.py` acrescenta `setJade` à cena adaptada. O motor guarda os dois pares de programas gráficos em `progs`, incluindo ambos na limpeza original. Para redesenhar na pausa, reutiliza os dados e contagens do quadro anterior com intervalo zero e suspende o consumo de perturbações. A cópia original não foi alterada.
+
+## Etapa 4.3.1 — Sobreposição editorial
+
+O gerador seleciona `src/water/editorial.glsl` com a opção `editorial` em modo overlay. Reutiliza as texturas de animais e plantas e o fator de sombra de Shu Ding. A página fornece o fundo nos dois temas. Ao alternar, reapresenta o último quadro sem avanço de tempo nem consumo de perturbações. A simulação, os modelos de peixe e a cópia original permanecem intactos.

@@ -6,7 +6,7 @@ Na Etapa 2.1, o fundo do lago claro passou a branco puro (#fff), sem textura mar
 
 ## Página editorial e Aquário ativo
 
-Direção definida em 19/12/2026 para a [Etapa 4](interacoes-controles.md#plano). As quatro imagens são estudos gerados com IA. Representam a experiência desejada. A Etapa 4.2 implementou os dois estados de repouso. Ver [capturas reais](interacoes-controles.md#editorial). A sobreposição continua planejada.
+Direção definida em 19/12/2026 para a [Etapa 4](interacoes-controles.md#plano). As quatro imagens são estudos gerados com IA. Representam a experiência desejada. A Etapa 4.2 implementou os dois estados de repouso. Ver [capturas reais](interacoes-controles.md#editorial). A [Etapa 4.3.1](interacoes-controles.md#peixes) acrescentou peixes e sombras sobre o texto. A iluminação da água sobre a página e a refração continuam planejadas.
 
 | Estado | Branco monocromático | Jade profundo |
 | --- | --- | --- |

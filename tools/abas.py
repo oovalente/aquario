@@ -24,8 +24,7 @@ document.addEventListener('visibilitychange', () => {
     if (themes && document.hidden) click('tema')
     const event = [document.visibilityState,state()]
     if (themes) {
-      const doc = document.querySelector('iframe').contentDocument
-      event.push(getComputedStyle(doc.body).backgroundColor)
+      event.push(getComputedStyle(document.body).backgroundColor)
     }
     events.push(event)
   })
