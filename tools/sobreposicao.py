@@ -1,4 +1,4 @@
-"""Etapa 4.3.1. Verificar o lago transparente e a interação com o documento."""
+"""Etapa 4.3.2. Verificar o lago transparente e a interação com o documento."""
 from pathlib import Path
 from io import BytesIO
 import numpy as np
@@ -52,7 +52,9 @@ with sync_playwright() as pw:
         delta = abs(active-base).max(axis=2)
         # Fundo preservado, animais visíveis sobre a coluna e sobre a área livre.
         print(name, 'mediana da diferença por pixel', np.median(delta))
-        assert np.median(delta) <= 2
+        # A água ativa deve modular o fundo nas duas regiões sem encobrir a página.
+        for area in (delta[80:520,160:620], delta[:,650:]):
+            assert 1 <= np.median(area) <= 22
         # Verificar os glifos, sem depender da área ocupada pelas sombras móveis.
         ink = base[:,:,0] < 60 if name == 'claro' else base[:,:,0] > 200
         assert (delta[ink] < 35).mean() > 0.65

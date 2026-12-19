@@ -34,7 +34,7 @@ Com o [servidor local](../README.md) na porta 8765, executar `python tools/imers
 <a id="plano"></a>
 ## Planejamento revisado em 19/12/2026
 
-A [composição editorial](direcao-artistica.md#página-editorial-e-aquário-ativo) substitui a proposta de manter as instruções no rodapé. O diagnóstico acima descreve a versão existente. A página em repouso foi implementada em 4.2. A sobreposição começou em 4.3.1. As etapas de 4.3.2 a 4.6 continuam planejadas.
+A [composição editorial](direcao-artistica.md#página-editorial-e-aquário-ativo) substitui a proposta de manter as instruções no rodapé. O diagnóstico acima descreve a versão existente. A página em repouso foi implementada em 4.2. A sobreposição começou em 4.3.1. A iluminação da superfície entrou em 4.3.2. As etapas de 4.3.3 a 4.6 continuam planejadas.
 
 <a id="editorial"></a>
 ### 4.2 — Composição editorial e identidade visual
@@ -53,7 +53,7 @@ Em Chrome, `python tools/editorial.py` verificou os dois temas em 1774, 1000, 39
 <a id="peixes"></a>
 #### 4.3.1 — Peixes e sombras sobre o conteúdo
 
-Implementada localmente em 19/12/2026. Compare o mesmo instante em [Branco liso](evidencias/sobreposicao/claro.png) e [Jade profundo](evidencias/sobreposicao/jade.png). A página fornece o fundo. O [programa gráfico editorial](../src/water/editorial.glsl) desenha os animais, plantas e grãos e usa a sombra calculada pelo motor para escurecer o que está abaixo. A intensidade é menor no branco. A água continua simulada internamente. Nesta composição intermediária, a superfície visível permanece uniforme fora dos objetos e sombras. O laboratório mantém a composição anterior.
+Implementada localmente em 19/12/2026. Compare o mesmo instante em [Branco liso](evidencias/sobreposicao/claro.png) e [Jade profundo](evidencias/sobreposicao/jade.png). A página fornece o fundo. O [programa gráfico editorial](../src/water/editorial.glsl) desenha os animais, plantas e grãos e usa a sombra calculada pelo motor para escurecer o que está abaixo. A intensidade é menor no branco. A água continua simulada internamente. Na revisão c2666ee, a superfície visível permanece uniforme fora dos objetos e sombras. O laboratório mantém a composição anterior.
 
 O navegador entrega cliques e seleção ao HTML. A janela repassa ao motor o movimento do ponteiro e alimenta somente fora do cabeçalho, guia, marca, link, avisos e botão. Encerrar remove os ouvintes dessa execução. O botão fica acima da camada gráfica. Ao trocar o tema, a cena redesenha o último quadro com tempo zero para evitar cores antigas se a pausa chegar imediatamente.
 
@@ -61,9 +61,24 @@ No Chrome local, `python tools/sobreposicao.py` verificou a posição do cabeça
 
 Passaram os testes de página editorial, imersão com mouse e toque emulado, temas, indisponibilidade de WebGL2 e suspensão por aba. O ensaio de ondas compara o desenho dos peixes e dos grãos com 8f13a74 nos quadros 24, 48, 75 e 240 de duas resoluções, incluindo alimento, impacto e quatro trocas. A avaliação em celular físico permanece pendente.
 
+<a id="agua-editorial"></a>
+#### 4.3.2 — Água e iluminação sobre a página
+
+Implementada localmente em 19/12/2026. Capturas reais de 1000 × 700 no Chrome, com semente 19 e relógio controlado. Cada linha mostra o mesmo quadro nos dois temas.
+
+| Cena | Branco liso | Jade profundo |
+| --- | --- | --- |
+| Quadro 24, sem gesto | [Calma](evidencias/agua-editorial/claro-calma.png) | [Calma](evidencias/agua-editorial/jade-calma.png) |
+| Quadro 56, após A e movimento sobre o texto | [Onda](evidencias/agua-editorial/claro-onda.png) | [Onda](evidencias/agua-editorial/jade-onda.png) |
+
+A [composição editorial](../src/water/editorial.glsl) reaproveita a inclinação da superfície, a concentração de luz e os reflexos calculados pelo motor. No branco, a face menos iluminada dá contraste à crista sem tingir o fundo. No Jade, o CSS mantém a luz central atrás do HTML enquanto o lago está ativo. A camada WebGL acrescenta luz esverdeada e penumbra. O brilho diminui sobre os peixes e as folhas. O texto mantém posição e seleção, sem captura nem distorção.
+
+- `python tools/agua_editorial.py` repete o ensaio sem animais, plantas ou bolhas. Entre os quadros 24 e 56, a cor mudou mais de dois níveis em pelo menos um canal em 45,1% dos pixels de letras selecionados no claro e 85,6% no Jade. A seleção usa o canal vermelho da página sem água na região de x 160–619 e y 80–509, abaixo de 60 no claro e acima de 200 no Jade. Isso mede a incidência da luz, sem certificar contraste ou leitura.
+- `python tools/sobreposicao.py` passou a verificar variação de fundo na coluna e na área livre em vez de exigir fundo quase imóvel. Mantém as verificações de glifos, pausa, retorno, seleção, link, alimentação e tema.
+- `python tools/ondas.py` comparou c2666ee em tema fixo com a versão atual sob quatro trocas, com alimento e impacto em ambas. Os dados de desenho dos 49 peixes e dos grãos coincidiram nos quadros 24, 48, 75 e 240 em 1000 × 600 e 390 × 844. O teste de imersão passou com mouse e toque emulado nas duas páginas. Também passaram página editorial, temas, abas e reprodução do gerador. Desempenho em celular físico segue pendente.
+
 #### Próximas etapas
 
-- **4.3.2 — Água e iluminação.** Estender ondas, reflexos e cáusticas à área editorial. Conferir a neutralidade do branco, o contraste no Jade e a continuidade do nado e da pausa ao trocar de tema.
 - **4.3.3 — Estudo da refração.** Avaliar captura do HTML, suporte, alinhamento, custo e seleção de texto. HTML-in-Canvas continua experimental. Garantir sobreposição com HTML estável quando a refração estiver indisponível.
 
 ### 4.4 — Atalhos, gestos e alimentação

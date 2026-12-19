@@ -2,7 +2,9 @@
 
 Experiência web de um ambiente aquático visto de cima, inspirada no trabalho de [Shu Ding](https://shud.in/): peixes com nado orgânico, água interativa, iluminação e sombras.
 
-**Etapa 4.3.1 — [Peixes e sombras sobre o conteúdo](docs/interacoes-controles.md#peixes).** Pressione W para ativar a camada transparente. O texto continua selecionável. Clique em área livre para alimentar. Ondas luminosas e reflexos sobre a página ficam para 4.3.2.
+**Etapa 4.3.2 — [Água e luz sobre a página](docs/interacoes-controles.md#agua-editorial).** Com W ativo, mova o ponteiro sobre os parágrafos ou pressione A para ver as ondas. A luz atravessa o conteúdo. As letras permanecem no lugar.
+
+**Etapa 4.3.1 — [Peixes e sombras sobre o conteúdo](docs/interacoes-controles.md#peixes).** Pressione W para ativar a camada transparente. O texto continua selecionável. Clique em área livre para alimentar.
 
 **Etapa 4.2 — Página editorial implementada.** Veja as [quatro pranchas editoriais](docs/direcao-artistica.md#página-editorial-e-aquário-ativo) e o [plano de sobreposição](docs/interacoes-controles.md#plano). A página permanece estática até a ativação.
 
@@ -12,7 +14,7 @@ Experiência web de um ambiente aquático visto de cima, inspirada no trabalho d
 
 **Etapa 3.4 — [Troca de tema](docs/agua-luz-temas.md#troca).** Use **T** ou selecione a lua ou o sol no alto à direita. Funciona em repouso, em movimento e durante a pausa. A página inicial abre no branco e `jade.html` abre no Jade. Encerrar com W mantém a escolha até recarregar a página.
 
-**Etapa 3.3 — [Jade profundo](docs/agua-luz-temas.md#jade).** Abra [a prévia escura](http://127.0.0.1:8765/jade.html) com o servidor local ativo. W inicia ou encerra. A página inicial continua branca. Para gerar as três imagens de repouso do Jade, execute `python tools/tangs.py --capturar --jade`. A comparação em `python tools/ondas.py` também requer o commit local `83915ee`.
+**Etapa 3.3 — [Jade profundo](docs/agua-luz-temas.md#jade).** Abra [a prévia escura](http://127.0.0.1:8765/jade.html) com o servidor local ativo. W inicia ou encerra. A página inicial continua branca. Para gerar as três imagens de repouso do Jade, execute `python tools/tangs.py --capturar --jade`. A comparação em `python tools/ondas.py` também requer os commits locais `83915ee` e `c2666ee`.
 
 **Etapa 3.2 — [Luz e sombras](docs/agua-luz-temas.md#luz).** O lago usa luz lateral nos flancos e preserva a sombra projetada sobre o branco. A cena de repouso também foi atualizada.
 
@@ -67,7 +69,7 @@ A página usa módulos JavaScript, instruções em HTML e uma cena WebGL2 em ifr
 
 Abra este repositório como projeto no Codex e envie:
 
-> Leia AGENTS.md e os documentos indicados aqui. Retome por docs/continuidade.md. Não avance à Etapa 4.3.2 sem pedido explícito.
+> Leia AGENTS.md e os documentos indicados aqui. Retome por docs/continuidade.md. Não avance à Etapa 4.3.3 sem pedido explícito.
 
 A conversa anterior não precisa estar disponível: as decisões relevantes devem permanecer nos arquivos. Ao terminar cada etapa futura, atualizar o documento de continuidade com o que foi feito, como foi verificado e o próximo passo.
 
@@ -100,6 +102,7 @@ python tools/harmonia.py
 python tools/comparar_carpas.py
 python tools/editorial.py
 python tools/sobreposicao.py
+python tools/agua_editorial.py
 python tools/imersao.py
 python tools/susto.py
 python tools/alimentacao.py

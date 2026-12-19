@@ -4,7 +4,9 @@
 
 ## Estado atual
 
-**Etapa 4.3.1 implementada localmente em 19/12/2026.** [Capturas e validação](interacoes-controles.md#peixes). W preserva o artigo e mostra peixes e sombras sobre o HTML. Seleção, link, troca de tema e alimentação em área livre verificados no Chrome. A composição editorial usa fundo transparente e mantém o motor original intacto. Ondas e reflexos sobre a página aguardam 4.3.2. Refração permanece opcional em 4.3.3.
+**Etapa 4.3.2 implementada localmente em 19/12/2026.** [Água editorial, capturas e validação](interacoes-controles.md#agua-editorial). O relevo da simulação modula sombras, cáusticas e reflexos sobre o HTML nos dois temas. O Jade ganha luz central apenas com a cena ativa. Os dados de desenho de peixes e grãos coincidiram nas amostras com c2666ee. Passaram os testes de água, sobreposição, imersão, temas, página editorial, abas e gerador. Falta avaliação em celular real. Sem refração das letras.
+
+**Etapa 4.3.1 enviada em c2666ee em 19/12/2026.** [Capturas e validação](interacoes-controles.md#peixes). W preserva o artigo e mostra peixes e sombras sobre o HTML. Seleção, link, troca de tema e alimentação em área livre verificados no Chrome. A composição editorial usa fundo transparente e mantém o motor original intacto. Refração permanece opcional em 4.3.3.
 
 **Etapa 4.2 enviada em 8f13a74 em 19/12/2026.** [Página editorial, capturas e testes](interacoes-controles.md#editorial). Repouso branco ou jade com marca, apresentação, atalhos e botão de tema. Link temporário para o portfólio local em 4173. W mostra a cena existente e oculta o artigo. Sem sobreposição. Abertura e pausa ainda exigem teclado. Motor preservado.
 
@@ -95,7 +97,7 @@ O vídeo foi examinado visualmente por amostragem. Não foi analisado o áudio. 
 
 ## Próximo passo
 
-Avaliar as capturas e medir em celular físico. Aguardar autorização para iniciar a Etapa 4.3.2. Manter como pendências de validação o comportamento dos grãos nas bordas e a experiência imersiva em telas e dispositivos reais. Revisar a leitura dos véus sobre branco, inclusive perto das bordas. Permanecem em aberto toque e rolagem em celular, outro motor de navegador, sessões prolongadas e medição de memória gráfica.
+Avaliar as capturas e medir em celular físico. Aguardar autorização para iniciar a Etapa 4.3.3. Manter como pendências de validação o comportamento dos grãos nas bordas e a experiência imersiva em telas e dispositivos reais. Revisar a leitura dos véus sobre branco, inclusive perto das bordas. Permanecem em aberto toque e rolagem em celular, outro motor de navegador, sessões prolongadas e medição de memória gráfica.
 
 A execução e os testes estão no [README](../README.md).
 

@@ -77,3 +77,7 @@ O gerador do Aquário seleciona na criação da cena a composição de água de 
 ## Etapa 4.3.1 — Sobreposição editorial
 
 O gerador seleciona `src/water/editorial.glsl` com a opção `editorial` em modo overlay. Reutiliza as texturas de animais e plantas e o fator de sombra de Shu Ding. A página fornece o fundo nos dois temas. Ao alternar, reapresenta o último quadro sem avanço de tempo nem consumo de perturbações. A simulação, os modelos de peixe e a cópia original permanecem intactos.
+
+## Etapa 4.3.2 — Luz da superfície sobre a página
+
+O trecho local `src/water/editorial.glsl` combina inclinação, cáusticas e reflexos do motor de Shu Ding com a camada transparente de 4.3.1. A alteração se limita à composição editorial. O gerador reproduz a cópia adaptada. A simulação e a cópia original permanecem intactas.
