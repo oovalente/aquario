@@ -101,6 +101,7 @@ python tools/comparar_carpas.py --butterfly
 python tools/harmonia.py
 python tools/comparar_carpas.py
 python tools/editorial.py
+python tools/captura_html.py  # prova isolada, requer HTML-in-Canvas
 python tools/sobreposicao.py
 python tools/agua_editorial.py
 python tools/imersao.py

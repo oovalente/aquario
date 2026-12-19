@@ -4,6 +4,8 @@
 
 ## Estado atual
 
+**4.3.3-B em 19/12/2026.** [Prova isolada de captura](interacoes-controles.md#captura-html) validada no Chrome nos dois temas. O teste de sobreposição também passou. O produto segue em Overlay. Próximo passo sob autorização é avaliar a integração em 4.3.3-C.
+
 **Refinamento editorial de 19/12/2026.** V isolado acima do título, parágrafos integrais, botão com nome do tema de destino e [guia vertical](interacoes-controles.md#refinamento) restrito a W, Espaço e Clique. A, T, Enter e arraste continuam disponíveis. Passaram os testes editorial e de sobreposição no Chrome. O guia termina em 402 px na janela de 1436 × 830 e 435 px na de 1920 × 911. Sem alterações na simulação ou na refração.
 
 **Etapa 4.3.2 implementada localmente em 19/12/2026.** [Água editorial, capturas e validação](interacoes-controles.md#agua-editorial). O relevo da simulação modula sombras, cáusticas e reflexos sobre o HTML nos dois temas. O Jade ganha luz central apenas com a cena ativa. Os dados de desenho de peixes e grãos coincidiram nas amostras com c2666ee. Passaram os testes de água, sobreposição, imersão, temas, página editorial, abas e gerador. Falta avaliação em celular real. Sem refração das letras.

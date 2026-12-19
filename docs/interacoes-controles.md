@@ -34,7 +34,7 @@ Com o [servidor local](../README.md) na porta 8765, executar `python tools/imers
 <a id="plano"></a>
 ## Planejamento revisado em 19/12/2026
 
-A [composição editorial](direcao-artistica.md#página-editorial-e-aquário-ativo) substitui a proposta de manter as instruções no rodapé. O diagnóstico acima descreve a versão existente. A página em repouso foi implementada em 4.2. A sobreposição começou em 4.3.1. A iluminação da superfície entrou em 4.3.2. As etapas de 4.3.3 a 4.6 continuam planejadas.
+A [composição editorial](direcao-artistica.md#página-editorial-e-aquário-ativo) substitui a proposta de manter as instruções no rodapé. O diagnóstico acima descreve a versão existente. A página em repouso foi implementada em 4.2. A sobreposição começou em 4.3.1. A iluminação da superfície entrou em 4.3.2. A captura foi testada isoladamente em 4.3.3-B. A integração e as etapas 4.4 a 4.6 continuam planejadas.
 
 <a id="editorial"></a>
 ### 4.2 — Composição editorial e identidade visual
@@ -102,3 +102,17 @@ Definir como iniciar, pausar e encerrar sem teclado físico, respeitando a propo
 ### 4.6 — Validação conjunta
 
 Comparar os quatro estados com as pranchas em telas largas e estreitas. Repetir as regressões de população, ondas, alimentação, pausa e temas. Testar seleção, links, cliques acidentais, encerramento e restauração da posição de leitura. Registrar desempenho e limitações antes da validação da V1.
+
+<a id="captura-html"></a>
+### 4.3.3-B — Prova isolada de HTML-in-Canvas
+
+Em 19/12/2026, com o servidor local na porta 8765, rodamos `python tools/captura_html.py` no Chrome 159.0.8154.110, 1436 × 830, DPR 1. O teste abre cada página em repouso e importa o motor original de Shu Ding no documento principal da aba de teste. A cena Overlay do produto fica intacta. Sem suporte à API, o teste termina indicando que a captura não foi validada.
+
+1. Confirmamos que o elemento enviado a `texElementSubImage2D` continha o artigo e que o canvas WebGL2 continha o HTML real.
+2. Logo, título, parágrafos, link e comandos mantiveram a geometria. O botão absoluto desceu de 30 para 60 px. Aplicar `display: flow-root` ao main apenas no teste conteve a margem do artigo e recuperou todas as medidas originais.
+3. Uma onda em (340, 165) distorceu as letras nos dois temas. Há separação visível de cores. As capturas mostram os peixes e o acabamento do motor original. O instante da onda e as posições variam entre execuções.
+4. O arraste selecionou texto do primeiro parágrafo. A consulta ao WebGL retornou zero erros. Ao encerrar, aguardamos a restauração do DOM e confirmamos geometria, remoção do canvas e funcionamento do botão de tema.
+
+[Claro antes](evidencias/captura-html/claro-antes.png) · [Claro com onda](evidencias/captura-html/claro-onda.png) · [Jade antes](evidencias/captura-html/jade-antes.png) · [Jade com onda](evidencias/captura-html/jade-onda.png)
+
+O teste separado `python tools/sobreposicao.py` passou nos dois temas. Permanecem em aberto a integração com os 49 peixes, a precisão do clique durante a distorção, outros navegadores, telas menores e custo de renderização.
