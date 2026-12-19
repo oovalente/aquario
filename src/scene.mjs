@@ -47,10 +47,6 @@ export function createScene(container, update, bindInput) {
       const jade = container.dataset.lago !== 'jade'
       if (ready) scene.setJade(jade)
       container.dataset.lago = jade ? 'jade' : 'claro'
-      for (const image of container.querySelectorAll('source, img')) {
-        const attr = image.tagName === 'IMG' ? 'src' : 'srcset'
-        image.setAttribute(attr, image.getAttribute(attr).replace(/assets\/(jade|lago)-/, jade ? 'assets/jade-' : 'assets/lago-'))
-      }
       render()
     },
     togglePause() {

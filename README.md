@@ -2,13 +2,13 @@
 
 Experiência web de um ambiente aquático visto de cima, inspirada no trabalho de [Shu Ding](https://shud.in/): peixes com nado orgânico, água interativa, iluminação e sombras.
 
-**Etapa 4 em planejamento.** Veja as [quatro pranchas editoriais](docs/direcao-artistica.md#página-editorial-e-aquário-ativo) e o [plano de sobreposição](docs/interacoes-controles.md#plano). A página editorial ainda não foi implementada.
+**Etapa 4.2 — Página editorial implementada.** Veja as [quatro pranchas editoriais](docs/direcao-artistica.md#página-editorial-e-aquário-ativo) e o [plano de sobreposição](docs/interacoes-controles.md#plano). W abre o lago em tela inteira e volta ao texto. A sobreposição fica para 4.3.
 
 **Etapa 4.1 — [Diagnóstico das interações](docs/interacoes-controles.md).** Revisão dos controles, alimentação nas bordas, foco e alvos de toque. Sem mudanças na experiência.
 
 **Etapa 3.5 — [Validação de água, iluminação e temas](docs/evidencias/etapa-3-5/README.md).** Os ensaios locais de 30 s com 49 peixes atingiram 60 FPS nos dois temas. A meta em celular físico permanece aberta.
 
-**Etapa 3.4 — [Troca de tema](docs/agua-luz-temas.md#troca).** Use **T** ou selecione o nome do tema no rodapé. Funciona em repouso, em movimento e durante a pausa. A página inicial abre no branco e `jade.html` abre no Jade. Encerrar com W mantém a escolha até recarregar a página.
+**Etapa 3.4 — [Troca de tema](docs/agua-luz-temas.md#troca).** Use **T** ou selecione a lua ou o sol no alto à direita. Funciona em repouso, em movimento e durante a pausa. A página inicial abre no branco e `jade.html` abre no Jade. Encerrar com W mantém a escolha até recarregar a página.
 
 **Etapa 3.3 — [Jade profundo](docs/agua-luz-temas.md#jade).** Abra [a prévia escura](http://127.0.0.1:8765/jade.html) com o servidor local ativo. W inicia ou encerra. A página inicial continua branca. Para gerar as três imagens de repouso do Jade, execute `python tools/tangs.py --capturar --jade`. A comparação em `python tools/ondas.py` também requer o commit local `83915ee`.
 
@@ -65,7 +65,7 @@ A página usa módulos JavaScript, instruções em HTML e uma cena WebGL2 em ifr
 
 Abra este repositório como projeto no Codex e envie:
 
-> Leia AGENTS.md e os documentos indicados aqui. Retome por docs/continuidade.md. Não avance à Etapa 4.2 sem pedido explícito.
+> Leia AGENTS.md e os documentos indicados aqui. Retome por docs/continuidade.md. Não avance à Etapa 4.3 sem pedido explícito.
 
 A conversa anterior não precisa estar disponível: as decisões relevantes devem permanecer nos arquivos. Ao terminar cada etapa futura, atualizar o documento de continuidade com o que foi feito, como foi verificado e o próximo passo.
 
@@ -77,7 +77,9 @@ Na raiz do repositório, com Python 3, execute:
 python -m http.server 8765 --bind 127.0.0.1
 ```
 
-Abra [o Aquário](http://127.0.0.1:8765/). A cena ocupa a janela e começa em repouso. **W** inicia ou encerra, **Espaço** pausa ou retoma, **Enter** alimenta no centro e **A** agita a água. Um clique ou toque solta cinco grãos naquele ponto. Arraste para criar rastros. Em telas sensíveis ao toque, toque para iniciar e use o texto inferior para pausar, retomar ou encerrar.
+Abra [o Aquário](http://127.0.0.1:8765/). A página abre em repouso, com apresentação e guia de atalhos. **W** inicia ou encerra, **Espaço** pausa ou retoma, **Enter** alimenta no centro e **A** agita a água. Um clique ou toque solta cinco grãos naquele ponto. Arraste para criar rastros. Nesta versão intermediária, iniciar, pausar e encerrar requerem teclado. O acesso sem teclado será tratado na 4.5.
+
+O link de retorno aponta provisoriamente para [o portfólio local](http://127.0.0.1:4173/). Para servi-lo a partir da pasta do Aquário, execute em outro terminal `python -m http.server 4173 --bind 127.0.0.1 --directory ../valentim-portfolio`.
 
 O [laboratório](http://127.0.0.1:8765/laboratorio.html) conserva os controles da prova técnica e o gesto de manter pressionado. Use Ctrl+C no terminal para encerrar o servidor. A cena requer WebGL2. O navegador usa os arquivos locais sem build.
 
@@ -94,6 +96,7 @@ python tools/comparar_carpas.py --ogon
 python tools/comparar_carpas.py --butterfly
 python tools/harmonia.py
 python tools/comparar_carpas.py
+python tools/editorial.py
 python tools/imersao.py
 python tools/susto.py
 python tools/alimentacao.py

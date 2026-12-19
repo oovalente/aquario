@@ -30,3 +30,7 @@ O [relatório da prova](docs/evidencias/etapa-01.md) distingue as extensões loc
 ## Vídeo de inspiração
 
 Arquivo fornecido pelo usuário: `2026-12-15_16-12-18.mp4`, aproximadamente 25 segundos. A mídia não está incluída no repositório; o resumo da inspeção está nos documentos de requisitos e projeto.
+
+## Página editorial — Etapa 4.2
+
+[Portfólio Valentim, revisão d607134](https://github.com/oovalente/valentim-portfolio/tree/d607134). A marca usa o traçado de `assets/brand/v-block-cutout.svg` em cor corrente. A seta vem de `assets/icons/interface/arrow-up-right.svg`. Sol e lua foram desenhados para esta interface. As fontes TTF foram copiadas sem alterações de `assets/fonts` com os respectivos textos de licença [Inter](assets/fonts/inter/OFL.txt), [Space Grotesk](assets/fonts/space-grotesk/OFL.txt) e [IBM Plex Mono](assets/fonts/ibm-plex-mono/OFL.txt).

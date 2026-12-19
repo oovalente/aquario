@@ -14,9 +14,12 @@ script = b"""
 const wait = ms => new Promise(resolve => setTimeout(resolve,ms))
 const themes = THEMES
 const events = []
+let measuring = false
 const state = () => document.querySelector('#estado').textContent
+const key = key => window.dispatchEvent(new KeyboardEvent('keydown',{key}))
 const click = id => document.getElementById(id).click()
 document.addEventListener('visibilitychange', () => {
+  if (!measuring) return
   queueMicrotask(() => {
     if (themes && document.hidden) click('tema')
     const event = [document.visibilityState,state()]
@@ -28,12 +31,14 @@ document.addEventListener('visibilitychange', () => {
   })
 })
 window.addEventListener('load', async () => {
-  click(themes ? 'alternar' : 'iniciar')
+  if (themes) key('w')
+  else click('iniciar')
   while (themes ? !state().startsWith('Em execu') : document.getElementById('onda').disabled) await wait(100)
+  measuring = true
   for (const manual of [false,true]) {
     if (themes) window.dispatchEvent(new KeyboardEvent('keydown',{key:'Enter'}))
     else click('comida')
-    if (manual) click(themes ? 'pausa' : 'pausar')
+    if (manual) themes ? key(' ') : click('pausar')
     const other = window.open('/segunda','_blank')
     while (other && !other.closed) await wait(200)
     await wait(500)

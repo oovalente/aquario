@@ -34,11 +34,19 @@ Com o [servidor local](../README.md) na porta 8765, executar `python tools/imers
 <a id="plano"></a>
 ## Planejamento revisado em 19/12/2026
 
-A [composição editorial](direcao-artistica.md#página-editorial-e-aquário-ativo) substitui a proposta de manter as instruções no rodapé. O diagnóstico acima descreve a versão existente. As etapas seguintes estão planejadas, ainda sem implementação.
+A [composição editorial](direcao-artistica.md#página-editorial-e-aquário-ativo) substitui a proposta de manter as instruções no rodapé. O diagnóstico acima descreve a versão existente. A página em repouso foi implementada em 4.2. As etapas de 4.3 a 4.6 continuam planejadas.
 
+<a id="editorial"></a>
 ### 4.2 — Composição editorial e identidade visual
 
-Preparar a página nos dois temas com marca, título, texto, link, atalhos e um único botão visível para trocar o tema. Validar enquadramento, legibilidade e ausência de animação ou imagem do lago na abertura. Mudar a paleta sem iniciar a cena.
+Implementada em 19/12/2026. A marca, apresentação, link local e guia em HTML permanecem legíveis sem WebGL2. A lua ou o sol é o único botão. T troca o tema sem iniciar o motor. Em telas estreitas, a marca fica acima do texto e o filete passa à horizontal.
+
+| Capturas reais | Branco | Jade |
+| --- | --- | --- |
+| 1774 × 887 | [Desktop](evidencias/editorial/claro-1774.png) | [Desktop](evidencias/editorial/jade-1774.png) |
+| 390 × 844 | [Retrato](evidencias/editorial/claro-390.png) | [Retrato](evidencias/editorial/jade-390.png) |
+
+Em Chrome, `python tools/editorial.py` verificou os dois temas em 1774, 1000, 390 e 320 px de largura, fontes locais, ausência de rolagem horizontal e de carregamento do lago em repouso. Com W a cena existente ocupa a janela e o artigo fica oculto e inerte. Ao encerrar, a posição de leitura é mantida. Passaram imersão, troca entre abas reais e validação de temas, inclusive a alternativa editorial sem WebGL2. O teste de imersão usa W e Espaço também na emulação de toque. O antigo rodapé foi removido. O acesso ao lago sem teclado ainda precisa de definição na 4.5.
 
 ### 4.3 — Sobreposição do Aquário
 

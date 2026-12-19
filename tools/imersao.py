@@ -31,26 +31,22 @@ with sync_playwright() as pw:
         page.set_default_timeout(15000)
         page.route('**/adaptado/underwater.js', probe)
         page.goto('http://127.0.0.1:8765/' + path)
-        # O Chrome compõe o realce do último toque sobre o iframe mesmo após ocultar o botão.
-        page.add_style_tag(content='#instrucoes * { -webkit-tap-highlight-color: transparent }')
-        assert page.evaluate('document.querySelector("img").naturalWidth > 0')
-        assert not page.locator('button:not(#tema),h1,iframe').count()
+        # Isolar o realce de toque do Chrome na comparação dos pixels do lago.
+        page.add_style_tag(content='#tema { -webkit-tap-highlight-color: transparent }')
+        assert page.locator('h1').inner_text() == 'Aquário'
+        assert not page.locator('button:not(#tema),iframe,canvas,img').count()
         assert page.locator('#tema').is_visible()
         def switch():
             if touch:
                 page.tap('#tema')
             else:
                 page.keyboard.press('t')
-        original = page.evaluate('document.querySelector("img").currentSrc')
+        original = page.title()
         switch()
-        page.wait_for_function('src => document.querySelector("img").currentSrc !== src && document.querySelector("img").naturalWidth > 0', arg=original)
-        assert len(page.frames) == 1
+        assert page.title() != original and len(page.frames) == 1
         switch()
-        assert page.evaluate('document.documentElement.scrollHeight === innerHeight')
-        if touch:
-            page.touchscreen.tap(200, 200)
-        else:
-            page.keyboard.press('w')
+        assert page.title() == original
+        page.keyboard.press('w')
         page.wait_for_function("document.querySelector('#estado').textContent==='Em execução'")
         frame = page.frames[1]
         background = frame.evaluate('getComputedStyle(document.body).backgroundColor')
@@ -76,10 +72,7 @@ with sync_playwright() as pw:
         page.keyboard.press('a')
         page.keyboard.press('Enter')
         frame.evaluate('new Promise(resolve=>requestAnimationFrame(()=>resolve(true)))')
-        if touch:
-            page.tap('#pausa')
-        else:
-            page.keyboard.press('Space')
+        page.keyboard.press('Space')
         assert page.inner_text('#estado') == 'Pausado'
         frozen = frame.evaluate('snapshot()')
         assert frozen['same'] and any(frozen['pellets'])
@@ -100,10 +93,8 @@ with sync_playwright() as pw:
         page.keyboard.press('Space')
         page.keyboard.press('Enter')
         assert frame.evaluate('portions.at(-1)') == [560, 320, 5]
-        if touch:
-            page.tap('#alternar')
-        else:
-            page.keyboard.press('W')
+        page.keyboard.press('W')
+        assert page.locator('h1').is_visible()
         assert len(page.frames) == 1
         page.keyboard.press('w')
         page.keyboard.press('w')

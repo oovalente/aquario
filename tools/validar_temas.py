@@ -72,8 +72,8 @@ with sync_playwright() as pw:
         page.wait_for_function("document.querySelector('#estado').textContent.includes('indisponível')")
         assert not page.locator('iframe').count()
         page.keyboard.press('t')
-        name = 'lago-' if path else 'jade-'
-        page.wait_for_function("name=>{const i=document.querySelector('img');return i.currentSrc.includes(name)&&i.naturalWidth>0}",arg=name)
+        assert page.locator('#editorial').is_visible()
+        assert page.title() == ('Aquário' if path else 'Aquário · Jade profundo')
         print(path or 'index.html','alternativa estática OK')
         page.close()
     browser.close()

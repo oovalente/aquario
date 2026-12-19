@@ -4,6 +4,8 @@
 
 ## Estado atual
 
+**Etapa 4.2 implementada localmente em 19/12/2026.** [Página editorial, capturas e testes](interacoes-controles.md#editorial). Repouso branco ou jade com marca, apresentação, atalhos e botão de tema. Link temporário para o portfólio local em 4173. W mostra a cena existente e oculta o artigo. Sem sobreposição. Abertura e pausa ainda exigem teclado. Motor preservado.
+
 **Planejamento editorial de 19/12/2026.** Salvas [quatro imagens conceituais](direcao-artistica.md#página-editorial-e-aquário-ativo) em Branco e Jade, em repouso e com o lago sobre o conteúdo. PNGs conferidos com os originais, todos em 1774 × 887. A [sequência revisada](interacoes-controles.md#plano) começa pela página editorial em 4.2. A sobreposição entra em 4.3 e a alimentação nas bordas passa para 4.4. A ativação sem teclado físico segue em aberto. Aplicação e motor inalterados.
 
 **Etapa 4.1 diagnosticada em 19/12/2026.** [Controles, evidências e pendências](interacoes-controles.md). Passaram imersão e destino do alimento. As sondagens confirmaram alimentação acidental sob o rodapé, 21 de 60 grãos inicialmente fora nas bordas, alvos estreitos e ausência de reinício com pausa preservada. Somente documentação atualizada.
@@ -91,7 +93,7 @@ O vídeo foi examinado visualmente por amostragem. Não foi analisado o áudio. 
 
 ## Próximo passo
 
-Avaliar as capturas e medir em celular físico. Aguardar autorização para iniciar a Etapa 4.2. Manter como pendências de validação o comportamento dos grãos nas bordas e a experiência imersiva em telas e dispositivos reais. Revisar a leitura dos véus sobre branco, inclusive perto das bordas. Permanecem em aberto toque e rolagem em celular, outro motor de navegador, sessões prolongadas e medição de memória gráfica.
+Avaliar as capturas e medir em celular físico. Aguardar autorização para iniciar a Etapa 4.3. Manter como pendências de validação o comportamento dos grãos nas bordas e a experiência imersiva em telas e dispositivos reais. Revisar a leitura dos véus sobre branco, inclusive perto das bordas. Permanecem em aberto toque e rolagem em celular, outro motor de navegador, sessões prolongadas e medição de memória gráfica.
 
 A execução e os testes estão no [README](../README.md).
 

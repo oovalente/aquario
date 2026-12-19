@@ -1,27 +1,89 @@
-body { margin:0; background:#fff; overflow:hidden }
-body:has([data-lago="jade"]) { background:#042922 }
-[data-lago="jade"] img { object-fit:cover }
-[data-lago="jade"] ~ #instrucoes { color:#e6f6ed; text-shadow:0 1px 4px #001a14,0 0 3px #001a14 }
-#lago, img, iframe { position:fixed; inset:0; width:100%; height:100%; border:0 }
-img { object-fit:contain; user-select:none; pointer-events:none }
-#atalhos, #estado { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
-#instrucoes {
-  position:fixed; inset:auto 0 max(14px,env(safe-area-inset-bottom));
-  display:flex; justify-content:center; flex-wrap:wrap; align-items:center;
-  gap:0 clamp(16px,3vw,38px); padding:0 12px;
-  color:#465e59; font:12px/1.5 ui-monospace,Consolas,monospace;
-  letter-spacing:.025em; text-align:center; text-shadow:0 0 4px white,0 0 2px white;
-  pointer-events:none; user-select:none;
+@font-face {
+  font-family: Inter;
+  src: url('../assets/fonts/inter/inter.ttf');
+  font-weight: 100 900;
+  font-display: swap;
 }
-#instrucoes span:empty { display:none }
-#instrucoes span { padding:13px 0 }
-#aviso { flex-basis:100% }
-@media (any-pointer:coarse) {
-  #alternar, #pausa { pointer-events:auto; touch-action:manipulation }
+@font-face {
+  font-family: 'Space Grotesk';
+  src: url('../assets/fonts/space-grotesk/space-grotesk.ttf');
+  font-weight: 300 700;
+  font-display: swap;
 }
+@font-face {
+  font-family: 'IBM Plex Mono';
+  src: url('../assets/fonts/ibm-plex-mono/ibm-plex-mono.ttf');
+  font-display: swap;
+}
+body {
+  --paper: #fff;
+  --ink: #111;
+  --line: #bbb;
+  --side: 5vw;
+  --top: clamp(40px, 4vw, 84px);
+  --mark: clamp(48px, 4.2vw, 76px);
+  --gutter: clamp(24px, 3.35vw, 60px);
+  --inset: clamp(26px, 2.6vw, 48px);
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: clamp(1rem, 1.24vw, 1.375rem)/1.45 Inter, sans-serif;
+}
+body:has([data-lago="jade"]) {
+  color-scheme: dark;
+  --paper: #042922;
+  --ink: #fafafa;
+  --line: #a1b6b1;
+}
+#editorial {
+  display: grid;
+  grid-template-columns: var(--mark) minmax(0, 32.5em);
+  column-gap: var(--gutter);
+  margin: var(--top) calc(var(--side) + 60px) var(--top) var(--side);
+}
+.marca { width: 100% }
+header, section { grid-column: 2; padding-left: var(--inset) }
+header { border-left: 1px solid var(--line) }
+h1 { font: 700 1.875em/1.15 'Space Grotesk', sans-serif; margin: 0 0 .8em }
+p { margin: 0 0 1.2em }
+a { color: inherit; text-underline-offset: .18em; text-decoration-thickness: 1px }
+a:hover { text-decoration-thickness: 2px }
+svg:not(.marca) { fill: none; stroke: currentColor; stroke-width: 2 }
+.seta { width: 1em; height: 1em; vertical-align: -.1em }
+section { margin-top: clamp(48px, 5vw, 96px) }
+h2, dt, kbd { font: inherit; font-family: 'IBM Plex Mono', monospace }
+h2 { margin: 0 0 1em; letter-spacing: .15em; text-transform: uppercase; font-weight: bold }
+dl { display: grid; grid-template-columns: 8.2em 1fr; row-gap: .62em; margin: 0 }
+dd { margin: 0 }
 #tema {
-  pointer-events:auto; touch-action:manipulation; cursor:pointer;
-  color:inherit; font:inherit; letter-spacing:inherit; text-shadow:inherit;
-  padding:13px 0; background:none; border:0;
+  position: absolute;
+  top: var(--top);
+  right: var(--side);
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  color: inherit;
+  cursor: pointer;
+  background: none;
+  border: 0;
 }
-#tema:focus-visible { outline:2px solid currentColor; outline-offset:2px }
+#tema svg { width: clamp(26px, 2.3vw, 40px); vertical-align: middle; stroke-width: 1.65 }
+.sol, [data-lago="jade"] ~ #tema .lua { display: none }
+[data-lago="jade"] ~ #tema .sol { display: inline }
+:focus-visible { outline: 2px solid currentColor; outline-offset: 5px }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
+#aviso:not(:empty) { margin: 1em var(--side); font-size: 1rem }
+#lago iframe { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; visibility: hidden }
+.em-cena { overflow: hidden }
+.em-cena #editorial { visibility: hidden }
+.em-cena #lago iframe { visibility: visible }
+.em-cena #tema { position: fixed }
+@media (max-width: 680px) {
+  body { --side: 20px; --top: 24px; --inset: 0px; --mark: 44px }
+  #editorial { margin: var(--top) var(--side) 40px; grid-template-columns: minmax(0, 1fr); row-gap: 32px }
+  .marca { width: var(--mark) }
+  header, section { grid-column: 1 }
+  header { border: none }
+  section { border-top: 1px solid var(--line); padding-top: 24px; margin: 0 }
+  dl { grid-template-columns: 6em 1fr }
+}
