@@ -2,6 +2,8 @@
 
 Experiência web de um ambiente aquático visto de cima, inspirada no trabalho de [Shu Ding](https://shud.in/): peixes com nado orgânico, água interativa, iluminação e sombras.
 
+**Etapa 4.1 — [Diagnóstico das interações](docs/interacoes-controles.md).** Revisão dos controles, alimentação nas bordas, foco e alvos de toque. Sem mudanças na experiência.
+
 **Etapa 3.5 — [Validação de água, iluminação e temas](docs/evidencias/etapa-3-5/README.md).** Os ensaios locais de 30 s com 49 peixes atingiram 60 FPS nos dois temas. A meta em celular físico permanece aberta.
 
 **Etapa 3.4 — [Troca de tema](docs/agua-luz-temas.md#troca).** Use **T** ou selecione o nome do tema no rodapé. Funciona em repouso, em movimento e durante a pausa. A página inicial abre no branco e `jade.html` abre no Jade. Encerrar com W mantém a escolha até recarregar a página.
@@ -61,7 +63,7 @@ A página usa módulos JavaScript, instruções em HTML e uma cena WebGL2 em ifr
 
 Abra este repositório como projeto no Codex e envie:
 
-> Leia AGENTS.md e os documentos indicados aqui. Retome por docs/continuidade.md. Não avance à Etapa 4 sem pedido explícito.
+> Leia AGENTS.md e os documentos indicados aqui. Retome por docs/continuidade.md. Não avance à Etapa 4.2 sem pedido explícito.
 
 A conversa anterior não precisa estar disponível: as decisões relevantes devem permanecer nos arquivos. Ao terminar cada etapa futura, atualizar o documento de continuidade com o que foi feito, como foi verificado e o próximo passo.
 
