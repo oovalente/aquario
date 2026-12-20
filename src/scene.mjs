@@ -29,8 +29,9 @@ export function createScene(container, update, bindInput) {
     }
   }
 
-  function start(interactive = true) {
+  function start(interactive = true, paused = false) {
     if (scene) return
+    manual = paused
     scene = mount(container, interactive, createPopulation(), () => {
       ready = true
       render()
@@ -43,6 +44,12 @@ export function createScene(container, update, bindInput) {
   render()
   return {
     start, end,
+    restart() {
+      if (!ready) return
+      const paused = manual
+      end()
+      start(true, paused)
+    },
     toggleTheme() {
       const jade = container.dataset.lago !== 'jade'
       container.dataset.lago = jade ? 'jade' : 'claro'

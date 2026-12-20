@@ -4,6 +4,8 @@
 
 ## Estado atual
 
+**4.4 implementada localmente em 20/12/2026.** [Controles e resultados](interacoes-controles.md#controles). R reinicia mantendo tema e pausa. Cancelamentos e arrastes não alimentam. Nenhum dos 240 grãos nas margens e cantos saiu do lago nos ensaios. Passaram controles na captura e no Overlay, imersão, reações, refração, sobreposição, temas e gerador. Sem alterações nos parâmetros da refração ou nas regras de nado.
+
 **4.3.3-E validada localmente em 20/12/2026.** [Relatório, medições e capturas](validacao-refracao.md). Captura no Chrome e Edge, Overlay no Firefox. Corrigido o aviso indevido ao encerrar o iframe. Os oito ensaios no Chrome registraram 59,96 a 60,00 desenhos/s. Refração aprovada e comportamento dos peixes preservados.
 
 **4.3.3-D em 20/12/2026.** [Avaliação visual da refração](interacoes-controles.md#calibracao). A versão aprovada em 836d698 foi mantida nos dois temas. A comparação isolada reduziu as franjas sem recuperar a leitura no pico da onda. Nenhuma alteração no produto. Etapa E não iniciada.
@@ -107,7 +109,7 @@ O vídeo foi examinado visualmente por amostragem. Não foi analisado o áudio. 
 
 ## Próximo passo
 
-Avaliar as capturas e medir em celular físico. Aguardar autorização para iniciar a Etapa 4.4. Manter como pendências de validação o comportamento dos grãos nas bordas e a experiência imersiva em telas e dispositivos reais. Revisar a leitura dos véus sobre branco, inclusive perto das bordas. Permanecem em aberto toque e rolagem em celular, Safari, sessões prolongadas e medição de memória gráfica.
+Avaliar as capturas e medir em celular físico. Aguardar autorização para iniciar a Etapa 4.5. Validar a experiência em dispositivos reais. Revisar a leitura dos véus sobre branco, inclusive perto das bordas. Permanecem em aberto toque e rolagem em celular, Safari, sessões prolongadas e medição de memória gráfica.
 
 A execução e os testes estão no [README](../README.md).
 

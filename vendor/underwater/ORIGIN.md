@@ -85,3 +85,7 @@ O trecho local `src/water/editorial.glsl` combina inclinação, cáusticas e ref
 ## Etapa 4.3.3-C — Captura editorial
 
 A captura HTML-in-Canvas, a refração e a dispersão vêm do motor original. O gerador local adapta a composição da textura em `src/water/editorial.glsl`, o primeiro desenho, o tratamento de erros, a pausa, a entrada e a restauração síncrona. A seleção entre captura e Overlay pertence a `src/engine-adapter.mjs`. A distribuição original permanece intacta.
+
+## Etapa 4.4 — Distribuição e reinício
+
+O gerador local limita a distribuição e a deriva dos grãos ao lago e desenha o quadro inicial do Overlay quando o reinício ocorre em pausa. A lógica de atalhos e gestos permanece no projeto. A cópia original, a simulação de peixes e os parâmetros de refração não foram modificados.

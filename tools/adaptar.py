@@ -145,6 +145,32 @@ for (const point of [...D.pellets, ...N, ...ZJ]) {
 if(q=O,Q=H,f=B,j.resize''')
 body = replace_once(body, 'catch{}});g.observe(M)',
                     'catch{}},g=new ResizeObserver(resizeScene);g.observe(M)')
+# 4.4: preservar o disco de dispersão e reservar espaço para o raio do grão.
+prefix = replace_once(prefix, 'feed(J,$,Y){for(let K=0;K<Y;K++){', '''
+feed(J,$,Y){
+  const radius = Math.max(0, Math.min(28, this.w/2-5, this.h/2-5));
+  const inset = radius + 5;
+  const center = (v,size) => size < 2*inset ? size/2 : Math.max(inset,Math.min(size-inset,v));
+  J = center(J,this.w);
+  $ = center($,this.h);
+  for(let K=0;K<Y;K++){''')
+prefix = replace_once(prefix, 'Math.sqrt(Math.random())*28;this.pellets.push',
+                      'Math.sqrt(Math.random())*radius;this.pellets.push')
+prefix = replace_once(prefix, 'this.pellets=R.filter((X)=>X.life>0&&X.x>-20&&X.y>-20&&X.x<this.w+20&&X.y<this.h+20);', '''
+// Conter a deriva depois das correntes e das colisões com folhas e outros grãos.
+for (const grain of R) {
+  const rx = Math.min(grain.r,this.w/2), ry = Math.min(grain.r,this.h/2);
+  if (grain.x < rx || grain.x > this.w-rx) {
+    grain.x = Math.max(rx,Math.min(this.w-rx,grain.x));
+    grain.vx *= -0.5;
+  }
+  if (grain.y < ry || grain.y > this.h-ry) {
+    grain.y = Math.max(ry,Math.min(this.h-ry,grain.y));
+    grain.vy *= -0.5;
+  }
+}
+this.pellets=R.filter(grain=>grain.life>0);
+''')
 # Relógio local inclui os prazos das gotas e o gesto de alimentação.
 if body.count('performance.now()') != 8:
     raise ValueError('Revisar relógios da simulação')
@@ -156,6 +182,8 @@ const clock = () => (pausedAt ?? performance.now()) - elapsedPause;
 controls = """
 pause() {
   if (!jJ || pausedAt !== null) return;
+  // Reinício pausado no Overlay pode anteceder o primeiro quadro.
+  if (!G && !lastCounts) $J();
   pausedAt = performance.now();
   cancelAnimationFrame(AJ);
   b = null;

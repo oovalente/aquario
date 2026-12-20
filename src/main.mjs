@@ -3,9 +3,11 @@ import { createScene } from './scene.mjs'
 const byId = id => document.getElementById(id)
 const theme = byId('tema')
 let state
+let down
 const scene = createScene(byId('lago'), render, bindInput)
 
 function render(next) {
+  down = null
   state = next
   const { active, ready, status, message } = next
   const jade = byId('lago').dataset.lago === 'jade'
@@ -29,12 +31,13 @@ function keydown(event) {
   const key = event.key.toLowerCase()
   if (event.target === theme && [' ', 'enter'].includes(key)) return
   if (key === 'enter' && event.target.closest?.('a')) return
-  if (key !== 't' && key !== 'w' && (!state.ready || ![' ', 'enter', 'a'].includes(key))) return
+  if (key !== 't' && key !== 'w' && (!state.ready || ![' ', 'enter', 'a', 'r'].includes(key))) return
   event.preventDefault()
   event.stopImmediatePropagation()
   if (event.repeat) return
   if (key === 't') scene.toggleTheme()
   if (key === 'w') toggle()
+  if (key === 'r') scene.restart()
   if (key === ' ') scene.togglePause()
   if (key === 'enter') scene.feed()
   if (key === 'a') scene.splash()
@@ -44,12 +47,18 @@ function bindInput(win, signal) {
   // O HTML recebe os gestos reais. O motor acompanha o ponteiro em coordenadas da janela.
   const options = { signal, passive: true }
   const freeArea = target => !target.closest('header, section, .marca, button, a, #aviso')
-  let down
+  const cancel = () => { down = null }
+  function checkPointer(event) {
+    if (!down) return
+    if (event.pointerId !== down.pointerId ||
+        Math.hypot(event.clientX - down.clientX, event.clientY - down.clientY) > 10) cancel()
+  }
   window.addEventListener('pointerdown', event => {
-    down = freeArea(event.target) && state.running && event.isPrimary && event.button === 0 ? event : null
+    down = freeArea(event.target) && state.running && event.isPrimary && event.button === 0 &&
+      !event.ctrlKey && !event.metaKey && !event.altKey && !event.shiftKey ? event : null
   }, options)
   window.addEventListener('pointermove', event => {
-    if (down && Math.hypot(event.clientX - down.clientX, event.clientY - down.clientY) > 10) down = null
+    checkPointer(event)
     if (win !== window && state.running) win.dispatchEvent(new win.PointerEvent('pointermove', event))
   }, options)
   document.documentElement.addEventListener('pointerleave', event => {
@@ -57,9 +66,16 @@ function bindInput(win, signal) {
     if (event.pointerType === 'mouse') down = null
     if (win !== window) win.document.documentElement.dispatchEvent(new win.PointerEvent('pointerleave'))
   }, options)
-  window.addEventListener('pointercancel', () => { down = null }, options)
+  window.addEventListener('pointerup', event => {
+    checkPointer(event)
+    if (!freeArea(event.target)) cancel()
+  }, options)
+  window.addEventListener('pointercancel', cancel, options)
+  window.addEventListener('blur', cancel, options)
+  window.addEventListener('scroll', cancel, { ...options, capture: true })
   window.addEventListener('click', event => {
-    if (down && event.button === 0 && freeArea(event.target)) {
+    if (down && event.detail > 0 && event.button === 0 && freeArea(event.target) &&
+        window.getSelection()?.isCollapsed) {
       scene.feed(event.clientX, event.clientY)
     }
     down = null

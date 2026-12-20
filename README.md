@@ -2,6 +2,8 @@
 
 Experiência web de um ambiente aquático visto de cima, inspirada no trabalho de [Shu Ding](https://shud.in/): peixes com nado orgânico, água interativa, iluminação e sombras.
 
+**Etapa 4.4 — [Atalhos, gestos e alimentação](docs/interacoes-controles.md#controles).** R reinicia o lago ativo mantendo o tema e a pausa. Os cinco grãos ficam dentro da área do lago, inclusive nos cantos.
+
 **Etapa 4.3.3-E — [Validação de compatibilidade e desempenho](docs/validacao-refracao.md).** Chrome e Edge usaram captura e Firefox usou Overlay nas versões testadas no Windows.
 
 **Etapa 4.3.3-C — [Refração integrada](docs/interacoes-controles.md#refracao).** Pressione W e mova o ponteiro sobre o artigo. Quando HTML-in-Canvas está disponível, a água deforma a página nos dois temas. Para comparar com o [Overlay local](http://127.0.0.1:8765/?modo=overlay), acrescente `?modo=overlay` à URL.
@@ -73,7 +75,7 @@ A página usa módulos JavaScript, instruções em HTML e uma cena WebGL2 no doc
 
 Abra este repositório como projeto no Codex e envie:
 
-> Leia AGENTS.md e os documentos indicados aqui. Retome por docs/continuidade.md. Não avance à Etapa 4.3.3-D sem pedido explícito.
+> Leia AGENTS.md e os documentos indicados aqui. Retome por docs/continuidade.md. Não avance à Etapa 4.5 sem pedido explícito.
 
 A conversa anterior não precisa estar disponível: as decisões relevantes devem permanecer nos arquivos. Ao terminar cada etapa futura, atualizar o documento de continuidade com o que foi feito, como foi verificado e o próximo passo.
 
@@ -85,7 +87,7 @@ Na raiz do repositório, com Python 3, execute:
 python -m http.server 8765 --bind 127.0.0.1
 ```
 
-Abra [o Aquário](http://127.0.0.1:8765/). A página abre em repouso, com apresentação e guia de atalhos. **W** inicia ou encerra, **Espaço** pausa ou retoma, **Enter** alimenta no centro e **A** agita a água. Um clique ou toque em área livre solta cinco grãos naquele ponto. O ponteiro continua agindo na simulação. Nesta versão intermediária, iniciar, pausar e encerrar requerem teclado. O acesso sem teclado será tratado na 4.5.
+Abra [o Aquário](http://127.0.0.1:8765/). A página abre em repouso, com apresentação e guia de atalhos. **W** inicia ou encerra, **R** reinicia a cena ativa, **Espaço** pausa ou retoma, **Enter** alimenta no centro e **A** agita a água. Um clique ou toque em área livre solta cinco grãos naquele ponto. O ponteiro continua agindo na simulação. Nesta versão intermediária, iniciar, pausar e encerrar requerem teclado. O acesso sem teclado será tratado na 4.5.
 
 O link de retorno aponta provisoriamente para [o portfólio local](http://127.0.0.1:4173/). Para servi-lo a partir da pasta do Aquário, execute em outro terminal `python -m http.server 4173 --bind 127.0.0.1 --directory ../valentim-portfolio`.
 
@@ -117,6 +119,7 @@ python tools/agua_editorial.py
 python tools/imersao.py
 python tools/susto.py
 python tools/alimentacao.py
+python tools/controles.py
 python tools/destino_alimento.py
 python tools/reacoes.py
 python tools/cardume.py

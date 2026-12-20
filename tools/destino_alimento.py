@@ -19,6 +19,8 @@ with sync_playwright() as pw:
         const pointer={inside:false,x:0,y:0,speed:0,idle:99,fed:0}
         for(let n=0;n<portions;n++) pond.feed(n%2?1000-x:x,y,5)
         const total=pond.pellets.length
+        const visible = g => g.x>=g.r && g.y>=g.r && g.x<=1000-g.r && g.y<=700-g.r
+        check(pond.pellets.every(visible),'fora da área na distribuição')
         check(total===Math.min(60,5*portions),'limite')
         const eat=pond.eat.bind(pond)
         let eaten=0,expired=0,out=0,first15=0,first30=0,seconds=0
@@ -29,6 +31,7 @@ with sync_playwright() as pw:
           sim.update(1/fps,pointer.fed,pointer,[],[],wakes,pond)
           const left=pond.pellets.slice()
           pond.update(1/fps,pointer.fed,pointer,[],wakes)
+          check(pond.pellets.every(visible),'fora da área após deriva')
           for(const g of left) if(!pond.pellets.includes(g)){
             if(g.life<=0) expired++
             else {
@@ -43,6 +46,7 @@ with sync_playwright() as pw:
         }
         const remaining=pond.pellets.length
         check(total===eaten+expired+out+remaining,'contagem')
+        check(!out && !remaining,'saída ou sobra')
         sim.update(1/fps,seconds,pointer,[],[],[],pond)
         if(!remaining) check(!sim.foodTargets,'reserva residual')
         return {total,first15,first30,eaten,expired,out,remaining,seconds}
@@ -50,6 +54,7 @@ with sync_playwright() as pw:
       for(const [name,points,steps,portions] of [
         ['referência',[[500,350],[250,200],[800,490]],[30,60,120],1],
         ['bordas',[[5,350],[995,350],[500,5],[500,695]],[60],1],
+        ['cantos',[[0,0],[999,0],[0,699],[999,699]],[30,60,120],1],
         ['duas porções',[[250,350]],[60],2],
         ['14 porções',[[250,350]],[60],14]
       ]){

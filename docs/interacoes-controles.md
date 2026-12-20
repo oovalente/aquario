@@ -95,9 +95,27 @@ A [composição editorial](../src/water/editorial.glsl) reaproveita a inclinaç�
 
 [Validação nos três navegadores](validacao-refracao.md) com correção do encerramento voluntário no Firefox. A captura e o Overlay mantêm os valores aprovados na etapa D.
 
+<a id="controles"></a>
 ### 4.4 — Atalhos, gestos e alimentação
 
-Preservar W, Espaço, A, Enter e T. Alimentar com cinco grãos por clique ou toque em área livre. Permitir ondas sobre a coluna sem alimentar durante seleção, arraste, navegação ou troca de tema. Revisar distribuição nas margens e cantos. Distinguir encerramento de reinício com pausa preservada (RF-09). R e H continuam sugestões sem decisão.
+Implementada em 20/12/2026. W inicia ou encerra. R recria a cena ativa com os mesmos 49 identificadores, sem comida residual, mantendo tema e pausa manual. Encerrar com W limpa a pausa. Espaço pausa ou retoma, A agita, Enter alimenta no centro e T alterna o tema. Enter no link e Enter ou Espaço no botão conservam a ação nativa. O guia mantém W, Espaço e Clique. H não foi adotado.
+
+Um clique ou toque primário em área livre entrega cinco grãos. Deslocamento acima de 10 px cancela a porção mesmo retornando à origem. A seleção, os controles, os modificadores, a rolagem, a perda de foco, o cancelamento do ponteiro e a mudança de estado da cena invalidam o gesto de alimentar. O movimento continua chegando à água sobre o conteúdo.
+
+A porção mantém o disco de 28 px e reserva 5 px para o tamanho dos grãos. O centro é ajustado apenas perto dos limites, com redução do disco em dimensões inferiores a 66 px. Após as correntes e colisões, cada grão que alcança a margem fica dentro dela e retorna com metade da velocidade no eixo afetado. Permanecem o limite de 60 partículas e a expiração original.
+
+**Resultados no Chrome 159** com `python tools/destino_alimento.py`, 1000 × 700, sementes 19, 83 e 145, até 45 s por ensaio. A referência e os cantos usam 30, 60 e 120 atualizações por segundo. As bordas a 5 px usam 60. A referência anterior é d2e8c97.
+
+| Amostra | Grãos | Ingeridos | Expirados | Saídas |
+| --- | ---: | ---: | ---: | ---: |
+| Referência interna antes e depois | 135 | 132 | 3 | 0 |
+| Bordas antes | 60 | 43 | 0 | 17 |
+| Bordas depois | 60 | 59 | 1 | 0 |
+| Cantos depois | 180 | 177 | 3 | 0 |
+| Duas porções depois | 30 | 30 | 0 | 0 |
+| 14 porções depois, após aplicar o limite | 180 | 175 | 5 | 0 |
+
+`python tools/controles.py` verificou os dois caminhos, toque emulado, limite de arraste, cancelamento, pausa, reinício e uma única porção após reiniciar. Também passaram `imersao.py`, `refracao.py`, `reacoes.py`, `sobreposicao.py`, `validar_temas.py` e `python -O tools/adaptar.py --check`. O teste de alimentação acompanha as posições na criação e após cada atualização. As medições são simulações locais. Celular físico permanece pendente.
 
 ### 4.5 — Responsividade e acessibilidade
 
