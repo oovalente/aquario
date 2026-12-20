@@ -4,6 +4,8 @@
 
 ## Estado atual
 
+**4.3.3-D em 20/12/2026.** [Avaliação visual da refração](interacoes-controles.md#calibracao). A versão aprovada em 836d698 foi mantida nos dois temas. A comparação isolada reduziu as franjas sem recuperar a leitura no pico da onda. Nenhuma alteração no produto. Etapa E não iniciada.
+
 **4.3.3-C implementada localmente em 20/12/2026.** [Refração integrada, testes e capturas](interacoes-controles.md#refracao). Os 49 peixes compartilham a mesma simulação ao alternar temas. Validamos no Chrome a captura e o retorno ao Overlay. Ondas fortes ainda dificultam a leitura. A calibração fica para 4.3.3-D.
 
 **4.3.3-B em 19/12/2026.** [Prova isolada de captura](interacoes-controles.md#captura-html) validada no Chrome nos dois temas. O teste de sobreposição também passou. O produto segue em Overlay. Próximo passo sob autorização é avaliar a integração em 4.3.3-C.
@@ -103,7 +105,7 @@ O vídeo foi examinado visualmente por amostragem. Não foi analisado o áudio. 
 
 ## Próximo passo
 
-Avaliar as capturas e medir em celular físico. Aguardar autorização para iniciar a Etapa 4.3.3-D. Manter como pendências de validação o comportamento dos grãos nas bordas e a experiência imersiva em telas e dispositivos reais. Revisar a leitura dos véus sobre branco, inclusive perto das bordas. Permanecem em aberto toque e rolagem em celular, outro motor de navegador, sessões prolongadas e medição de memória gráfica.
+Avaliar as capturas e medir em celular físico. Aguardar autorização para iniciar a Etapa 4.3.3-E. Manter como pendências de validação o comportamento dos grãos nas bordas e a experiência imersiva em telas e dispositivos reais. Revisar a leitura dos véus sobre branco, inclusive perto das bordas. Permanecem em aberto toque e rolagem em celular, outro motor de navegador, sessões prolongadas e medição de memória gráfica.
 
 A execução e os testes estão no [README](../README.md).
 

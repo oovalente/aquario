@@ -34,7 +34,7 @@ Com o [servidor local](../README.md) na porta 8765, executar `python tools/imers
 <a id="plano"></a>
 ## Planejamento revisado em 19/12/2026
 
-A [composição editorial](direcao-artistica.md#página-editorial-e-aquário-ativo) substitui a proposta de manter as instruções no rodapé. O diagnóstico acima descreve a versão existente. A página em repouso foi implementada em 4.2. A sobreposição começou em 4.3.1. A iluminação da superfície entrou em 4.3.2. A captura foi testada isoladamente em 4.3.3-B. A integração entrou em 4.3.3-C. A calibração continua pendente.
+A [composição editorial](direcao-artistica.md#página-editorial-e-aquário-ativo) substitui a proposta de manter as instruções no rodapé. O diagnóstico acima descreve a versão existente. A página em repouso foi implementada em 4.2. A sobreposição começou em 4.3.1. A iluminação da superfície entrou em 4.3.2. A captura foi testada isoladamente em 4.3.3-B. A integração entrou em 4.3.3-C. A avaliação em 4.3.3-D manteve os valores aprovados.
 
 <a id="editorial"></a>
 ### 4.2 — Composição editorial e identidade visual
@@ -129,3 +129,17 @@ T ou o botão atualiza o fundo, as letras e os programas gráficos sem recriar o
 - `python tools/refracao.py` passou nas duas entradas. Foram observados 49 identificadores únicos, seleção de texto, uma porção de cinco grãos, troca de tema na pausa sem mudança de posições ou tempo, retomada, encerramento e reinício. O Overlay funcionou sem API, com exceção no envio da textura e com falha durante a pausa.
 - Passaram `editorial.py`, `abas.py --temas` e `validar_temas.py`, incluindo o caminho estático sem WebGL2. Os testes dependentes do iframe usam explicitamente o Overlay. Passaram também `sobreposicao.py`, `imersao.py`, `cardume.py` e `agua_editorial.py`. Este último passou a localizar os glifos pela cor atual do parágrafo, pois o limite anterior excluía o cinza editorial. A média sobre glifos com ondas foi 95,8 no branco e 186,7 no Jade, na escala de 0 a 255.
 - `python -O tools/adaptar.py --check` confirmou a reprodução do motor adaptado. Outros navegadores, aparelhos físicos e custo da captura continuam sem validação nesta etapa.
+
+<a id="calibracao"></a>
+### 4.3.3-D — Avaliação visual em 20/12/2026
+
+Após aprovação visual do usuário, mantivemos os parâmetros de 836d698. No Chrome local a 1436 × 830, comparamos dois quadros pausados, um de água calma e outro após mover o ponteiro de (450, 160) a (230, 160). Em cada quadro, o teste alternou os temas e verificou a igualdade dos dados de desenho dos peixes. A variante temporária aplicada em memória reduziu em 20% o deslocamento da página e pela metade a dispersão relativa, sem alterar a simulação.
+
+| Cena | Atual | Variante suave |
+| --- | --- | --- |
+| calma · claro | [Atual](evidencias/calibracao/calma-claro-atual.png) | [Suave](evidencias/calibracao/calma-claro-suave.png) |
+| calma · jade | [Atual](evidencias/calibracao/calma-jade-atual.png) | [Suave](evidencias/calibracao/calma-jade-suave.png) |
+| onda · claro | [Atual](evidencias/calibracao/onda-claro-atual.png) | [Suave](evidencias/calibracao/onda-claro-suave.png) |
+| onda · jade | [Atual](evidencias/calibracao/onda-jade-atual.png) | [Suave](evidencias/calibracao/onda-jade-suave.png) |
+
+A água calma manteve a leitura nos dois temas. Na onda forte, as franjas coloridas diminuíram, mas as palavras sob a crista continuaram difíceis de ler nas duas versões. O ganho observado não justificou alterar o efeito aprovado. A conclusão é visual e limitada a essas amostras.
