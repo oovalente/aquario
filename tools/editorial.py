@@ -15,8 +15,23 @@ with sync_playwright() as pw:
         page.evaluate('document.fonts.ready')
         assert page.evaluate('Array.from(document.fonts,f=>f.status)') == ['loaded']*2
         assert page.get_by_role('button').count() == 1
-        assert page.locator('a').get_attribute('href') == 'http://127.0.0.1:4173/'
-        assert page.locator('dt').all_text_contents() == ['W', 'Espaço', 'Clique']
+        link = page.get_by_role('link',name='Ver projeto',exact=True)
+        project = 'http://127.0.0.1:4173/projetos/aquario/'
+        assert link.get_attribute('href') == project
+        assert link.get_attribute('target') == '_blank' and 'noopener' in link.get_attribute('rel').split()
+        original = page.url
+        page.context.route(project, lambda route: route.fulfill(content_type='text/html',body='<title>Projeto</title>'))
+        with page.expect_popup(timeout=5000) as opened:
+            link.click()
+        tab = opened.value
+        tab.wait_for_load_state()
+        assert tab.url == project and tab.evaluate('window.opener === null')
+        assert page.url == original and page.locator('#editorial').is_visible()
+        tab.close()
+        assert page.locator('kbd').all_text_contents()==['W','Espaço']
+        assert page.locator('dt .mouse[aria-hidden=true]').is_visible()
+        assert page.locator('kbd').first.evaluate("e=>getComputedStyle(e).boxShadow!=='none'")
+        assert [t.strip() for t in page.locator('dt').all_text_contents()] == ['W', 'Espaço', 'Clique']
         for w,h in [(1920,911),(1436,830),(1774,887),(1000,700),(390,844),(320,568)]:
             page.set_viewport_size(dict(width=w,height=h))
             assert page.evaluate('document.documentElement.scrollWidth===innerWidth')

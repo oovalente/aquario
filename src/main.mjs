@@ -2,6 +2,7 @@ import { createScene } from './scene.mjs'
 
 const byId = id => document.getElementById(id)
 const theme = byId('tema')
+const command = byId('comando')
 let state
 let down
 const scene = createScene(byId('lago'), render, bindInput)
@@ -11,12 +12,31 @@ function render(next) {
   state = next
   const { active, ready, status, message } = next
   const jade = byId('lago').dataset.lago === 'jade'
-  const label = jade ? 'Ativar Branco liso' : 'Ativar Jade profundo'
+  const label = jade ? 'Ativar modo Claro (Branco liso)' : 'Ativar Jade profundo'
   theme.setAttribute('aria-label', label)
   byId('destino').textContent = jade ? 'Claro' : 'Jade'
   theme.title = label + ' (T)'
   document.title = jade ? 'Aquário · Jade profundo' : 'Aquário'
-  byId('estado').textContent = status
+  const output = byId('estado')
+  if (output.textContent !== status) output.textContent = status
+  const hint = byId('acoes').querySelector('p')
+  const instruction = !active ? 'Escolha Iniciar para ver o lago em movimento.' :
+    next.manual ? 'Cena pausada. Escolha Continuar para retomar.' :
+    next.running ? 'Toque na água para alimentar os peixes.' : status
+  if (hint.textContent !== instruction) hint.textContent = instruction
+  for (const option of command.options) {
+    switch (option.value) {
+      case 'iniciar': option.disabled = active; break
+      case 'encerrar': option.disabled = !active; break
+      case 'pausa':
+        option.textContent = next.manual ? 'Continuar' : 'Pausar'
+        option.disabled = !ready
+        break
+      case 'reiniciar': option.disabled = !ready; break
+      case 'alimentar':
+      case 'agitar': option.disabled = !next.running; break
+    }
+  }
   byId('aviso').textContent = message || (active && !ready ? status : '')
   document.body.classList.toggle('em-cena', ready)
 }
@@ -29,6 +49,7 @@ function toggle() {
 function keydown(event) {
   if (event.ctrlKey || event.metaKey || event.altKey || event.isComposing) return
   const key = event.key.toLowerCase()
+  if (event.target === command || event.target?.isContentEditable) return
   if (event.target === theme && [' ', 'enter'].includes(key)) return
   if (key === 'enter' && event.target.closest?.('a')) return
   if (key !== 't' && key !== 'w' && (!state.ready || ![' ', 'enter', 'a', 'r'].includes(key))) return
@@ -46,7 +67,7 @@ function keydown(event) {
 function bindInput(win, signal) {
   // O HTML recebe os gestos reais. O motor acompanha o ponteiro em coordenadas da janela.
   const options = { signal, passive: true }
-  const freeArea = target => !target.closest('header, section, .marca, button, a, #aviso')
+  const freeArea = target => !target.closest('header, section, .marca, button, a, #aviso, #estado')
   const cancel = () => { down = null }
   function checkPointer(event) {
     if (!down) return
@@ -83,6 +104,18 @@ function bindInput(win, signal) {
 }
 
 window.addEventListener('keydown', keydown)
+command.onchange = () => {
+  const action = command.value
+  command.value = ''
+  down = null
+  if (action === 'iniciar') scene.start()
+  if (action === 'pausa') scene.togglePause()
+  if (action === 'alimentar') scene.feed()
+  if (action === 'agitar') scene.splash()
+  if (action === 'reiniciar') scene.restart()
+  if (action === 'encerrar') scene.end()
+}
+byId('acoes').hidden = false
 theme.hidden = false
 theme.onclick = event => {
   scene.toggleTheme()

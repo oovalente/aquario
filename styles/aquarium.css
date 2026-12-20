@@ -52,14 +52,30 @@ body:has([data-lago="jade"]) {
 .marca, h1, a, dt { color: var(--strong) }
 h1 { font: 600 1.125rem/1.45 Inter, sans-serif; margin: 0 0 var(--gap) }
 p { margin: 0 0 var(--gap) }
-a { text-underline-offset: .18em; text-decoration-thickness: 1px }
+a { position: relative; text-underline-offset: .18em; text-decoration-thickness: 1px }
+/* Alvo ampliado sem deslocar a linha do link. */
+a::after { content: ""; position: absolute; inset: -12px 0 }
 a:hover { text-decoration-thickness: 2px }
 svg:not(.marca) { fill: none; stroke: currentColor; stroke-width: 2 }
 .seta { width: 1em; height: 1em; vertical-align: -.1em }
-section { margin-top: 24px; color: var(--muted) }
+section { margin-top: 18px; color: var(--muted) }
 h2, dt, kbd { font: inherit; font-family: 'IBM Plex Mono', monospace }
-h2 { margin: 0 0 9px; font-size: .75rem; letter-spacing: .12em; text-transform: uppercase; font-weight: bold }
-dl { display: grid; grid-template-columns: 6em 1fr; row-gap: 5px; margin: 0; font-size: .875rem; line-height: 1.5 }
+h2 { margin: 0 0 11px; font-size: .75rem; letter-spacing: .12em; text-transform: uppercase; font-weight: bold }
+dl { display: grid; grid-template-columns: 6.72em 1fr; align-items: center; row-gap: 8px; margin: 0; font-size: .875rem; line-height: 1.5 }
+dt { display: flex; align-items: center; gap: 6px; font-size: .8125rem; min-height: 24px }
+kbd {
+  display: inline-grid;
+  place-items: center;
+  box-sizing: border-box;
+  min-width: 24px;
+  min-height: 23px;
+  padding: 0 7px;
+  line-height: 1.3;
+  border: 1px solid color-mix(in srgb, var(--strong) 46%, var(--paper));
+  border-radius: 5px;
+  box-shadow: 0 2px 0 color-mix(in srgb, var(--strong) 38%, var(--paper));
+}
+.mouse { width: 24px; height: 24px; flex: none }
 dd { margin: 0 }
 #tema {
   position: absolute;
@@ -72,7 +88,7 @@ dd { margin: 0 }
   font: 500 .875rem Inter, sans-serif;
   cursor: pointer;
   background: var(--paper);
-  border: 1px solid #aaa;
+  border: 1px solid #888;
   border-radius: 24px;
 }
 #tema:not([hidden]) { display: flex; align-items: center; justify-content: center; gap: 9px }
@@ -82,7 +98,12 @@ dd { margin: 0 }
 
 [data-lago="jade"] ~ #tema .sol { display: inline }
 
-:focus-visible { outline: 2px solid currentColor; outline-offset: 5px }
+:focus-visible {
+  outline: 2px solid var(--strong);
+  outline-offset: 3px;
+  background-color: var(--paper);
+  box-shadow: 0 0 0 6px var(--paper);
+}
 
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
 
@@ -103,6 +124,7 @@ dd { margin: 0 }
 .em-cena #lago iframe { visibility: visible }
 
 .em-cena #tema { z-index: 2 }
+.em-cena :is(a,select):focus-visible { position: relative; z-index: 2 }
 
 /* O motor copia o estilo inicial. Manter o documento capturado ligado ao tema. */
 [data-underwater="body"] > main { display: flow-root }
@@ -116,4 +138,31 @@ dd { margin: 0 }
   body { --side: 20px; --top: 24px }
   #editorial { margin-left: var(--side); padding: 0; border: none }
   .marca { margin-bottom: 24px }
+}
+
+#acoes { display: none }
+@media (max-width: 1024px) and (pointer: coarse) and (any-hover: none) {
+  section { margin-top: 24px }
+  h2 { margin-bottom: 9px }
+  section:has(#acoes:not([hidden])) dl { display: none }
+  #acoes:not([hidden]) { display: grid; grid-template-columns: minmax(0,1fr); gap: 10px; font-size: .875rem }
+  #comando {
+    font: 1rem Inter, sans-serif;
+    min-height: 44px;
+    width: min(100%, 18rem);
+    min-width: 0;
+    padding: 0 4px 0 0;
+    border-radius: 0;
+    border: 0;
+    border-bottom: 1px solid #888;
+    color: var(--strong);
+    background-color: var(--paper);
+  }
+  #acoes p { margin: 0 }
+  header a { display: inline-flex; align-items: center; gap: .25em; min-height: 44px }
+  header a::after { display: none }
+}
+@media (max-width: 360px) {
+  #editorial { overflow-wrap: anywhere }
+  dl { grid-template-columns: minmax(0, 5em) minmax(0, 1fr) }
 }

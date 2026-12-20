@@ -4,7 +4,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Aquário</title>
 <link rel="stylesheet" href="styles/aquarium.css">
-<main>
+<main aria-labelledby="titulo" aria-describedby="descricao">
   <div id="lago" data-lago="claro"></div>
   <article id="editorial" aria-labelledby="titulo">
     <svg class="marca" role="img" aria-label="Valentim" viewBox="0 0 240 186">
@@ -13,17 +13,33 @@
     <header>
       <h1 id="titulo">Aquário</h1>
       <p>Criei o Aquário para explorar como a luz, a água e o movimento dos peixes se encontram na tela.</p>
-      <p>Neste lago visto de cima, carpas e pequenos cardumes reagem às ondas e ao alimento. A experiência foi construída a partir do trabalho de Shu Ding.</p>
-      <a href="http://127.0.0.1:4173/">Voltar ao portfólio <svg class="seta" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+      <p id="descricao">Neste lago visto de cima, carpas e pequenos cardumes reagem às ondas e ao alimento. A experiência foi construída a partir do trabalho de Shu Ding.</p>
+      <a href="http://127.0.0.1:4173/projetos/aquario/" target="_blank" rel="noopener" aria-description="Abre em uma nova aba">Ver projeto <svg class="seta" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
     </header>
     <section aria-labelledby="interacoes">
       <h2 id="interacoes">Interações</h2>
       <dl>
         <dt><kbd>W</kbd></dt><dd>Iniciar ou encerrar</dd>
         <dt><kbd>Espaço</kbd></dt><dd>Pausar ou continuar</dd>
-        <dt>Clique</dt><dd>Alimentar os peixes</dd>
+        <dt><svg class="mouse" aria-hidden="true" viewBox="0 0 24 24">
+          <rect x="5" y="2" width="14" height="20" rx="7"/>
+          <path d="M5 10H19M12 2V10"/>
+          <path fill="currentColor" stroke="none" d="M6 9a6 6 0 0 1 5-6v6Z"/>
+        </svg>Clique</dt><dd>Alimentar os peixes</dd>
       </dl>
-      <p class="sr">Enter alimenta no centro do lago.</p>
+      <p class="sr">Enter alimenta no centro. A agita a água. R reinicia mantendo a pausa. T troca o tema.</p>
+      <div id="acoes" hidden>
+        <select id="comando" aria-label="Ações do lago" aria-describedby="estado">
+          <option value="" disabled selected>Ações do lago</option>
+          <option value="iniciar">Iniciar</option>
+          <option value="pausa">Pausar</option>
+          <option value="alimentar">Alimentar no centro</option>
+          <option value="agitar">Agitar a água</option>
+          <option value="reiniciar">Reiniciar</option>
+          <option value="encerrar">Encerrar</option>
+        </select>
+        <p>Toque na água para alimentar os peixes.</p>
+      </div>
     </section>
     <noscript>Ative o JavaScript para iniciar o lago e trocar o tema.</noscript>
   </article>
@@ -35,7 +51,7 @@
     </svg>
     <span id="destino"></span>
   </button>
-  <output id="estado" class="sr"></output>
+  <output id="estado" class="sr" aria-atomic="true"></output>
   <div id="aviso"></div>
 </main>
 <script type="module" src="src/main.mjs"></script>

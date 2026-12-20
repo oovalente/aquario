@@ -117,9 +117,26 @@ A porção mantém o disco de 28 px e reserva 5 px para o tamanho dos grãos. O 
 
 `python tools/controles.py` verificou os dois caminhos, toque emulado, limite de arraste, cancelamento, pausa, reinício e uma única porção após reiniciar. Também passaram `imersao.py`, `refracao.py`, `reacoes.py`, `sobreposicao.py`, `validar_temas.py` e `python -O tools/adaptar.py --check`. O teste de alimentação acompanha as posições na criação e após cada atualização. As medições são simulações locais. Celular físico permanece pendente.
 
+<a id="acessibilidade"></a>
 ### 4.5 — Responsividade e acessibilidade
 
-Definir como iniciar, pausar e encerrar sem teclado físico, respeitando a proposta de botão único. Validar descoberta dos comandos, foco, leitura assistiva, contraste, áreas de toque, zoom de 200%, rolagem, movimento reduzido e retorno à página editorial se WebGL2 falhar. Nenhum gesto móvel novo foi escolhido.
+Implementada em 20/12/2026. A seção Interações mostra W e Espaço como teclas e Clique com o ícone de mouse decorativo no desktop. [Ver projeto](http://127.0.0.1:4173/projetos/aquario/) abre o case local em nova aba nos dois temas. O teste editorial verifica a URL, a permanência da página original e o isolamento da nova aba com `noopener`. Apenas com `max-width: 1024px`, `pointer: coarse` e `any-hover: none` juntos, a seção apresenta um seletor HTML de ações e uma orientação conforme o estado da cena. A escolha executa a ação e volta ao título do seletor. São oferecidos início, pausa, retomada, alimentação no centro, agitação, reinício e encerramento. A pausa desativa alimentar e agitar. Os atalhos não interceptam o teclado dentro do seletor. O tema continua sendo o único botão.
+
+A região principal usa o título e a descrição do lago. Os demais atalhos têm texto para leitura assistiva. O estado textual só é atualizado quando muda, sem narrar quadros ou grãos. Foco com contorno e fundo, bordas mais contrastantes e alvos de pelo menos 44 px no toque. A ativação continua explícita para todos, inclusive com movimento reduzido. O leitor pode encerrar a cena para ler o artigo sem movimento.
+
+[Desktop branco](evidencias/acessibilidade/claro-desktop.png) · [Desktop Jade](evidencias/acessibilidade/jade-desktop.png) · [Detalhe branco](evidencias/acessibilidade/claro-lista.png) · [Detalhe Jade](evidencias/acessibilidade/jade-lista.png)
+
+| Tema | Toque emulado, 390 × 844 | Reinício em pausa | Zoom do navegador em 200% |
+| --- | --- | --- | --- |
+| Branco | [Repouso](evidencias/acessibilidade/claro-toque.png) | [Pausa](evidencias/acessibilidade/claro-pausa.png) | [Zoom](evidencias/acessibilidade/claro-zoom.png) |
+| Jade | [Repouso](evidencias/acessibilidade/jade-toque.png) | [Pausa](evidencias/acessibilidade/jade-pausa.png) | [Zoom](evidencias/acessibilidade/jade-zoom.png) |
+
+**Validação local** com `python tools/acessibilidade.py` no Chrome 159.0.8154.110 em Windows.
+
+- Nos dois temas, sem rolagem horizontal em larguras de 320, 360, 390, 640, 768, 844, 1024, 1025 e 1436 px. Emulação de toque exibiu o seletor até 1024 px e a lista acima disso. O mouse manteve a lista em todas as larguras. A regra usa características informadas pelo navegador e não identifica modelos físicos. A lista termina em 413 px na janela de 1436 × 830 e 446 px em 1920 × 911. Repetição com fonte raiz em 200% em 320, 390 e 640 px. Perfil temporário com zoom real de 200% no endereço local e área útil de 632 × 352 px, início, troca de tema e encerramento.
+- Tab, foco visível, Enter e Espaço no botão de tema, árvore de acessibilidade e abertura estática com preferência de movimento reduzido. Mínimos medidos em repouso para texto e bordas de controles foram 7,46:1 e 3,54:1 no branco, 9,72:1 e 4,40:1 no Jade.
+- Seleção de opções pelo Playwright e rolagem com eventos de toque emulados na captura e no Overlay. Regressões de página editorial, imersão, controles, refração e temas passaram, incluindo a página estática sem WebGL2.
+- Ainda faltam a experiência do seletor nativo em celular real, Safari e leitura com tecnologia assistiva. A inspeção da árvore não valida a narração. A passagem de peixes e de ondas pode ocultar trechos durante a animação. Os valores de contraste medidos não garantem contraste em cada quadro.
 
 ### 4.6 — Validação conjunta
 

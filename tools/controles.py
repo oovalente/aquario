@@ -44,7 +44,7 @@ with sync_playwright() as pw:
         f=wait_scene(p,overlay)
         ids=f.evaluate('inspectLake().ids')
         assert len(set(ids))==49
-        for target in ['h1','dt','header p','.marca','#tema']:
+        for target in ['h1','h2','header p','.marca','#tema']:
             p.locator(target).first.click()
         p.evaluate("()=>{document.querySelector('a').onclick=e=>e.preventDefault()}")
         p.locator('a').click()
