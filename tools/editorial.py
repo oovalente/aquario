@@ -15,6 +15,10 @@ with sync_playwright() as pw:
         page.evaluate('document.fonts.ready')
         assert page.evaluate('Array.from(document.fonts,f=>f.status)') == ['loaded']*2
         assert page.get_by_role('button').count() == 1
+        icon = page.locator('link[rel=icon]').evaluate('link=>link.href')
+        response = page.request.get(icon)
+        assert response.ok and response.headers['content-type'].startswith('image/svg+xml')
+        assert page.locator('.marca path').get_attribute('d') in response.text()
         link = page.get_by_role('link',name='Ver projeto',exact=True)
         project = 'http://127.0.0.1:4173/projetos/aquario/'
         assert link.get_attribute('href') == project
@@ -45,7 +49,9 @@ with sync_playwright() as pw:
                 bottom = page.locator('dl').evaluate('e=>e.getBoundingClientRect().bottom')
                 print(theme, w, bottom)
                 assert bottom <= h/2
-            assert page.inner_text('#destino') == ('Jade' if theme == 'claro' else 'Claro')
+            destination = 'Escuro' if theme == 'claro' else 'Claro'
+            assert page.inner_text('#destino') == destination
+            assert destination in page.locator('#tema').get_attribute('aria-label')
             page.screenshot(path=out / f'{theme}-{w}.png',full_page=True)
             page.locator('#tema').click()
             assert page.locator('#lago').get_attribute('data-lago') != theme

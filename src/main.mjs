@@ -12,9 +12,9 @@ function render(next) {
   state = next
   const { active, ready, status, message } = next
   const jade = byId('lago').dataset.lago === 'jade'
-  const label = jade ? 'Ativar modo Claro (Branco liso)' : 'Ativar Jade profundo'
+  const label = jade ? 'Ativar modo Claro (Branco liso)' : 'Ativar modo Escuro (Jade profundo)'
   theme.setAttribute('aria-label', label)
-  byId('destino').textContent = jade ? 'Claro' : 'Jade'
+  byId('destino').textContent = jade ? 'Claro' : 'Escuro'
   theme.title = label + ' (T)'
   document.title = jade ? 'Aquário · Jade profundo' : 'Aquário'
   const output = byId('estado')

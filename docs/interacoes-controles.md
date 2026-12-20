@@ -140,7 +140,7 @@ A região principal usa o título e a descrição do lago. Os demais atalhos tê
 
 ### 4.6 — Validação conjunta
 
-Comparar os quatro estados com as pranchas em telas largas e estreitas. Repetir as regressões de população, ondas, alimentação, pausa e temas. Testar seleção, links, cliques acidentais, encerramento e restauração da posição de leitura. Registrar desempenho e limitações antes da validação da V1.
+[Relatório da Etapa 4.6](validacao-conjunta.md) com oito capturas, comparação com as pranchas, regressões, intervalos de desenho e limitações. Os dois temas usam o V como ícone de aba e o botão mostra “Escuro” ou “Claro” conforme o destino. O fluxo com os dois servidores locais verifica também a abertura real do case sem perder a sessão do Aquário.
 
 <a id="captura-html"></a>
 ### 4.3.3-B — Prova isolada de HTML-in-Canvas

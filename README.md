@@ -2,6 +2,8 @@
 
 Experiência web de um ambiente aquático visto de cima, inspirada no trabalho de [Shu Ding](https://shud.in/): peixes com nado orgânico, água interativa, iluminação e sombras.
 
+**Etapa 4.6 — [Validação conjunta](docs/validacao-conjunta.md).** Ícone V na aba e botão de tema com os destinos Escuro e Claro. Comparação das quatro composições em duas larguras, navegação até o case local e medições com 49 peixes.
+
 **Etapa 4.5 — [Responsividade e acessibilidade](docs/interacoes-controles.md#acessibilidade).** No desktop, consulte o guia de teclado e mouse. No modo móvel, abra “Ações do lago” na seção Interações. A página permanece em repouso até a ativação.
 
 **Etapa 4.4 — [Atalhos, gestos e alimentação](docs/interacoes-controles.md#controles).** R reinicia o lago ativo mantendo o tema e a pausa. Os cinco grãos ficam dentro da área do lago, inclusive nos cantos.
@@ -77,7 +79,7 @@ A página usa módulos JavaScript, instruções em HTML e uma cena WebGL2 no doc
 
 Abra este repositório como projeto no Codex e envie:
 
-> Leia AGENTS.md e os documentos indicados aqui. Retome por docs/continuidade.md. Não avance à Etapa 4.6 sem pedido explícito.
+> Leia AGENTS.md e os documentos indicados aqui. Retome por docs/continuidade.md. Não avance à Etapa 5 sem pedido explícito.
 
 A conversa anterior não precisa estar disponível: as decisões relevantes devem permanecer nos arquivos. Ao terminar cada etapa futura, atualizar o documento de continuidade com o que foi feito, como foi verificado e o próximo passo.
 
@@ -123,6 +125,7 @@ python tools/susto.py
 python tools/alimentacao.py
 python tools/acessibilidade.py
 python tools/controles.py
+python tools/conjunta.py  # requer também o portfólio local em 4173
 python tools/destino_alimento.py
 python tools/reacoes.py
 python tools/cardume.py
