@@ -4,6 +4,8 @@
 
 ## Estado atual
 
+**P3.1 do case preparada localmente em 20/12/2026.** [Seleção, enquadramentos e conferência em duas larguras](portfolio/p3-1/README.md). Capa e site do portfólio preservados. Próximo passo editorial é revisar a prova antes de autorizar a P3.2.
+
 **Etapa 4.6 validada localmente em 20/12/2026 sobre c9154d8.** [Relatório, oito capturas e oito medições](validacao-conjunta.md). Os testes passaram nas configurações avaliadas. O case real abriu em outra aba sem alterar a cena pausada. Entre 59,96 e 60,00 desenhos por segundo no Chrome local. Sobreposição mais intensa em retrato. No fechamento, adicionamos o ícone V à aba e o rótulo “Escuro” ao botão. Motor preservado.
 
 **4.5 implementada localmente em 20/12/2026.** [Testes de acessibilidade e dez capturas e recortes](interacoes-controles.md#acessibilidade). Guia com teclas e mouse no desktop, seletor reservado ao layout móvel. “Ver projeto” abre o case local em nova aba nos dois temas, preservando a aba do Aquário. Verificados foco, contraste estático, semântica, zoom de 200%, rolagem e comandos emulados nos dois temas. Passaram os testes de controles, imersão, página editorial, refração e temas. Faltam leitor de tela e celular físicos. Sem alterações no motor.

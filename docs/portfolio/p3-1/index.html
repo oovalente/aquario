@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aquário · Prova de enquadramentos</title>
+<style>
+*{box-sizing:border-box}
+body{background:#f5f5f3;color:#292929;font:16px/1.5 system-ui;margin:24px auto;padding:0 12px;max-width:804px}
+main{container-type:inline-size}
+#mobile:checked~main{max-width:308px;margin:auto}
+label{cursor:pointer}
+section{margin:32px 0}
+h1{font-size:24px} h2{font-size:17px}
+figure{margin:0;min-width:0}
+figcaption{font-size:13px;color:#505050;padding:5px 0 14px}
+img{display:block;width:100%;height:auto}
+a{display:block}
+.dupla,.grupo,.celulares{display:grid;gap:8px;grid-template-columns:repeat(2,1fr)}
+.dupla{max-width:368px;margin:auto}
+.grupo{grid-template-columns:repeat(5,1fr)}
+.luz{max-width:610px;margin:auto;overflow:auto}
+.luz figure{width:610px}
+.luz figcaption{position:sticky;left:0;width:250px}
+.luz img{width:610px}
+@container(max-width:560px){
+.grupo{grid-template-columns:repeat(2,1fr)}
+.celulares{grid-template-columns:1fr}
+}
+</style>
+<h1>Aquário · Prova de enquadramentos</h1>
+<p>Abra cada imagem para examinar o original. A capa ilustrativa permanece no portfólio.</p>
+<input type="checkbox" id="mobile"> <label for="mobile">Simular coluna de 308 px</label>
+<main>
+<section><h2>02 / I02 · A curva da Kohaku</h2>
+<div class="dupla">
+<figure><a href="../../evidencias/carpas-2.2.7/koi-01-branco-reta.png"><img src="../../evidencias/carpas-2.2.7/koi-01-branco-reta.png" alt="Corpo em linha"></a><figcaption>Corpo em linha</figcaption></figure>
+<figure><a href="../../evidencias/carpas-2.2.7/koi-01-branco-curva.png"><img src="../../evidencias/carpas-2.2.7/koi-01-branco-curva.png" alt="Corpo em curva"></a><figcaption>Corpo em curva</figcaption></figure>
+</div></section>
+<section><h2>03 / HTML-in-Canvas · A água sobre as letras</h2>
+<p>Observe a mesma linha em repouso e sob a onda. Em telas estreitas, deslize a imagem para ler o restante.</p>
+<div class="luz" id="claro" tabindex="0" role="region" aria-label="Refração no branco">
+<figure><a href="../../evidencias/calibracao/calma-claro-atual.png"><img src="../../evidencias/calibracao/calma-claro-atual.png" alt="Branco · água calma"></a><figcaption>Branco · água calma</figcaption></figure>
+<figure><a href="../../evidencias/calibracao/onda-claro-atual.png"><img src="../../evidencias/calibracao/onda-claro-atual.png" alt="Branco · passagem da onda"></a><figcaption>Branco · passagem da onda</figcaption></figure>
+</div>
+<div class="luz" id="jade" tabindex="0" role="region" aria-label="Refração no Jade">
+<figure><a href="../../evidencias/calibracao/calma-jade-atual.png"><img src="../../evidencias/calibracao/calma-jade-atual.png" alt="Jade profundo · água calma"></a><figcaption>Jade profundo · água calma</figcaption></figure>
+<figure><a href="../../evidencias/calibracao/onda-jade-atual.png"><img src="../../evidencias/calibracao/onda-jade-atual.png" alt="Jade profundo · passagem da onda"></a><figcaption>Jade profundo · passagem da onda</figcaption></figure>
+</div>
+</section>
+<section><h2>04 / I05 · Estudos de direção artística com IA</h2>
+<figure><a href="../../conceitos/marfim-claro.png"><img src="../../conceitos/marfim-claro.png" alt="Marfim · estudo anterior à escolha do branco liso"></a><figcaption>Marfim · estudo anterior à escolha do branco liso</figcaption></figure>
+<figure><a href="../../conceitos/jade-profundo.png"><img src="../../conceitos/jade-profundo.png" alt="Jade profundo · estudo da luz no escuro"></a><figcaption>Jade profundo · estudo da luz no escuro</figcaption></figure>
+</section>
+<section><h2>04 / I06 · Butterfly platinada</h2>
+<figure><a href="../../conceitos/carpas/koi-05-butterfly-platinada.png"><img src="../../conceitos/carpas/koi-05-butterfly-platinada.png" alt="Prancha conceitual criada com IA"></a><figcaption>Prancha conceitual criada com IA</figcaption></figure>
+<div class="dupla">
+<figure><a href="../../evidencias/carpas-2.2.7/koi-05-branco-curva.png"><img src="../../evidencias/carpas-2.2.7/koi-05-branco-curva.png" alt="Motor · branco"></a><figcaption>Motor · branco</figcaption></figure>
+<figure><a href="../../evidencias/carpas-2.2.7/koi-05-jade-curva.png"><img src="../../evidencias/carpas-2.2.7/koi-05-jade-curva.png" alt="Motor · Jade"></a><figcaption>Motor · Jade</figcaption></figure>
+</div></section>
+<section><h2>04 / I07 · Cinco modelos de carpa</h2>
+<div class="grupo">
+<figure><a href="../../evidencias/carpas-2.2.7/koi-01-branco-reta.png"><img src="../../evidencias/carpas-2.2.7/koi-01-branco-reta.png" alt="Kohaku"></a><figcaption>Kohaku</figcaption></figure>
+<figure><a href="../../evidencias/carpas-2.2.7/koi-02-branco-reta.png"><img src="../../evidencias/carpas-2.2.7/koi-02-branco-reta.png" alt="Tancho"></a><figcaption>Tancho</figcaption></figure>
+<figure><a href="../../evidencias/carpas-2.2.7/koi-03-branco-reta.png"><img src="../../evidencias/carpas-2.2.7/koi-03-branco-reta.png" alt="Sanke"></a><figcaption>Sanke</figcaption></figure>
+<figure><a href="../../evidencias/carpas-2.2.7/koi-04-branco-reta.png"><img src="../../evidencias/carpas-2.2.7/koi-04-branco-reta.png" alt="Ogon dourada"></a><figcaption>Ogon dourada</figcaption></figure>
+<figure><a href="../../evidencias/carpas-2.2.7/koi-05-branco-reta.png"><img src="../../evidencias/carpas-2.2.7/koi-05-branco-reta.png" alt="Butterfly platinada"></a><figcaption>Butterfly platinada</figcaption></figure>
+</div></section>
+<section><h2>05 / I09 · Cena ativa no desktop</h2>
+<figure><a href="../../evidencias/validacao-conjunta/1774-branco-ativo.png"><img src="../../evidencias/validacao-conjunta/1774-branco-ativo.png" alt="Branco · 1774 px"></a><figcaption>Branco · 1774 px</figcaption></figure>
+<figure><a href="../../evidencias/validacao-conjunta/1774-jade-ativo.png"><img src="../../evidencias/validacao-conjunta/1774-jade-ativo.png" alt="Jade profundo · 1774 px"></a><figcaption>Jade profundo · 1774 px</figcaption></figure>
+</section>
+<section><h2>05 / I10 · Cena ativa em celular emulado</h2>
+<div class="celulares">
+<figure><a href="../../evidencias/validacao-conjunta/390-branco-ativo.png"><img src="../../evidencias/validacao-conjunta/390-branco-ativo.png" alt="Branco · 390 px"></a><figcaption>Branco · 390 px</figcaption></figure>
+<figure><a href="../../evidencias/validacao-conjunta/390-jade-ativo.png"><img src="../../evidencias/validacao-conjunta/390-jade-ativo.png" alt="Jade profundo · 390 px"></a><figcaption>Jade profundo · 390 px</figcaption></figure>
+</div></section>
+</main>
+</html>

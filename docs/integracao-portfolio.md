@@ -2,12 +2,14 @@
 
 ## Responsabilidades
 
-- `oovalente/aquario`: documentação principal, implementação futura, recursos da experiência, validação e evidências.
+- `oovalente/aquario`: documentação principal, implementação, recursos da experiência, validação e evidências.
 - [oovalente/valentim-portfolio](https://github.com/oovalente/valentim-portfolio): apresentação profissional, página do case, capa, narrativa e acesso à demonstração.
 
 Depois da separação, os documentos deste repositório são a fonte principal do Aquário. Cópias antigas em `docs/aquario/` no portfólio representam a etapa de planejamento original; evitar mantê-las como duas especificações concorrentes.
 
 ## Estrutura existente no portfólio
+
+A [prova de enquadramentos da P3.1](portfolio/p3-1/README.md) reúne os originais para revisão editorial e preserva a capa ilustrativa no portfólio.
 
 O site é estático, com HTML/CSS e JavaScript em módulos. Seu conteúdo é mantido em `content/portfolio.json` e as páginas são geradas por `tools/build_portfolio.py`.
 
