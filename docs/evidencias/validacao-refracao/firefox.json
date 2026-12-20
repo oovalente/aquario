@@ -1,0 +1,18 @@
+[
+  {
+    "browser": "firefox",
+    "version": "162.0",
+    "theme": "claro",
+    "mode": "overlay",
+    "capture": false,
+    "webgl2": true
+  },
+  {
+    "browser": "firefox",
+    "version": "162.0",
+    "theme": "jade",
+    "mode": "overlay",
+    "capture": false,
+    "webgl2": true
+  }
+]

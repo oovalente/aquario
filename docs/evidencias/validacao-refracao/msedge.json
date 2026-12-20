@@ -1,0 +1,18 @@
+[
+  {
+    "browser": "msedge",
+    "version": "159.0.4402.72",
+    "theme": "claro",
+    "mode": "capture",
+    "capture": true,
+    "webgl2": true
+  },
+  {
+    "browser": "msedge",
+    "version": "159.0.4402.72",
+    "theme": "jade",
+    "mode": "capture",
+    "capture": true,
+    "webgl2": true
+  }
+]

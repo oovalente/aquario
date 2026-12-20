@@ -1,0 +1,18 @@
+[
+  {
+    "browser": "chrome",
+    "version": "159.0.8154.110",
+    "theme": "claro",
+    "mode": "capture",
+    "capture": true,
+    "webgl2": true
+  },
+  {
+    "browser": "chrome",
+    "version": "159.0.8154.110",
+    "theme": "jade",
+    "mode": "capture",
+    "capture": true,
+    "webgl2": true
+  }
+]

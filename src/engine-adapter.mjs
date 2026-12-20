@@ -80,9 +80,15 @@ function mountOverlay(container, interactive, population, ready, fail, bindInput
       engine = win.motor.start({ mode: 'overlay', clearWater: 1, jade, editorial, fish: population.length, population, maxDpr: 1, interactive })
       const canvas = frame.contentDocument.querySelector('canvas')
       canvas.addEventListener('webglcontextlost', fail, { once:true })
-      new win.MutationObserver(() => {
+      const observer = new win.MutationObserver(() => {
         if (frame.isConnected && !canvas.isConnected) fail()
-      }).observe(frame.contentDocument.documentElement, { childList:true })
+      })
+      observer.observe(frame.contentDocument.documentElement, { childList:true })
+      // No Firefox, a remoção voluntária do iframe também dispara webglcontextlost.
+      inputs.signal.addEventListener('abort', () => {
+        canvas.removeEventListener('webglcontextlost', fail)
+        observer.disconnect()
+      }, { once: true })
       ready()
     } catch (error) {
       console.error(error)

@@ -91,6 +91,10 @@ A [composição editorial](../src/water/editorial.glsl) reaproveita a inclinaç�
 
 - **4.3.3 — Estudo da refração.** Avaliar captura do HTML, suporte, alinhamento, custo e seleção de texto. HTML-in-Canvas continua experimental. Garantir sobreposição com HTML estável quando a refração estiver indisponível.
 
+### 4.3.3-E — Compatibilidade e desempenho
+
+[Validação nos três navegadores](validacao-refracao.md) com correção do encerramento voluntário no Firefox. A captura e o Overlay mantêm os valores aprovados na etapa D.
+
 ### 4.4 — Atalhos, gestos e alimentação
 
 Preservar W, Espaço, A, Enter e T. Alimentar com cinco grãos por clique ou toque em área livre. Permitir ondas sobre a coluna sem alimentar durante seleção, arraste, navegação ou troca de tema. Revisar distribuição nas margens e cantos. Distinguir encerramento de reinício com pausa preservada (RF-09). R e H continuam sugestões sem decisão.
