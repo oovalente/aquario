@@ -2,7 +2,9 @@
 
 Experiência web de um ambiente aquático visto de cima, inspirada no trabalho de [Shu Ding](https://shud.in/): peixes com nado orgânico, água interativa, iluminação e sombras.
 
-**Etapa 4.3.2 — [Água e luz sobre a página](docs/interacoes-controles.md#agua-editorial).** Com W ativo, mova o ponteiro sobre os parágrafos ou pressione A para ver as ondas. A luz atravessa o conteúdo. As letras permanecem no lugar.
+**Etapa 4.3.3-C — [Refração integrada](docs/interacoes-controles.md#refracao).** Pressione W e mova o ponteiro sobre o artigo. Quando HTML-in-Canvas está disponível, a água deforma a página nos dois temas. Para comparar com o [Overlay local](http://127.0.0.1:8765/?modo=overlay), acrescente `?modo=overlay` à URL.
+
+**Etapa 4.3.2 — [Água e luz sobre a página](docs/interacoes-controles.md#agua-editorial).** Com W ativo, mova o ponteiro sobre os parágrafos ou pressione A para ver as ondas. A luz atravessa o conteúdo. No Overlay, as letras permanecem no lugar.
 
 **Etapa 4.3.1 — [Peixes e sombras sobre o conteúdo](docs/interacoes-controles.md#peixes).** Pressione W para ativar a camada transparente. O texto continua selecionável. Clique em área livre para alimentar.
 
@@ -63,13 +65,13 @@ Pessoa -> teclado e gestos -> controlador -> adaptador -> motor WebGL2
                                                 imagem no canvas
 ```
 
-A página usa módulos JavaScript, instruções em HTML e uma cena WebGL2 em iframe de mesma origem. A [lista de indivíduos](src/fish/population.mjs) é recriada ao iniciar. A posição inicial e os padrões são definidos. As trajetórias variam.
+A página usa módulos JavaScript, instruções em HTML e uma cena WebGL2 no documento principal ou, no Overlay, em iframe de mesma origem. A [lista de indivíduos](src/fish/population.mjs) é recriada ao iniciar. A posição inicial e os padrões são definidos. As trajetórias variam.
 
 ## Como continuar em outra conversa
 
 Abra este repositório como projeto no Codex e envie:
 
-> Leia AGENTS.md e os documentos indicados aqui. Retome por docs/continuidade.md. Não avance à Etapa 4.3.3 sem pedido explícito.
+> Leia AGENTS.md e os documentos indicados aqui. Retome por docs/continuidade.md. Não avance à Etapa 4.3.3-D sem pedido explícito.
 
 A conversa anterior não precisa estar disponível: as decisões relevantes devem permanecer nos arquivos. Ao terminar cada etapa futura, atualizar o documento de continuidade com o que foi feito, como foi verificado e o próximo passo.
 
@@ -101,6 +103,7 @@ python tools/comparar_carpas.py --butterfly
 python tools/harmonia.py
 python tools/comparar_carpas.py
 python tools/editorial.py
+python tools/refracao.py  # integração e falhas simuladas no Chrome
 python tools/captura_html.py  # prova isolada, requer HTML-in-Canvas
 python tools/sobreposicao.py
 python tools/agua_editorial.py

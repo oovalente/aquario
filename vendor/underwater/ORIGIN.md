@@ -81,3 +81,7 @@ O gerador seleciona `src/water/editorial.glsl` com a opção `editorial` em modo
 ## Etapa 4.3.2 — Luz da superfície sobre a página
 
 O trecho local `src/water/editorial.glsl` combina inclinação, cáusticas e reflexos do motor de Shu Ding com a camada transparente de 4.3.1. A alteração se limita à composição editorial. O gerador reproduz a cópia adaptada. A simulação e a cópia original permanecem intactas.
+
+## Etapa 4.3.3-C — Captura editorial
+
+A captura HTML-in-Canvas, a refração e a dispersão vêm do motor original. O gerador local adapta a composição da textura em `src/water/editorial.glsl`, o primeiro desenho, o tratamento de erros, a pausa, a entrada e a restauração síncrona. A seleção entre captura e Overlay pertence a `src/engine-adapter.mjs`. A distribuição original permanece intacta.

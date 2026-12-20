@@ -30,7 +30,7 @@ with sync_playwright() as pw:
                                 has_touch=touch, reduced_motion='reduce')
         page.set_default_timeout(15000)
         page.route('**/adaptado/underwater.js', probe)
-        page.goto('http://127.0.0.1:8765/' + path)
+        page.goto('http://127.0.0.1:8765/' + path + '?modo=overlay')
         # Isolar o realce de toque do Chrome na comparação dos pixels do lago.
         page.add_style_tag(content='#tema { -webkit-tap-highlight-color: transparent }')
         assert page.locator('h1').inner_text() == 'Aquário'

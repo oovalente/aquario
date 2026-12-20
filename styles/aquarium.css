@@ -104,6 +104,14 @@ dd { margin: 0 }
 
 .em-cena #tema { z-index: 2 }
 
+/* O motor copia o estilo inicial. Manter o documento capturado ligado ao tema. */
+[data-underwater="body"] > main { display: flow-root }
+[data-underwater="body"] { color: var(--ink) !important }
+[data-underwater="stage"] { background: var(--paper) !important }
+.em-cena:has([data-lago="jade"]) [data-underwater="stage"] {
+  background-image: radial-gradient(ellipse 65% 68% at 48% 48%, #10574d, transparent) !important;
+}
+
 @media (max-width: 760px) {
   body { --side: 20px; --top: 24px }
   #editorial { margin-left: var(--side); padding: 0; border: none }

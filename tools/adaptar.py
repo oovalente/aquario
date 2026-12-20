@@ -258,7 +258,7 @@ prefix = replace_once(prefix, anchor, '${J&&jade?`\n' + jade + '`:J?`\n  // Over
 body = replace_once(body, 'let $={...SQ};', 'let $={...SQ,jade:J.jade===true,editorial:J.editorial===true};')
 # 4.3.1: camada transparente somente na página editorial.
 editorial = (root.parents[1] / 'src/water/editorial.glsl').read_text(encoding='utf8')
-prefix = replace_once(prefix, '${J&&jade?`', '${J&&editorial?`' + editorial + '`:J&&jade?`')
+prefix = replace_once(prefix, '${J&&jade?`', '${editorial?`' + editorial + '`:J&&jade?`')
 silver = (fish_dir / 'jade.glsl').read_text(encoding='utf8')
 prefix = replace_once(prefix, 'NQ=`#version', 'NQ=(jade)=>`#version')
 prefix = replace_once(prefix, 'fish:VJ(J,IQ,NQ)', 'fish:VJ(J,IQ,NQ(this.params.jade))')
@@ -282,12 +282,35 @@ setJade(value) {
   [programs.fish, programs.otherFish] = [programs.otherFish, programs.fish];
   [programs.composite, programs.otherComposite] = [programs.otherComposite, programs.composite];
   j.params.jade = value;
+  if (G) {
+    kJ = true;
+    G.canvas.requestPaint();
+    return;
+  }
   // O fundo editorial muda imediatamente, inclusive se a pausa vier antes do próximo quadro.
   if ((pausedAt !== null || j.params.editorial) && lastCounts) {
     const [fish,bubbles,plants,pellets] = lastCounts;
     j.render(FJ,TJ,0,U,fish,F,bubbles,T,plants,I,pellets,true);
   }
 },""")
+# 4.3.3-C: a página controla os atalhos e a alimentação. A captura já recebe
+# pointermove nativo e deve restaurar o documento antes de montar o Overlay.
+for handler in ['p', 'GJ', 's']:
+    marker = handler + '=(O)=>{if(pausedAt!==null)return;'
+    body = replace_once(body, marker, marker + 'if(G&&$.editorial)return;')
+body = replace_once(body, 'if(typeof O.startViewTransition', 'if(!$.editorial&&typeof O.startViewTransition')
+body = replace_once(body, 'if(O&&!qJ&&typeof v.startViewTransition', 'if(!$.editorial&&O&&!qJ&&typeof v.startViewTransition')
+body = replace_once(body, 'KJ(!1)},e=', 'KJ(!1);J.onCaptureError?.()},e=')
+body = replace_once(body, 'j.uploadElement(G.stage),kJ=!1}catch{}if(j.hasPage)try{$J()}',
+    '''j.uploadElement(G.stage),kJ=!1}catch(error){C(error);return}
+    if(j.hasPage)try{
+      const first = !lastCounts;
+      if(pausedAt !== null && lastCounts){
+        const [fish,bubbles,plants,pellets] = lastCounts;
+        j.render(FJ,TJ,0,U,fish,F,bubbles,T,plants,I,pellets,true);
+      }else $J();
+      if(first) J.onFirstPaint?.();
+    }''')
 target = root / 'adaptado/underwater.js'
 generated = (prefix + 'function uQ(J={}){' + clock + body).encode()
 if args.check:

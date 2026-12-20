@@ -31,7 +31,7 @@ with sync_playwright() as pw:
     errors = []
     page.on('pageerror',lambda e: errors.append(str(e)))
     page.route('**/adaptado/underwater.js',probe)
-    page.goto('http://127.0.0.1:8765/')
+    page.goto('http://127.0.0.1:8765/' + '?modo=overlay')
     page.evaluate('document.fonts.ready')
     original = page.locator('header').bounding_box()
     page.keyboard.press('w')

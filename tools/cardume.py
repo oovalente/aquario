@@ -8,7 +8,7 @@ engine = Path('vendor/underwater/adaptado/underwater.js')
 with sync_playwright() as pw:
     browser = pw.chromium.launch(channel='chrome')
     page = browser.new_page(viewport=dict(width=1000, height=700), device_scale_factor=1)
-    page.goto(url)
+    page.goto(url + '?modo=overlay')
     print(browser.version)
     print(json.dumps(page.evaluate("""async code => {
       const {createPopulation}=await import('./src/fish/population.mjs')

@@ -43,7 +43,7 @@ with sync_playwright() as pw:
         assert pos > 0
         page.keyboard.press('w')
         page.wait_for_function("document.querySelector('#estado').textContent==='Em execução'")
-        assert page.locator('#editorial').is_visible() and page.locator('iframe').is_visible()
+        assert page.locator('#editorial').is_visible() and page.locator('iframe,canvas').is_visible()
         page.keyboard.press('w')
         assert page.locator('h1').is_visible() and page.evaluate('scrollY') == pos
         assert not errors, errors

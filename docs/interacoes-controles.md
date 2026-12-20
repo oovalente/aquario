@@ -34,7 +34,7 @@ Com o [servidor local](../README.md) na porta 8765, executar `python tools/imers
 <a id="plano"></a>
 ## Planejamento revisado em 19/12/2026
 
-A [composição editorial](direcao-artistica.md#página-editorial-e-aquário-ativo) substitui a proposta de manter as instruções no rodapé. O diagnóstico acima descreve a versão existente. A página em repouso foi implementada em 4.2. A sobreposição começou em 4.3.1. A iluminação da superfície entrou em 4.3.2. A captura foi testada isoladamente em 4.3.3-B. A integração e as etapas 4.4 a 4.6 continuam planejadas.
+A [composição editorial](direcao-artistica.md#página-editorial-e-aquário-ativo) substitui a proposta de manter as instruções no rodapé. O diagnóstico acima descreve a versão existente. A página em repouso foi implementada em 4.2. A sobreposição começou em 4.3.1. A iluminação da superfície entrou em 4.3.2. A captura foi testada isoladamente em 4.3.3-B. A integração entrou em 4.3.3-C. A calibração continua pendente.
 
 <a id="editorial"></a>
 ### 4.2 — Composição editorial e identidade visual
@@ -116,3 +116,16 @@ Em 19/12/2026, com o servidor local na porta 8765, rodamos `python tools/captura
 [Claro antes](evidencias/captura-html/claro-antes.png) · [Claro com onda](evidencias/captura-html/claro-onda.png) · [Jade antes](evidencias/captura-html/jade-antes.png) · [Jade com onda](evidencias/captura-html/jade-onda.png)
 
 O teste separado `python tools/sobreposicao.py` passou nos dois temas. Permanecem em aberto a integração com os 49 peixes, a precisão do clique durante a distorção, outros navegadores, telas menores e custo de renderização.
+
+<a id="refracao"></a>
+### 4.3.3-C — Refração integrada em 20/12/2026
+
+W carrega o motor adaptado sob demanda. Em navegadores compatíveis, o artigo real passa para o canvas do documento principal. A textura da página usa os deslocamentos de cor do motor de Shu Ding sob a composição editorial existente. O primeiro quadro confirma a inicialização. O botão mantém a posição com `flow-root`. O ponteiro chega diretamente ao motor e a página continua responsável pelos atalhos e pelo clique para alimentar.
+
+T ou o botão atualiza o fundo, as letras e os programas gráficos sem recriar o lago. Na pausa, um novo desenho usa os dados congelados. W restaura o HTML. A ausência da API, um erro de captura ou 12 segundos sem primeiro quadro levam ao Overlay em iframe. Também é possível usar `?modo=overlay`. A recuperação após falha recria os peixes e a água, preservando tema e pausa. Sem WebGL2 permanece o artigo estático.
+
+**Evidências no Chrome 159.0.8154.110** — [Branco](evidencias/refracao/claro.png) e [Jade](evidencias/refracao/jade.png), 1436 × 830, mesmo quadro pausado após movimento rápido. As franjas coloridas podem encobrir palavras. A intensidade original permanece sem calibração.
+
+- `python tools/refracao.py` passou nas duas entradas. Foram observados 49 identificadores únicos, seleção de texto, uma porção de cinco grãos, troca de tema na pausa sem mudança de posições ou tempo, retomada, encerramento e reinício. O Overlay funcionou sem API, com exceção no envio da textura e com falha durante a pausa.
+- Passaram `editorial.py`, `abas.py --temas` e `validar_temas.py`, incluindo o caminho estático sem WebGL2. Os testes dependentes do iframe usam explicitamente o Overlay. Passaram também `sobreposicao.py`, `imersao.py`, `cardume.py` e `agua_editorial.py`. Este último passou a localizar os glifos pela cor atual do parágrafo, pois o limite anterior excluía o cinza editorial. A média sobre glifos com ondas foi 95,8 no branco e 186,7 no Jade, na escala de 0 a 255.
+- `python -O tools/adaptar.py --check` confirmou a reprodução do motor adaptado. Outros navegadores, aparelhos físicos e custo da captura continuam sem validação nesta etapa.

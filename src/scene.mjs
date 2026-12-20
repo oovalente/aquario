@@ -45,8 +45,8 @@ export function createScene(container, update, bindInput) {
     start, end,
     toggleTheme() {
       const jade = container.dataset.lago !== 'jade'
-      if (ready) scene.setJade(jade)
       container.dataset.lago = jade ? 'jade' : 'claro'
+      scene?.setJade(jade)
       render()
     },
     togglePause() {

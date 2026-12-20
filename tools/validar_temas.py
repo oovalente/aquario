@@ -43,7 +43,7 @@ with sync_playwright() as pw:
     browser = pw.chromium.launch(channel='chrome')
     page = browser.new_page(viewport=dict(width=1000,height=700))
     page.route('**/adaptado/underwater.js', instrument)
-    page.goto(url)
+    page.goto(url + '?modo=overlay')
     page.keyboard.press('w')
     page.wait_for_function("document.querySelector('#estado').textContent==='Em execução'")
     frame = page.frames[1]

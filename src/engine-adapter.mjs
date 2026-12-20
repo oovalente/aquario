@@ -1,5 +1,59 @@
-// O documento próprio limita os eventos globais à superfície do lago.
 export function mount(container, interactive, population, ready, fail, bindInput) {
+  let engine, alternative, stopped = false, paused = false
+  const overlay = () => mountOverlay(container, interactive, population, () => {
+    if (paused) alternative.pause()
+    ready()
+  }, fail, bindInput)
+  if (!container.hasAttribute('data-lago') ||
+      new URLSearchParams(location.search).get('modo') === 'overlay') return overlay()
+
+  const inputs = new AbortController()
+  const timer = setTimeout(fallback, 12000)
+  function release() {
+    clearTimeout(timer)
+    inputs.abort()
+    engine?.stop()
+    engine = null
+  }
+  function fallback() {
+    if (stopped || alternative) return
+    release()
+    alternative = overlay()
+  }
+  async function capture() {
+    const motor = await import('../vendor/underwater/adaptado/underwater.js')
+    if (stopped || alternative) return
+    if (!motor.isCaptureSupported()) return fallback()
+    engine = motor.start({
+      mode: 'capture', editorial: true, clearWater: 1, maxDpr: 1, interactive,
+      jade: container.dataset.lago === 'jade', population, fish: population.length,
+      onCaptureError: () => queueMicrotask(fallback),
+      onFirstPaint() {
+        clearTimeout(timer)
+        ready()
+      }
+    })
+    bindInput?.(window, inputs.signal)
+  }
+  capture().catch(fallback)
+  return {
+    setJade(value) { (alternative ?? engine)?.setJade(value) },
+    pause() { paused = true; (alternative ?? engine)?.pause() },
+    resume() { paused = false; (alternative ?? engine)?.resume() },
+    feed(x = innerWidth / 2, y = innerHeight / 2) { (alternative ?? engine)?.feed(x,y) },
+    splash() {
+      if (alternative) alternative.splash()
+      else engine?.splash(innerWidth / 2, innerHeight / 2)
+    },
+    stop() {
+      stopped = true
+      release()
+      alternative?.stop()
+    }
+  }
+}
+
+function mountOverlay(container, interactive, population, ready, fail, bindInput) {
   const frame = document.createElement('iframe')
   frame.title = 'Lago interativo visto de cima'
   frame.src = 'cena.html'
@@ -38,12 +92,12 @@ export function mount(container, interactive, population, ready, fail, bindInput
   container.append(frame)
   return {
     setJade(jade) {
-      engine.setJade(jade)
+      engine?.setJade(jade)
     },
-    pause: () => engine.pause(),
-    resume: () => engine.resume(),
-    feed: (x = frame.clientWidth / 2, y = frame.clientHeight / 2) => engine.feed(x, y),
-    splash: () => engine.splash(frame.clientWidth / 2, frame.clientHeight / 2),
+    pause: () => engine?.pause(),
+    resume: () => engine?.resume(),
+    feed: (x = frame.clientWidth / 2, y = frame.clientHeight / 2) => engine?.feed(x, y),
+    splash: () => engine?.splash(frame.clientWidth / 2, frame.clientHeight / 2),
     stop() {
       clearTimeout(timer)
       inputs.abort()

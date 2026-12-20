@@ -29,4 +29,7 @@
   rgb = mix(rgb, tint, shine);
   alpha += (1.0 - alpha) * shine;
   o = vec4(rgb, clamp(alpha, 0.0, 1.0));
+  ${J ? "" : `
+  // Na captura, a textura refratada ocupa o espaço transparente do Overlay.
+  o = vec4(o.rgb + (1.0 - o.a) * toSrgb(col), 1.0);`}
   oB = vec4(fishHot * (1.0 - leaf.a), 1.0);

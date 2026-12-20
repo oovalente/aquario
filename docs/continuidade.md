@@ -1,8 +1,10 @@
 # Continuidade do Aquário
 
-Última atualização: 19/12/2026.
+Última atualização: 20/12/2026.
 
 ## Estado atual
+
+**4.3.3-C implementada localmente em 20/12/2026.** [Refração integrada, testes e capturas](interacoes-controles.md#refracao). Os 49 peixes compartilham a mesma simulação ao alternar temas. Validamos no Chrome a captura e o retorno ao Overlay. Ondas fortes ainda dificultam a leitura. A calibração fica para 4.3.3-D.
 
 **4.3.3-B em 19/12/2026.** [Prova isolada de captura](interacoes-controles.md#captura-html) validada no Chrome nos dois temas. O teste de sobreposição também passou. O produto segue em Overlay. Próximo passo sob autorização é avaliar a integração em 4.3.3-C.
 
@@ -94,14 +96,14 @@ O vídeo foi examinado visualmente por amostragem. Não foi analisado o áudio. 
 | Motor de referência | Original preservado e adaptação local testada no Chrome. |
 | Tecnologia | HTML/CSS, módulos JavaScript e WebGL2 propostos; sem framework escolhido. |
 | Backend | Fora do escopo inicial. |
-| HTML-in-Canvas | Estudo opcional em 4.3.3, sem bloquear a V1. |
+| HTML-in-Canvas | Captura quando disponível, com Overlay alternativo. |
 | Identidade visual | Lago ornamental minimalista e naturalista com carpas e pequenos cardumes. A [direção artística](direcao-artistica.md) reúne os conceitos definitivos de Branco liso (água incolor) e Jade profundo. A cena tem 49 peixes. A calibração gráfica permanece aberta. |
 | Publicação e URL da demo | Não definidas. Criar o repositório não publica uma aplicação. |
 | Portfólio | Case existente continua conceitual; publicação editorial futura. |
 
 ## Próximo passo
 
-Avaliar as capturas e medir em celular físico. Aguardar autorização para iniciar a Etapa 4.3.3. Manter como pendências de validação o comportamento dos grãos nas bordas e a experiência imersiva em telas e dispositivos reais. Revisar a leitura dos véus sobre branco, inclusive perto das bordas. Permanecem em aberto toque e rolagem em celular, outro motor de navegador, sessões prolongadas e medição de memória gráfica.
+Avaliar as capturas e medir em celular físico. Aguardar autorização para iniciar a Etapa 4.3.3-D. Manter como pendências de validação o comportamento dos grãos nas bordas e a experiência imersiva em telas e dispositivos reais. Revisar a leitura dos véus sobre branco, inclusive perto das bordas. Permanecem em aberto toque e rolagem em celular, outro motor de navegador, sessões prolongadas e medição de memória gráfica.
 
 A execução e os testes estão no [README](../README.md).
 

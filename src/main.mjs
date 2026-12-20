@@ -50,12 +50,12 @@ function bindInput(win, signal) {
   }, options)
   window.addEventListener('pointermove', event => {
     if (down && Math.hypot(event.clientX - down.clientX, event.clientY - down.clientY) > 10) down = null
-    if (state.running) win.dispatchEvent(new win.PointerEvent('pointermove', event))
+    if (win !== window && state.running) win.dispatchEvent(new win.PointerEvent('pointermove', event))
   }, options)
   document.documentElement.addEventListener('pointerleave', event => {
     // No toque, pointerleave pode anteceder o clique da mesma interação.
     if (event.pointerType === 'mouse') down = null
-    win.document.documentElement.dispatchEvent(new win.PointerEvent('pointerleave'))
+    if (win !== window) win.document.documentElement.dispatchEvent(new win.PointerEvent('pointerleave'))
   }, options)
   window.addEventListener('pointercancel', () => { down = null }, options)
   window.addEventListener('click', event => {
