@@ -4,7 +4,9 @@
 
 ## Estado atual
 
-**P3.1 do case preparada localmente em 20/12/2026.** [Seleção, enquadramentos e conferência em duas larguras](portfolio/p3-1/README.md). Capa e site do portfólio preservados. Próximo passo editorial é revisar a prova antes de autorizar a P3.2.
+**P3.2 preparada localmente em 20/12/2026.** [Diagramas do motor, HTML-in-Canvas e uso da IA](portfolio/p3-2/README.md). Seis provas, quatro larguras verificadas no Chrome. Revisão editorial pendente. Portfólio e aplicação preservados. P3.3 aguarda autorização.
+
+**P3.1 do case enviada ao GitHub em 8390261.** [Seleção, enquadramentos e conferência em duas larguras](portfolio/p3-1/README.md). Capa e site do portfólio preservados.
 
 **Etapa 4.6 validada localmente em 20/12/2026 sobre c9154d8.** [Relatório, oito capturas e oito medições](validacao-conjunta.md). Os testes passaram nas configurações avaliadas. O case real abriu em outra aba sem alterar a cena pausada. Entre 59,96 e 60,00 desenhos por segundo no Chrome local. Sobreposição mais intensa em retrato. No fechamento, adicionamos o ícone V à aba e o rótulo “Escuro” ao botão. Motor preservado.
 

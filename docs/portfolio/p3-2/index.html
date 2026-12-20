@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aquário · Diagramas do case</title>
+<style>
+@font-face{font-family:Inter;src:url(../../../assets/fonts/inter/inter.ttf)}
+@font-face{font-family:Space;src:url(../../../assets/fonts/space-grotesk/space-grotesk.ttf)}
+@font-face{font-family:Plex;src:url(../../../assets/fonts/ibm-plex-mono/ibm-plex-mono.ttf)}
+body{margin:32px auto;max-width:780px;background:#eee;font:16px/1.5 Inter,sans-serif;color:black}
+article{background:white;padding:24px;margin-bottom:32px;container-type:inline-size}
+header,footer{display:flex;align-items:center;gap:12px}
+header,b{font:12px Plex,monospace;letter-spacing:.06em}
+header:before{content:"";background:#fd3c02;width:12px;height:12px}
+h2,h3{font-family:Space,sans-serif;line-height:1.12}
+h2{font-size:32px;margin:12px 0 24px;letter-spacing:-.04em}
+h3{font-size:20px;margin:12px 0 8px}
+ol{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;padding:0;list-style:none}
+li{position:relative}
+li+li:before{content:"→";position:absolute;left:-22px;top:48px;font:22px Space}
+svg{display:block;width:100%;height:124px;background:#edf2fa;margin-bottom:14px}
+svg text{font:600 36px Space;fill:#0000c6}
+footer{border-top:1px solid #bdcde5;padding-top:16px;margin-top:22px;font-size:14px}
+b{background:#bdcde5;padding:4px 8px;white-space:nowrap}
+@container(max-width:650px){
+ ol{grid-template-columns:1fr;gap:40px}
+ li+li:before{content:"↓";top:-34px;left:48%}
+ footer{align-items:start;flex-direction:column}
+ h2{font-size:28px}
+}
+</style>
+<svg aria-hidden="true" style="position:absolute;width:0;height:0" xmlns="http://www.w3.org/2000/svg">
+<defs>
+ <pattern id="grid" width="12" height="12" patternUnits="userSpaceOnUse">
+ <path d="M12 0H0V12" fill="none" stroke="#bdcde5" stroke-width="1.5"/></pattern>
+ <g id="koi">
+ <path fill="#bdcde5" d="M-14 0Q-22-15-5-23L6 0-5 23Q-22 15-14 0M29 0L50-13 46 0 50 13Z"/>
+ <path fill="white" stroke="#0000c6" stroke-width="1.6" d="M-36 0C-33-21 3-16 34 0-1 14-32 22-36 0Z"/>
+ <path fill="#fd3c02" d="M-26-7Q-14-16-10-6L-14 6Q-27 10-26-7M-6-9L6-7 13 2 0 8-7 2Z"/>
+ <circle cx="-29" cy="-5" r="1.6"/><circle cx="-29" cy="5" r="1.6"/></g>
+ <g id="page"><rect x="18" y="15" width="184" height="94" fill="white" stroke="#0000c6" stroke-width="2"/>
+ <path d="M18 33H202" stroke="#0000c6"/><circle cx="28" cy="24" r="3" fill="#fd3c02"/>
+ <path d="M38 24H53M42 92H160" stroke="#bdcde5" stroke-width="4"/></g>
+ <text id="word" x="110" y="77" text-anchor="middle" style="font:600 36px Space;fill:#0000c6">Aquário</text>
+ <path id="wave" d="M0 68Q55 30 110 68T220 68" fill="none" stroke="#01a6ff" stroke-width="2"/>
+</defs></svg>
+<article id="motor">
+<header>I01 / UNDERWATER.JS</header>
+<h2>Como o lago ganha movimento</h2>
+<ol>
+<li><svg aria-hidden="true" viewBox="0 0 220 124">
+<path d="M205 24Q167 94 61 70" fill="none" stroke="#0000c6" stroke-dasharray="4 5" stroke-width="2"/>
+<use href="#koi" transform="translate(164 52) rotate(-36)" opacity=".32"/>
+<use href="#koi" transform="translate(85 72) rotate(11)"/>
+<g fill="#fd3c02"><circle cx="23" cy="57" r="4"/><circle cx="36" cy="69" r="3"/><circle cx="40" cy="53" r="3"/></g></svg>
+<h3>01 · Nado</h3>O motor atualiza a posição e a direção dos peixes. A comida pode mudar o rumo de uma carpa.</li>
+<li><svg aria-hidden="true" viewBox="0 0 220 124">
+<g fill="none" stroke="#0000c6" stroke-width="2"><ellipse cx="110" cy="64" rx="85" ry="44" opacity=".3"/><ellipse cx="110" cy="64" rx="63" ry="32" opacity=".55"/><ellipse cx="110" cy="64" rx="40" ry="20"/></g>
+<circle cx="110" cy="64" r="6" fill="#fd3c02"/><use href="#wave" y="-17"/><use href="#wave" y="8"/></svg>
+<h3>02 · Superfície</h3>O nado e os gestos geram ondas. A inclinação da água muda o caminho da luz.</li>
+<li><svg aria-hidden="true" viewBox="0 0 220 124">
+<ellipse cx="127" cy="77" rx="56" ry="15" transform="rotate(-22 127 77)" fill="#bdcde5"/>
+<use href="#koi" transform="translate(100 55) rotate(-22) scale(1.35)"/>
+<use href="#wave" y="-16"/><use href="#wave" y="16"/><use href="#wave" opacity=".4"/></svg>
+<h3>03 · Composição</h3>O WebGL2 combina peixes, sombras, luz e água. A cada quadro, o ciclo recomeça.</li>
+</ol>
+<footer><b>ORIGEM</b>Motor de Shu Ding. No Aquário, adaptei a aparência das carpas e as reações ao alimento.</footer>
+</article>
+<article id="html">
+<header>I03 / HTML-IN-CANVAS</header>
+<h2>Por que as letras parecem se mover?</h2>
+<ol>
+<li><svg aria-hidden="true" viewBox="0 0 220 124"><use href="#page"/><use href="#word"/></svg>
+<h3>01 · Página</h3>O navegador desenha o conteúdo HTML com as fontes e os espaços definidos no CSS.</li>
+<li><svg aria-hidden="true" viewBox="0 0 220 124"><use href="#word"/>
+<rect x="14" y="14" width="192" height="96" fill="url(#grid)"/>
+<rect x="96" y="60" width="12" height="12" fill="#fd3c02"/></svg>
+<h3>02 · Textura</h3>Com HTML-in-Canvas, o motor transfere a imagem da página para uma textura que o WebGL2 pode ler.</li>
+<li><svg aria-hidden="true" viewBox="0 0 220 124">
+<text x="44" y="73" dy="0 -6 -5 5 10 5 -5">Aquário</text>
+<use href="#wave" y="-16"/><use href="#wave" y="16"/>
+<path d="M102 60V44m-5 5 5-5 5 5" stroke="#fd3c02" stroke-width="2" fill="none"/></svg>
+<h3>03 · Refração</h3>A onda desloca o ponto de leitura da textura. A imagem das letras se curva e o texto no HTML continua igual.</li>
+</ol>
+<footer><b>OVERLAY</b>Se a captura experimental falhar ou estiver indisponível, a água passa sobre a página sem distorcer as letras.</footer>
+</article>
+<article id="ia">
+<header>I08 / PROCESSO CRIATIVO</header>
+<h2>Como usei a IA no Aquário</h2>
+<ol>
+<li><svg aria-hidden="true" viewBox="0 0 220 124">
+<rect x="40" y="16" width="140" height="92" fill="white"/>
+<use href="#koi" transform="translate(107 59) rotate(-24)"/>
+<path d="M34 36V10H60M160 114H186V88" stroke="#fd3c02" stroke-width="3" fill="none"/></svg>
+<h3>01 · Minha direção</h3>Escolhi a vista superior e defini o que preservar no nado das carpas. Pedi estudos visuais para comparar proporções.</li>
+<li><svg aria-hidden="true" viewBox="0 0 220 124">
+<use href="#page"/><path d="M80 52 60 70 80 88M140 52 160 70 140 88" stroke="#0000c6" stroke-width="5" fill="none"/>
+<path d="M119 46 101 94" stroke="#fd3c02" stroke-width="5"/></svg>
+<h3>02 · Apoio da IA</h3>Usei o ChatGPT para estudar o motor e o Codex para adaptar o código, investigar falhas e executar testes.</li>
+<li><svg aria-hidden="true" viewBox="0 0 220 124">
+<use href="#koi" transform="translate(58 60) rotate(90) scale(.85)"/>
+<use href="#koi" transform="translate(153 60) rotate(90) scale(1.13)"/>
+<path d="M105 16V108" stroke="#bdcde5" stroke-width="2"/>
+<path d="M177 28 185 36 200 19" stroke="#fd3c02" stroke-width="4" fill="none"/></svg>
+<h3>03 · Minha revisão</h3>Comparei versões no navegador e pedi ajustes. Na refração, preferi manter a intensidade que já tinha aprovado.</li>
+</ol>
+<footer><b>↺ REVISÃO</b>A cada rodada, usei as capturas e os testes para decidir o que manter ou refinar.</footer>
+</article>
+</html>

@@ -9,6 +9,8 @@ Depois da separação, os documentos deste repositório são a fonte principal d
 
 ## Estrutura existente no portfólio
 
+Os [diagramas da P3.2](portfolio/p3-2/README.md) acompanham os capítulos 2, 3 e 4 e permanecem em revisão neste repositório.
+
 A [prova de enquadramentos da P3.1](portfolio/p3-1/README.md) reúne os originais para revisão editorial e preserva a capa ilustrativa no portfólio.
 
 O site é estático, com HTML/CSS e JavaScript em módulos. Seu conteúdo é mantido em `content/portfolio.json` e as páginas são geradas por `tools/build_portfolio.py`.

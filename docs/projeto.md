@@ -305,6 +305,8 @@ Publicar somente recursos produzidos e conferidos. O vídeo local de inspiraçã
 
 ## 11. Base editorial para a página do projeto
 
+A [P3.2](portfolio/p3-2/README.md) usa sequências ilustradas com texto responsivo para explicar o motor, a captura experimental e a participação da IA no desenvolvimento. A separação entre ilustração e captura permite ampliar o efeito de refração no esquema sem alterar as evidências.
+
 Em 20/12/2026, a [P3.1](portfolio/p3-1/README.md) preservou a capa ilustrativa e priorizou a refração sobre as letras em escala original para tornar visível o aprendizado com HTML-in-Canvas. Os estudos com IA e as capturas do motor aparecem identificados separadamente.
 
 ### 11.1 Texto inicial de planejamento
