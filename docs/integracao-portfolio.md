@@ -9,6 +9,8 @@ Depois da separação, os documentos deste repositório são a fonte principal d
 
 ## Estrutura existente no portfólio
 
+Os [vídeos da P3.3](portfolio/p3-3/README.md) estão disponíveis para revisão local. A abertura mantém a capa ilustrativa e o capítulo de HTML-in-Canvas recebe o detalhe da refração.
+
 Os [diagramas da P3.2](portfolio/p3-2/README.md) acompanham os capítulos 2, 3 e 4 e permanecem em revisão neste repositório.
 
 A [prova de enquadramentos da P3.1](portfolio/p3-1/README.md) reúne os originais para revisão editorial e preserva a capa ilustrativa no portfólio.

@@ -1,8 +1,10 @@
 # Continuidade do Aquário
 
-Última atualização: 20/12/2026.
+Última atualização: 21/12/2026.
 
 ## Estado atual
+
+**P3.3 gravada localmente em 21/12/2026.** [Três vídeos, enquadramentos e validação](portfolio/p3-3/README.md). Refração em destaque, reprodução verificada no Chrome e decodificação integral conferida. A P3.2 foi enviada em f1d76f1. Aguardando revisão dos vídeos antes de iniciar a P3.4.
 
 **P3.2 preparada localmente em 20/12/2026.** [Diagramas do motor, HTML-in-Canvas e uso da IA](portfolio/p3-2/README.md). Seis provas, quatro larguras verificadas no Chrome. Revisão editorial pendente. Portfólio e aplicação preservados. P3.3 aguarda autorização.
 
