@@ -4,7 +4,9 @@
 
 ## Estado atual
 
-**P3.5 revisada localmente em 21/12/2026.** [Seleção, legendas, alternativas textuais e verificações](portfolio/p3-5/README.md). Revisadas as galerias de imagens, vídeos e comparação. Conferidas as seis provas dos diagramas. P3.4 enviada em 9bfe486. P4 aguarda autorização.
+**P4 encerrada em 21/12/2026.** Valentim aprovou o layout do case nos dois temas. [Pranchas desktop e celular, decisões e pendências](portfolio/p4/README.md). Quatro páginas completas e quatro vistas complementares preservadas em PNG. Conferidos os arquivos em relação aos originais, as dimensões e os links locais. O portfólio e a aplicação permanecem intactos. P5 ainda não iniciada e aguardando autorização.
+
+**P3.5 enviada em ba0edf2.** [Seleção, legendas, alternativas textuais e verificações](portfolio/p3-5/README.md). Revisadas as galerias de imagens, vídeos e comparação. Conferidas as seis provas dos diagramas. P3.4 enviada em 9bfe486.
 
 **P3.4 preparada localmente em 21/12/2026.** [I04, quatro capturas sincronizadas e galeria](portfolio/p3-4/README.md). Conferidos os dados dos peixes, a posição do texto e a alternância dos modos nas duas larguras. P3.3 enviada em 2bd5a6c. Aguardando revisão da comparação. P3.5 ainda não iniciada.
 

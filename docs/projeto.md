@@ -305,6 +305,8 @@ Publicar somente recursos produzidos e conferidos. O vídeo local de inspiraçã
 
 ## 11. Base editorial para a página do projeto
 
+Em 21/12/2026, Valentim aprovou os [layouts claro e escuro da P4](portfolio/p4/README.md) para desktop e celular. A composição preserva a capa ilustrativa e dá destaque à refração. Para reduzir a rolagem sem retirar evidências, os estudos e resultados compartilham espaço entre temas e os diagramas usam uma composição compacta. Os ajustes finais da P4.5 orientam os dois temas. Implementação pendente.
+
 Na [P3.5](portfolio/p3-5/README.md), a comparação sincronizada I04 teve prioridade sobre os recortes de calibração porque mantém o instante e os peixes iguais ao alternar os modos.
 
 Na [P3.4](portfolio/p3-4/README.md), o impulso e o instante da simulação foram fixados para que a leitura da refração independa do movimento dos peixes entre capturas.

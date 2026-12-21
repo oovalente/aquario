@@ -56,6 +56,7 @@ O teste de alimentação usa também a população de 13 peixes da revisão loca
 2. [Requisitos](docs/requisitos.md): escopo, funcionalidades e critérios de aceitação.
 3. [Projeto e arquitetura](docs/projeto.md): construção, ferramentas e base para o futuro case.
 4. [Integração com o portfólio](docs/integracao-portfolio.md): relação entre este projeto e o site pessoal.
+   - [P4 encerrada — pranchas aprovadas do case](docs/portfolio/p4/README.md) em desktop e celular, nos temas claro e escuro.
 5. [Referências e autoria](REFERENCES.md): origem do motor e regras de rastreabilidade.
 
 Agentes de desenvolvimento devem ler também [AGENTS.md](AGENTS.md).

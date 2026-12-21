@@ -7,7 +7,9 @@
 
 Depois da separação, os documentos deste repositório são a fonte principal do Aquário. Cópias antigas em `docs/aquario/` no portfólio representam a etapa de planejamento original; evitar mantê-las como duas especificações concorrentes.
 
-## Estrutura existente no portfólio
+## Layout aprovado em 21/12/2026
+
+O [encerramento da P4](portfolio/p4/README.md) reúne as pranchas aprovadas nos dois temas e as decisões comuns a desktop e celular. A P5 aguarda autorização. O tema do site e os temas demonstrados nas capturas são independentes.
 
 A [revisão da P3.5](portfolio/p3-5/README.md) reúne as legendas propostas e indica onde estão as alternativas textuais. Os recortes de calibração ficam como reserva.
 
@@ -15,9 +17,11 @@ A [comparação I04](portfolio/p3-4/README.md) complementa o vídeo da refraçã
 
 Os [vídeos da P3.3](portfolio/p3-3/README.md) estão disponíveis para revisão local. A abertura mantém a capa ilustrativa e o capítulo de HTML-in-Canvas recebe o detalhe da refração.
 
-Os [diagramas da P3.2](portfolio/p3-2/README.md) acompanham os capítulos 2, 3 e 4 e permanecem em revisão neste repositório.
+Os [diagramas da P3.2](portfolio/p3-2/README.md) acompanham os capítulos 2, 3 e 4.
 
 A [prova de enquadramentos da P3.1](portfolio/p3-1/README.md) reúne os originais para revisão editorial e preserva a capa ilustrativa no portfólio.
+
+## Estrutura existente no portfólio
 
 O site é estático, com HTML/CSS e JavaScript em módulos. Seu conteúdo é mantido em `content/portfolio.json` e as páginas são geradas por `tools/build_portfolio.py`.
 
