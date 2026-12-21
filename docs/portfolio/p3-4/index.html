@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aquário · Overlay e HTML-in-Canvas</title>
+<style>
+@font-face{font-family:Inter;src:url(../../../assets/fonts/inter/inter.ttf)}
+@font-face{font-family:Space;src:url(../../../assets/fonts/space-grotesk/space-grotesk.ttf)}
+@font-face{font-family:Plex;src:url(../../../assets/fonts/ibm-plex-mono/ibm-plex-mono.ttf)}
+body{max-width:720px;margin:32px auto;padding:0 12px;font:16px/1.6 Inter,sans-serif}
+h1{font:600 clamp(26px,4vw,34px)/1.12 Space,sans-serif;margin:12px 0}
+small,figcaption{font:13px Plex,monospace}
+small{border-left:12px solid #fd3c02;padding-left:10px}
+fieldset{margin:24px 0 12px;border:0;padding:0;min-width:0}
+label{display:inline-flex;align-items:center;min-height:44px;cursor:pointer;padding-right:10px;font-size:14px}
+input{accent-color:#0000c6;margin:0 6px 0 0}
+section{overflow:auto;scrollbar-color:#bdcde5 white}
+figure{margin:0 0 20px;width:720px}
+figcaption{position:sticky;left:0;width:max-content;padding:6px 0}
+img{display:block;outline:1px solid #bdcde5;outline-offset:-1px}
+main:has(#overlay:checked) .capture,main:has(#capture:checked) .overlay{display:none}
+</style>
+<main>
+<small>I04 / A REFRAÇÃO DO TEXTO</small>
+<h1>O que muda quando a onda passa?</h1>
+<p>Observe “a luz, a água” no centro da onda. No Overlay, as letras ficam alinhadas sob os reflexos. Com HTML-in-Canvas, a onda curva a imagem das letras e separa as cores nas bordas.</p>
+<fieldset>
+<legend>Escolha como comparar os dois temas</legend>
+<label><input type="radio" name="modo" checked>Ambos</label>
+<label><input type="radio" name="modo" id="overlay">Overlay</label>
+<label><input type="radio" name="modo" id="capture">HTML-in-Canvas</label>
+</fieldset>
+<section tabindex="0" aria-label="Capturas alinhadas. Em telas estreitas, deslize para os lados.">
+<figure class="overlay"><figcaption>Branco / Overlay</figcaption>
+<img src="branco-overlay.png" width="720" height="288" alt="Sobre o branco, o círculo de luz cruza as duas linhas sem curvar as palavras."></figure>
+<figure class="capture"><figcaption>Branco / HTML-in-Canvas</figcaption>
+<img src="branco-capture.png" width="720" height="288" alt="Sobre o branco, a luz, a água se arqueia e pequenos se curva na direção oposta."></figure>
+<figure class="overlay"><figcaption>Jade / Overlay</figcaption>
+<img src="jade-overlay.png" width="720" height="288" alt="Sobre o Jade, a onda clareia o fundo e as letras claras permanecem alinhadas."></figure>
+<figure class="capture"><figcaption>Jade / HTML-in-Canvas</figcaption>
+<img src="jade-capture.png" width="720" height="288" alt="Sobre o Jade, a onda desloca os contornos das letras claras nas duas linhas."></figure>
+</section>
+</main>
+<script>
+const strip = document.querySelector('section')
+strip.scrollLeft = (strip.scrollWidth - strip.clientWidth) / 2
+</script>
+</html>

@@ -4,6 +4,8 @@
 
 ## Estado atual
 
+**P3.4 preparada localmente em 21/12/2026.** [I04, quatro capturas sincronizadas e galeria](portfolio/p3-4/README.md). Conferidos os dados dos peixes, a posição do texto e a alternância dos modos nas duas larguras. P3.3 enviada em 2bd5a6c. Aguardando revisão da comparação. P3.5 ainda não iniciada.
+
 **P3.3 gravada localmente em 21/12/2026.** [Três vídeos, enquadramentos e validação](portfolio/p3-3/README.md). Refração em destaque, reprodução verificada no Chrome e decodificação integral conferida. A P3.2 foi enviada em f1d76f1. Aguardando revisão dos vídeos antes de iniciar a P3.4.
 
 **P3.2 preparada localmente em 20/12/2026.** [Diagramas do motor, HTML-in-Canvas e uso da IA](portfolio/p3-2/README.md). Seis provas, quatro larguras verificadas no Chrome. Revisão editorial pendente. Portfólio e aplicação preservados. P3.3 aguarda autorização.

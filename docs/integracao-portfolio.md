@@ -9,6 +9,8 @@ Depois da separação, os documentos deste repositório são a fonte principal d
 
 ## Estrutura existente no portfólio
 
+A [comparação I04](portfolio/p3-4/README.md) complementa o vídeo da refração com o mesmo recorte nos dois modos e temas.
+
 Os [vídeos da P3.3](portfolio/p3-3/README.md) estão disponíveis para revisão local. A abertura mantém a capa ilustrativa e o capítulo de HTML-in-Canvas recebe o detalhe da refração.
 
 Os [diagramas da P3.2](portfolio/p3-2/README.md) acompanham os capítulos 2, 3 e 4 e permanecem em revisão neste repositório.

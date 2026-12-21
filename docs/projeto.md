@@ -305,6 +305,8 @@ Publicar somente recursos produzidos e conferidos. O vídeo local de inspiraçã
 
 ## 11. Base editorial para a página do projeto
 
+Na [P3.4](portfolio/p3-4/README.md), o impulso e o instante da simulação foram fixados para que a leitura da refração independa do movimento dos peixes entre capturas.
+
 A [P3.3](portfolio/p3-3/README.md) usa um enquadramento fixo dos dois parágrafos para evidenciar a refração em velocidade real. A gravação geral e o detalhe da alimentação complementam a leitura do motor.
 
 A [P3.2](portfolio/p3-2/README.md) usa sequências ilustradas com texto responsivo para explicar o motor, a captura experimental e a participação da IA no desenvolvimento. A separação entre ilustração e captura permite ampliar o efeito de refração no esquema sem alterar as evidências.
