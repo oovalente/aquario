@@ -9,6 +9,8 @@ Depois da separação, os documentos deste repositório são a fonte principal d
 
 ## Estrutura existente no portfólio
 
+A [revisão da P3.5](portfolio/p3-5/README.md) reúne as legendas propostas e indica onde estão as alternativas textuais. Os recortes de calibração ficam como reserva.
+
 A [comparação I04](portfolio/p3-4/README.md) complementa o vídeo da refração com o mesmo recorte nos dois modos e temas.
 
 Os [vídeos da P3.3](portfolio/p3-3/README.md) estão disponíveis para revisão local. A abertura mantém a capa ilustrativa e o capítulo de HTML-in-Canvas recebe o detalhe da refração.

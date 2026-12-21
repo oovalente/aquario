@@ -25,7 +25,7 @@ main:has(#overlay:checked) .capture,main:has(#capture:checked) .overlay{display:
 <h1>O que muda quando a onda passa?</h1>
 <p>Observe “a luz, a água” no centro da onda. No Overlay, as letras ficam alinhadas sob os reflexos. Com HTML-in-Canvas, a onda curva a imagem das letras e separa as cores nas bordas.</p>
 <fieldset>
-<legend>Escolha como comparar os dois temas</legend>
+<legend>Escolha o modo de renderização para os dois temas</legend>
 <label><input type="radio" name="modo" checked>Ambos</label>
 <label><input type="radio" name="modo" id="overlay">Overlay</label>
 <label><input type="radio" name="modo" id="capture">HTML-in-Canvas</label>
@@ -34,7 +34,7 @@ main:has(#overlay:checked) .capture,main:has(#capture:checked) .overlay{display:
 <figure class="overlay"><figcaption>Branco / Overlay</figcaption>
 <img src="branco-overlay.png" width="720" height="288" alt="Sobre o branco, o círculo de luz cruza as duas linhas sem curvar as palavras."></figure>
 <figure class="capture"><figcaption>Branco / HTML-in-Canvas</figcaption>
-<img src="branco-capture.png" width="720" height="288" alt="Sobre o branco, a luz, a água se arqueia e pequenos se curva na direção oposta."></figure>
+<img src="branco-capture.png" width="720" height="288" alt="No branco, o trecho “a luz, a água” forma um arco. A palavra “pequenos” se curva no sentido oposto."></figure>
 <figure class="overlay"><figcaption>Jade / Overlay</figcaption>
 <img src="jade-overlay.png" width="720" height="288" alt="Sobre o Jade, a onda clareia o fundo e as letras claras permanecem alinhadas."></figure>
 <figure class="capture"><figcaption>Jade / HTML-in-Canvas</figcaption>

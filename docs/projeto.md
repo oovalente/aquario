@@ -305,6 +305,8 @@ Publicar somente recursos produzidos e conferidos. O vídeo local de inspiraçã
 
 ## 11. Base editorial para a página do projeto
 
+Na [P3.5](portfolio/p3-5/README.md), a comparação sincronizada I04 teve prioridade sobre os recortes de calibração porque mantém o instante e os peixes iguais ao alternar os modos.
+
 Na [P3.4](portfolio/p3-4/README.md), o impulso e o instante da simulação foram fixados para que a leitura da refração independa do movimento dos peixes entre capturas.
 
 A [P3.3](portfolio/p3-3/README.md) usa um enquadramento fixo dos dois parágrafos para evidenciar a refração em velocidade real. A gravação geral e o detalhe da alimentação complementam a leitura do motor.
